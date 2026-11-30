@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>素物家居 | 沈畅 24001010931</title>
+  <link rel="stylesheet" href="./css/shen_index.css">
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="shen_canvas" class="shen_canvas"></canvas>
+  <div class="shen_glow shen_glow--left"></div>
+  <div class="shen_glow shen_glow--right"></div>
+
+  <div class="shen_page">
+    <header class="shen_header">
+      <a class="shen_brand" href="./index.html">
+        <span class="shen_brand__mark">素</span>
+        <span class="shen_brand__name">素物家居</span>
+      </a>
+      <span class="shen_header__tag">自选项目</span>
+    </header>
+
+    <main>
+      <!-- 项目信息 -->
+      <section class="shen_hero">
+        <p class="shen_hero__eyebrow">SUWU HOME · 原木素色生活提案</p>
+        <h1 class="shen_hero__title">素物家居</h1>
+        <p class="shen_hero__desc">
+          以原木、素色与留白为基调，收录家居好物与空间灵感，让每一件器物回归生活的本真质感。
+        </p>
+
+        <ul class="shen_info">
+          <li class="shen_info__item">
+            <span class="shen_info__label">姓名</span>
+            <span class="shen_info__value">沈畅</span>
+          </li>
+          <li class="shen_info__item">
+            <span class="shen_info__label">学号</span>
+            <span class="shen_info__value">24001010931</span>
+          </li>
+          <li class="shen_info__item">
+            <span class="shen_info__label">项目名称</span>
+            <span class="shen_info__value">素物家居</span>
+          </li>
+          <li class="shen_info__item">
+            <span class="shen_info__label">项目类别</span>
+            <span class="shen_info__value">自选</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 页面导航 -->
+      <section class="shen_nav">
+        <div class="shen_nav__head">
+          <h2 class="shen_nav__title">页面导航</h2>
+          <span class="shen_nav__hint" id="shen_nav_count">共 0 个页面</span>
+        </div>
+        <div class="shen_nav__grid" id="shen_nav_grid">
+          <!-- 页面入口由 js/shen_index.js 渲染 -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="shen_footer">
+      <span>沈畅 · 24001010931</span>
+      <span id="shen_footer_year">© 2026 素物家居</span>
+    </footer>
+  </div>
+
+  <script src="./js/shen_index.js"></script>
+</body>
+</html>
