@@ -48,6 +48,12 @@ body.shen_admin_login_body {
   border-radius: 15px;
 }
 
+.shen_login__mark svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 .shen_login__name {
   font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 21px;
@@ -166,6 +172,12 @@ body.shen_admin_body {
   color: #2f2a25;
   background: var(--shen_accent_soft);
   border-radius: 12px;
+}
+
+.shen_admin__brand-mark svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .shen_admin__brand-name {

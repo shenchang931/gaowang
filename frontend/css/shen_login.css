@@ -67,6 +67,12 @@
   font-size: 21px;
 }
 
+.shen_auth__brand .shen_brand__mark svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
 .shen_auth__title {
   margin-top: 26px;
   font-family: "Songti SC", "SimSun", Georgia, serif;

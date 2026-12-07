@@ -196,3 +196,15 @@ Server requested authentication using caching_sha2_password, which needs the ser
 ```
 
 - 修改说明：在 `backend/shen_config/shen_mysql.js` 的连接池配置中增加 `allowPublicKeyRetrieval: true`，解决 MySQL 8 `caching_sha2_password` 认证导致的 500 错误。
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+（上传品牌图标显示为方框/破图的截图）帮我把这个换成对应的图标，所有这样形状的都换成对应的图标。
+```
+
+- 修改说明：将页头/页脚、登录注册页、后台侧边栏、database.html 中深色圆形品牌标记内的 iconfont 图标 `<i class="ri-home-smile-2-line">` 全部替换为内联 SVG 房子图标（`.shen_brand__icon`，20×20，不依赖字体），并在各页 CSS 中补充尺寸规则。

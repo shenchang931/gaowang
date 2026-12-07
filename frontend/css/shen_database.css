@@ -100,6 +100,11 @@ body {
   font-size: 17px;
 }
 
+.shen_brand__mark .shen_brand__icon {
+  width: 20px;
+  height: 20px;
+}
+
 .shen_brand__name {
   font-size: 17px;
   font-weight: 600;

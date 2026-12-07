@@ -7,7 +7,7 @@
 <header class="shen_header">
   <div class="shen_header__inner">
     <a class="shen_brand" href="./index.html">
-      <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+      <span class="shen_brand__mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>
       <span class="shen_brand__text">
         <span class="shen_brand__name">家居好物</span>
         <span class="shen_brand__slogan">原木素色生活提案</span>

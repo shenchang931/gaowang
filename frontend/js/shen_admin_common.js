@@ -95,7 +95,7 @@
 
       shen_sidebar.innerHTML =
         '<div class="shen_admin__brand">' +
-        '<span class="shen_admin__brand-mark"><i class="ri-home-smile-2-line"></i></span>' +
+        '<span class="shen_admin__brand-mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>' +
         '<span><span class="shen_admin__brand-name">家居好物</span>' +
         '<span class="shen_admin__brand-sub">管理端</span></span>' +
         "</div>" +
