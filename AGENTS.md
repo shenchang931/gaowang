@@ -20,7 +20,8 @@
 - 以 `express.static` 托管 `frontend/` 目录。
 - 后端支持所有跨域访问。
 - 后端依赖安装：优先 `cnpm i 包名`；失败或超时则使用 `npm i 包名`。
-- 数据库凭据写入 `backend/.env`（变量名：`SUPABASE_URL`、`SUPABASE_ANON_KEY`），
+- 数据库凭据写入 `backend/.env`（变量名：`SUPABASE_URL`、`SUPABASE_ANON_KEY`、
+  `DB_HOST`、`DB_PORT`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`），
   不得出现在代码或 AGENTS.md 中；`.env` 同时加入 `.gitignore`。
 
 ## 命名与注释

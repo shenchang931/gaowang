@@ -10,5 +10,6 @@ backend/node_modules/
 # 日志与系统文件
 *.log
 .screenshots/
+.trae-html-share-packages/
 .DS_Store
 Thumbs.db

@@ -21,3 +21,164 @@
 3、创建前端首页index.html，包括姓名（沈畅）、学号（24001010931）、项目名称（素物家居）、项目类别（自选），所有完成的html页面的超链接。有canvas背景动画。主体是页面链接导航。页面美观。
 4、创建readme.md，在根目录下，包括学号、姓名。
 ```
+
+## 2026-11-30
+
+- 时间：2026-11-30
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建运行后台的bat文件，在根目录下。
+```
+
+## 2026-11-30
+
+- 时间：2026-11-30
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+（四）测试数据库链接
+创建database.html页面，输入用户名，密码，链接数据库，数据库使用mysql，成功和错误都有提示，默认用户名root，密码123456。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+实现「家居好物」项目全部业务接口（Task 2 + Task 7 后端 + Task 9 后端 + Task 10/11 后端），供前端页面调用。
+要求：统一响应 {code,msg,data}；命名以 shen_ 开头；MVC 分层（shen_routes/shen_controllers/shen_middlewares/shen_utils）；
+使用 shen_pool 参数化查询，分页默认 page=1 size=8、上限 50；金额转 Number、时间返回字符串；
+MD5 密码、Token（base64url(JSON)+HMAC-SHA256、7 天有效、JWT_SECRET 从 .env 读取）。
+接口：
+1 GET /api/category/list
+2 GET /api/goods/list?page&size&categoryId
+3 GET /api/goods/detail?id
+4 GET /api/goods/search?kw&page&size
+5 GET /api/goods/similar?id（分类0.4/标签Jaccard0.35/价格0.15/材质0.1，top5）
+6 POST /api/user/register
+7 POST /api/user/login
+8 GET /api/user/info（需 token）
+9 POST /api/ai/generate-suggest（硅基流动 DeepSeek-V4-Flash，30 秒超时，失败用相似度算法兜底并写 shen_ai_chat）
+10 管理接口：商品/分类/用户 CRUD + GET /api/admin/stat/dashboard（近 7 天对话趋势）
+11 保留 /api/shen_health、/api/shen_database_test
+另需：.env 追加 SILICONFLOW_API_KEY、JWT_SECRET；追加 shen_interface.md；启动服务逐项验证并停止服务。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+/spec 项目说明.txt 其他信息.txt 高级网页设计I 三级项目实验指导书.docx，完成项目的规划，项目是pc端，项目名称家居好物的制作，管理端首页地址加在我的页面中。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+建立 MySQL 数据库 shen_home_goods 与四张表 shen_category、shen_goods、shen_user、shen_ai_chat（表名与字段以 shen_ 开头），
+分类 8 条、商品 24 条（覆盖 8 个分类、价格 59~3299、含 tags 与 material）、用户 20 条（admin 为管理员、密码 md5 123456）、AI 记录 20 条（合法 JSON、近 7 天），
+追加 Shen_database.md（可独立重建库），新增 backend/shen_config/shen_mysql.js 连接池，更新 .env 的 DB_NAME。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+前端公共框架与本地库：把 ECharts、Swiper、animate.css、iconfont（remixicon）下载到 frontend/js、frontend/css、frontend/fonts，禁止 CDN；
+创建 frontend/css/shen_common.css 与 frontend/js/shen_common.js，提供 shen_apiGet/shen_apiPost/shen_getToken/shen_setToken/shen_getUser/shen_showToast/shen_initHeader/shen_initBackToTop/shen_requireAdmin 等；
+统一页头页脚结构与导航链接，品牌改为「家居好物」，更新 readme.md。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+重写首页 index.html：本地 Swiper 轮播（3 张本地 banner，自动播放+指示点）、分类 tab（接口驱动）、热门商品卡片（/api/goods/list）、特色入口、项目信息条、
+canvas 粒子背景动画、滚动吸顶、返回顶部、卡片 hover transition、轮播文案 animation；导航写入全部页面超链接，PC 端亮色原木风格。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建 list.html 商品列表页与 search.html 搜索页：分类筛选（/api/category/list）、价格排序、分页（/api/goods/list）、关键词搜索与高亮（/api/goods/search）、
+搜索历史 localStorage、loading/empty 状态、卡片 hover 动效，页面含完整页头页脚与面包屑。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建 detail.html 商品详情页：用 URLSearchParams 解析 id 并调用 /api/goods/detail，渲染大图、标题、价格、分类、材质、库存、标签、完整描述；
+支持收藏与浏览历史 localStorage；调用 /api/goods/similar?id=xx 渲染 top5 相关好物并显示相似度；商品不存在时展示空状态。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建 login.html、register.html、profile.html：登录注册表单正则校验、调用 /api/user/login 与 /api/user/register，
+token 存 localStorage、管理员登录跳 admin-dashboard.html；个人中心展示用户信息、收藏与浏览历史、退出登录，
+并在「我的」页面显著位置增加「管理端首页」入口链接指向 admin-dashboard.html（同时提供商品/分类/用户管理快捷入口）。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建 ai-advisor.html AI 家居顾问页：表单（户型/风格/预算/人群/需求），调用 POST /api/ai/generate-suggest；
+请求中 loading 旋转动画、超时与失败降级为预设建议、shen_fallback 提示条、结果渲染 summary/tips/推荐商品卡片并跳 detail.html?id=xx；
+前端代码不得出现任何 API Key。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+创建后台 5 个页面：admin-login.html、admin-dashboard.html（ECharts 饼图与折线图，数据来自 /api/admin/stat/dashboard）、
+admin-goods.html、admin-category.html、admin-user.html；统一侧边栏布局与 admin 鉴权守卫，
+三个实体均支持列表/搜索/分页/新增/编辑/删除，管理接口未登录返回 401 并跳转登录页。
+```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+整理项目文档与发布：补齐 shenchang_prompt.md 提示词记录（不少于 10 条）、检查 backend/shen_interface.md 与 Shen_database.md 与代码一致，
+更新 readme.md 运行步骤，确认 .gitignore 排除 node_modules 与 .env，分阶段 git 提交（feat/fix/docs 前缀，至少 3 次）。
+```
