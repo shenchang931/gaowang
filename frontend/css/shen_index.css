@@ -1,85 +1,225 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 首页专属样式（shen_index.css）
-依赖 shen_common.css 的变量与公共类，仅补充首页结构、轮播、分类、特色入口等样式。
+版式参考 IKEA 中国官网：服务细条 / 白色吸顶导航 / 全宽轮播 / 分类快捷卡 / 精选好物 tab / 两栏灵感 / 服务保障 / 多列页脚。
+仅作用于首页，不改动 shen_common.css 公共样式。
 */
 
-body {
+body.shen_home {
   overflow-x: hidden;
 }
 
-/* ---------------- 背景画布与柔光 ---------------- */
-.shen_canvas {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.shen_glow {
-  position: fixed;
-  z-index: 0;
-  width: 44vw;
-  height: 44vw;
-  border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.42;
-  pointer-events: none;
-}
-
-.shen_glow--left {
-  left: -15vw;
-  top: -13vw;
-  background: #f2e3cb;
-}
-
-.shen_glow--right {
-  right: -17vw;
-  bottom: -15vw;
-  background: #dfe7d6;
-}
-
-/* ---------------- 主体容器 ---------------- */
-.shen_index-main {
+/* ================= 1. 顶部服务细条 ================= */
+.shen_utility {
   position: relative;
-  z-index: 1;
-  padding: 26px 0 10px;
+  z-index: 110;
+  background: var(--shen_ink);
+  color: rgba(255, 250, 242, 0.86);
 }
 
-/* ---------------- 页头：滚动后吸顶样式 ---------------- */
-.shen_header {
-  transition: background 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.shen_header--scrolled {
-  background: rgba(255, 253, 249, 0.95);
-  border-bottom-color: var(--shen_line_strong);
-  box-shadow: 0 12px 30px rgba(96, 78, 58, 0.12);
-}
-
-/* ---------------- 轮播区 ---------------- */
-.shen_banner {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: var(--shen_bg_soft);
-  box-shadow: var(--shen_shadow);
-}
-
-.shen_banner__swiper {
-  height: clamp(300px, 35vw, 420px);
-}
-
-.shen_banner__slide {
-  position: relative;
+.shen_utility__inner {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  min-height: 34px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.shen_banner__img {
+.shen_utility__left {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.shen_utility__links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.shen_utility__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: rgba(255, 250, 242, 0.78);
+  transition: color 0.25s ease;
+}
+
+.shen_utility__link i {
+  font-size: 13px;
+}
+
+.shen_utility__link:hover {
+  color: #ffffff;
+}
+
+/* ================= 2. 主导航 ================= */
+.shen_ikea-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(80, 68, 55, 0.10);
+}
+
+.shen_ikea-header.shen_header--scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 10px 28px rgba(47, 42, 37, 0.10);
+}
+
+.shen_ikea-header__inner {
+  gap: 18px;
+}
+
+.shen_ikea-nav {
+  justify-content: center;
+  gap: 2px;
+}
+
+.shen_ikea-nav .shen_nav__link {
+  padding: 8px 10px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  border-radius: 8px;
+}
+
+.shen_ikea-nav .shen_nav__link--active,
+.shen_ikea-nav .shen_nav__link--active:hover {
+  color: var(--shen_ink);
+  background: transparent;
+  font-weight: 700;
+  box-shadow: inset 0 -2px 0 var(--shen_ink);
+}
+
+.shen_ikea-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+
+/* 搜索框：圆角胶囊 */
+.shen_search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 4px 0 14px;
+  margin-right: 6px;
+  background: #f4f1eb;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shen_search:focus-within {
+  background: #ffffff;
+  border-color: var(--shen_line_strong);
+  box-shadow: 0 0 0 3px rgba(138, 113, 88, 0.10);
+}
+
+.shen_search__icon {
+  font-size: 15px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_search__input {
+  width: 118px;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--shen_ink);
+  background: transparent;
+  border: none;
+  outline: none;
+  transition: width 0.3s ease;
+}
+
+.shen_search__input::placeholder {
+  color: var(--shen_ink_mute);
+}
+
+.shen_search__input:focus {
+  width: 156px;
+}
+
+.shen_search__input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.shen_search__btn {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  color: #fffaf2;
+  background: var(--shen_ink);
+  border: none;
+  border-radius: 50%;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.shen_search__btn:hover {
+  background: #453d34;
+  transform: scale(1.06);
+}
+
+.shen_ikea-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 9px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink_soft);
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.shen_ikea-tool i {
+  font-size: 16px;
+}
+
+.shen_ikea-tool:hover {
+  color: var(--shen_ink);
+  background: rgba(138, 113, 88, 0.08);
+}
+
+.shen_ikea-tool--admin {
+  color: var(--shen_accent);
+}
+
+/* ================= 3. Hero 轮播 ================= */
+.shen_home-main {
+  position: relative;
+  z-index: 1;
+}
+
+.shen_hero {
+  position: relative;
+  width: min(1200px, 92vw);
+  margin: 20px auto 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--shen_bg_soft);
+  box-shadow: 0 20px 48px rgba(96, 78, 58, 0.10);
+}
+
+.shen_hero__swiper {
+  height: clamp(380px, 38vw, 510px);
+}
+
+.shen_hero__slide {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.shen_hero__img {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -88,91 +228,138 @@ body {
   object-fit: cover;
 }
 
-.shen_banner__slide::after {
-  content: "";
+.shen_hero__shade {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(
-    90deg,
-    rgba(250, 247, 242, 0.94) 0%,
-    rgba(250, 247, 242, 0.72) 36%,
-    rgba(250, 247, 242, 0.18) 64%,
-    rgba(250, 247, 242, 0) 100%
-  );
+  background:
+    linear-gradient(90deg, rgba(255, 253, 249, 0.96) 0%, rgba(255, 253, 249, 0.84) 34%, rgba(255, 253, 249, 0.22) 64%, rgba(255, 253, 249, 0) 100%),
+    linear-gradient(0deg, rgba(47, 42, 37, 0.10), rgba(47, 42, 37, 0) 45%);
   pointer-events: none;
 }
 
-.shen_banner__content {
-  position: relative;
+/* 粒子画布：只覆盖 Hero 区域，低透明度、不拦截交互 */
+.shen_hero__canvas {
+  position: absolute;
+  inset: 0;
   z-index: 2;
-  max-width: 500px;
-  margin: 0 clamp(22px, 4.5vw, 64px);
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-.shen_banner__eyebrow {
+.shen_hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+  margin: 0 0 clamp(34px, 4.5vw, 58px) clamp(26px, 4.5vw, 62px);
+}
+
+.shen_hero__eyebrow {
   display: inline-block;
-  font-size: 12px;
-  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
   color: var(--shen_accent);
 }
 
-.shen_banner__title {
-  margin-top: 14px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: clamp(26px, 3.2vw, 44px);
-  font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: 4px;
+.shen_hero__title {
+  margin-top: 12px;
+  font-size: clamp(30px, 3.6vw, 50px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  color: var(--shen_ink);
 }
 
-.shen_banner__desc {
-  max-width: 420px;
+.shen_hero__desc {
+  max-width: 440px;
   margin-top: 14px;
   font-size: 14px;
   line-height: 1.9;
   color: var(--shen_ink_soft);
 }
 
-.shen_banner__btn {
-  margin-top: 22px;
+.shen_hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.shen_banner__btn i {
-  transition: transform 0.3s ease;
+.shen_hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease,
+    border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.shen_banner__btn:hover i {
-  transform: translateX(4px);
+.shen_hero__btn i {
+  font-size: 16px;
+  transition: transform 0.25s ease;
 }
 
-/* 轮播文案淡入（animation） */
-.shen_banner__eyebrow,
-.shen_banner__title,
-.shen_banner__desc,
-.shen_banner__btn {
-  opacity: 0;
+.shen_hero__btn--solid {
+  color: #fffaf2;
+  background: var(--shen_ink);
+  box-shadow: 0 10px 22px rgba(47, 42, 37, 0.16);
 }
 
-.swiper-slide-active .shen_banner__eyebrow {
-  animation: shen_bannerFadeUp 0.7s ease 0.05s both;
+.shen_hero__btn--solid:hover {
+  background: #453d34;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 30px rgba(47, 42, 37, 0.22);
 }
 
-.swiper-slide-active .shen_banner__title {
-  animation: shen_bannerFadeUp 0.7s ease 0.15s both;
+.shen_hero__btn--light {
+  color: var(--shen_ink);
+  background: rgba(255, 253, 249, 0.88);
+  border-color: var(--shen_line_strong);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
-.swiper-slide-active .shen_banner__desc {
-  animation: shen_bannerFadeUp 0.7s ease 0.25s both;
+.shen_hero__btn--light:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(96, 78, 58, 0.14);
 }
 
-.swiper-slide-active .shen_banner__btn {
-  animation: shen_bannerFadeUp 0.7s ease 0.35s both;
+.shen_hero__btn:hover i {
+  transform: translateX(3px);
 }
 
-@keyframes shen_bannerFadeUp {
+/* 轮播文案淡入（默认可见，激活页执行动画，避免动画被禁用时文案消失） */
+.swiper-slide-active .shen_hero__eyebrow {
+  animation: shen_heroFadeUp 0.7s ease 0.05s both;
+}
+
+.swiper-slide-active .shen_hero__title {
+  animation: shen_heroFadeUp 0.7s ease 0.16s both;
+}
+
+.swiper-slide-active .shen_hero__desc {
+  animation: shen_heroFadeUp 0.7s ease 0.27s both;
+}
+
+.swiper-slide-active .shen_hero__actions {
+  animation: shen_heroFadeUp 0.7s ease 0.38s both;
+}
+
+@keyframes shen_heroFadeUp {
   from {
-    opacity: 0;
+    opacity: 0.85;
     transform: translateY(18px);
   }
   to {
@@ -181,10 +368,48 @@ body {
   }
 }
 
-/* 分页指示点：可点击 + 呼吸动画（animation） */
-.shen_banner__pagination {
-  right: 26px !important;
-  bottom: 18px !important;
+/* 左右箭头：右下角，与分页圆点组成一组控制 */
+.shen_hero__arrow {
+  position: absolute;
+  top: auto;
+  bottom: 18px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 19px;
+  color: var(--shen_ink);
+  background: rgba(255, 253, 249, 0.86);
+  border: 1px solid var(--shen_line);
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(47, 42, 37, 0.10);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shen_hero__arrow--prev {
+  right: 86px;
+}
+
+.shen_hero__arrow--next {
+  right: 34px;
+}
+
+.shen_hero__arrow:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+  box-shadow: 0 12px 26px rgba(47, 42, 37, 0.16);
+}
+
+.shen_hero__arrow.swiper-button-disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 右下分页圆点 */
+.shen_hero__pagination {
+  right: 140px !important;
+  bottom: 31px !important;
   left: auto !important;
   display: flex;
   align-items: center;
@@ -192,423 +417,685 @@ body {
   width: auto !important;
 }
 
-.shen_banner__pagination .swiper-pagination-bullet {
-  width: 9px;
-  height: 9px;
+.shen_hero__pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
   margin: 0 !important;
+  background: rgba(47, 42, 37, 0.24);
   border-radius: 999px;
-  background: rgba(47, 42, 37, 0.26);
   opacity: 1;
   transition: width 0.3s ease, background 0.3s ease;
 }
 
-.shen_banner__pagination .swiper-pagination-bullet:hover {
-  background: rgba(47, 42, 37, 0.46);
+.shen_hero__pagination .swiper-pagination-bullet:hover {
+  background: rgba(47, 42, 37, 0.44);
 }
 
-.shen_banner__pagination .swiper-pagination-bullet-active {
-  width: 26px;
+.shen_hero__pagination .swiper-pagination-bullet-active {
+  width: 28px;
   background: var(--shen_ink);
-  animation: shen_bulletPulse 2.2s ease-in-out infinite;
 }
 
-@keyframes shen_bulletPulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(138, 113, 88, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(138, 113, 88, 0);
-  }
+/* ================= 通用区块标题（宜家式） ================= */
+.shen_cats,
+.shen_featured,
+.shen_inspiration,
+.shen_service {
+  width: min(1200px, 92vw);
+  margin: 62px auto 0;
 }
 
-/* ---------------- 区块标题 ---------------- */
-.shen_index-section {
-  margin-top: 44px;
-}
-
-.shen_section__head {
+.shen_ikea-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 18px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--shen_line);
+  gap: 20px;
+  margin-bottom: 24px;
 }
 
-.shen_section__more {
+.shen_ikea-head__left {
+  min-width: 0;
+}
+
+.shen_home .shen_section__title {
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+  color: var(--shen_ink);
+}
+
+.shen_home .shen_section__desc {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_home .shen_section__more {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex: none;
   padding-bottom: 2px;
   font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-  transition: color 0.25s ease, gap 0.25s ease;
+  font-weight: 600;
+  color: var(--shen_ink);
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease, gap 0.25s ease;
 }
 
-.shen_section__more:hover {
-  color: var(--shen_ink);
+.shen_home .shen_section__more:hover {
+  color: var(--shen_accent);
+  border-bottom-color: var(--shen_accent_soft);
   gap: 8px;
 }
 
-.shen_section__more i {
-  transition: transform 0.3s ease;
+/* ================= 4. 分类快捷入口 ================= */
+.shen_cats__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.shen_section__more:hover i {
+.shen_cats__grid > .shen_loading {
+  grid-column: 1 / -1;
+}
+
+.shen_cat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px 14px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid rgba(80, 68, 55, 0.10);
+  border-radius: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.shen_cat-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(138, 113, 88, 0.36);
+  box-shadow: 0 16px 34px rgba(96, 78, 58, 0.12);
+}
+
+.shen_cat-card__icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  font-size: 23px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.shen_cat-card:hover .shen_cat-card__icon {
+  color: #fffaf2;
+  background: var(--shen_accent);
+}
+
+.shen_cat-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink);
+}
+
+.shen_cat-card__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_cat-card:hover .shen_cat-card__go {
+  color: var(--shen_accent);
+}
+
+/* ================= 5. 精选好物 ================= */
+.shen_featured__tabsrow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_featured__tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shen_featured__tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.shen_featured__tab {
+  position: relative;
+  flex: none;
+  padding: 0 0 12px;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink_soft);
+  background: none;
+  border: none;
+  transition: color 0.25s ease;
+}
+
+.shen_featured__tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--shen_ink);
+  border-radius: 2px;
+  opacity: 0;
+  transform: scaleX(0.4);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.shen_featured__tab:hover {
+  color: var(--shen_accent);
+}
+
+.shen_featured__tab--active,
+.shen_featured__tab--active:hover {
+  color: var(--shen_ink);
+  font-weight: 700;
+}
+
+.shen_featured__tab--active::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+.shen_featured__hint {
+  flex: none;
+  padding-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_featured__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  min-height: 120px;
+}
+
+.shen_featured__grid > .shen_loading,
+.shen_featured__grid > .shen_empty {
+  grid-column: 1 / -1;
+}
+
+/* 商品卡片 */
+.shen_pcard {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 12px 12px 16px;
+  background: #ffffff;
+  border: 1px solid rgba(80, 68, 55, 0.08);
+  border-radius: 12px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.shen_pcard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(138, 113, 88, 0.32);
+  box-shadow: 0 20px 40px rgba(96, 78, 58, 0.14);
+}
+
+.shen_pcard__cover {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  aspect-ratio: 1 / 1;
+  background: var(--shen_bg_soft);
+}
+
+.shen_pcard__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.shen_pcard:hover .shen_pcard__cover img {
+  transform: scale(1.06);
+}
+
+.shen_pcard__badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: calc(100% - 20px);
+}
+
+.shen_pcard__tag {
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--shen_accent);
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid rgba(138, 113, 88, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.shen_pcard__tag--hot {
+  color: var(--shen_err);
+  border-color: rgba(180, 71, 60, 0.22);
+}
+
+.shen_pcard__cat {
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_pcard__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--shen_ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 45px;
+}
+
+.shen_pcard__price {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--shen_accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ================= 6. 灵感空间 ================= */
+.shen_inspiration__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.shen_inspiration__card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  height: 330px;
+  border-radius: 14px;
+  background: var(--shen_bg_soft);
+}
+
+.shen_inspiration__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.shen_inspiration__card:hover .shen_inspiration__img {
+  transform: scale(1.05);
+}
+
+.shen_inspiration__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(47, 42, 37, 0) 28%, rgba(47, 42, 37, 0.74) 100%);
+}
+
+.shen_inspiration__content {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 26px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  color: #fffdf9;
+}
+
+.shen_inspiration__tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border: 1px solid rgba(255, 253, 249, 0.55);
+  border-radius: 999px;
+}
+
+.shen_inspiration__title {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.shen_inspiration__desc {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: rgba(255, 253, 249, 0.88);
+}
+
+.shen_inspiration__go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  transition: gap 0.25s ease;
+}
+
+.shen_inspiration__go i {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.shen_inspiration__card:hover .shen_inspiration__go {
+  gap: 8px;
+}
+
+.shen_inspiration__card:hover .shen_inspiration__go i {
   transform: translateX(3px);
 }
 
-/* ---------------- 分类 tab ---------------- */
-.shen_tabs-row {
+/* ================= 7. 服务保障 ================= */
+.shen_service {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 24px 6px;
+  background: #ffffff;
+  border: 1px solid rgba(80, 68, 55, 0.10);
+  border-radius: 14px;
+}
+
+.shen_service__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 20px;
+}
+
+.shen_service__item + .shen_service__item {
+  border-left: 1px solid var(--shen_line);
+}
+
+.shen_service__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  font-size: 21px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 50%;
+}
+
+.shen_service__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.5;
+}
+
+.shen_service__title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink);
+}
+
+.shen_service__desc {
+  font-size: 12px;
+  color: var(--shen_ink_mute);
+}
+
+/* ================= 8. 页脚 ================= */
+.shen_ikea-footer {
+  margin-top: 64px;
+  background: #f7f3ec;
+  border-top: 1px solid var(--shen_line);
+}
+
+.shen_ikea-footer__inner {
+  grid-template-columns: 1.6fr repeat(4, 1fr);
+  gap: 28px;
+  padding: 52px 0 40px;
+}
+
+.shen_ikea-footer .shen_footer__title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.shen_ikea-footer .shen_footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1.9;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.shen_ikea-footer .shen_footer__link i {
+  font-size: 14px;
+  color: var(--shen_accent_soft);
+}
+
+.shen_ikea-footer .shen_footer__link:hover {
+  color: var(--shen_accent);
+  transform: translateX(2px);
+}
+
+.shen_ikea-footer .shen_footer__link:hover i {
+  color: var(--shen_accent);
+}
+
+.shen_ikea-footer__bar {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 18px;
-  margin: 22px 0 24px;
+  gap: 12px;
+  padding: 18px 0;
+  text-align: left;
 }
 
-.shen_tabs {
+.shen_ikea-footer__bar-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 16px;
 }
 
-.shen_tab {
-  padding: 8px 18px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  line-height: 1.4;
+.shen_ikea-footer__bar-links a {
   color: var(--shen_ink_soft);
-  background: rgba(255, 253, 249, 0.72);
-  border: 1px solid var(--shen_line);
-  border-radius: 999px;
-  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease,
-    transform 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.25s ease;
 }
 
-.shen_tab:hover {
+.shen_ikea-footer__bar-links a:hover {
   color: var(--shen_accent);
-  border-color: rgba(138, 113, 88, 0.4);
-  transform: translateY(-2px);
 }
 
-.shen_tab--active,
-.shen_tab--active:hover {
-  color: #fffaf2;
+/* ================= 9. 项目信息条 ================= */
+.shen_home-project {
+  padding: 14px 16px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  color: rgba(255, 250, 242, 0.82);
   background: var(--shen_ink);
-  border-color: var(--shen_ink);
-  box-shadow: 0 10px 22px rgba(47, 42, 37, 0.18);
-  transform: translateY(-2px);
 }
 
-.shen_index-hint {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
-}
-
-/* ---------------- 商品卡片补充 ---------------- */
-.shen_goods-wrap {
-  min-height: 120px;
-}
-
-.shen_goods__badge {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 1;
-  padding: 3px 10px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-  background: rgba(255, 253, 249, 0.88);
-  border: 1px solid rgba(138, 113, 88, 0.22);
-  border-radius: 999px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-.shen_goods__tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.shen_goods__material {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
-  white-space: nowrap;
-}
-
-.shen_goods__price {
-  font-variant-numeric: tabular-nums;
-}
-
-.shen_goods__more {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 2px;
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-}
-
-.shen_goods__more i {
-  transition: transform 0.3s ease;
-}
-
-.shen_goods:hover .shen_goods__more i {
-  transform: translateX(4px);
-}
-
-/* ---------------- 特色入口 ---------------- */
-.shen_feature-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 22px;
-  margin-top: 24px;
-}
-
-.shen_feature {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
-  padding: 28px 26px;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: linear-gradient(150deg, rgba(255, 253, 249, 0.94), rgba(250, 245, 238, 0.62));
-  box-shadow: var(--shen_shadow);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.shen_feature::after {
-  content: "";
-  position: absolute;
-  right: -46px;
-  top: -46px;
-  width: 128px;
-  height: 128px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 179, 154, 0.36), transparent 70%);
-  transition: transform 0.5s ease;
-  pointer-events: none;
-}
-
-.shen_feature:hover {
-  transform: translateY(-6px);
-  border-color: rgba(138, 113, 88, 0.38);
-  box-shadow: var(--shen_shadow_hover);
-}
-
-.shen_feature:hover::after {
-  transform: scale(1.5);
-}
-
-.shen_feature__icon {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-bottom: 4px;
-  font-size: 24px;
-  color: var(--shen_accent);
-  background: var(--shen_accent_bg);
-  border-radius: 16px;
-}
-
-.shen_feature:hover .shen_feature__icon {
-  animation: shen_floatY 1.8s ease-in-out infinite;
-}
-
-@keyframes shen_floatY {
-  0%,
-  100% {
-    transform: translateY(0);
+/* ================= 响应式（PC 优先，兼顾窄屏） ================= */
+@media (max-width: 1180px) {
+  .shen_ikea-nav .shen_nav__link {
+    padding: 8px 7px;
+    font-size: 13px;
   }
-  50% {
-    transform: translateY(-5px);
+
+  .shen_search__input {
+    width: 96px;
+  }
+
+  .shen_search__input:focus {
+    width: 130px;
   }
 }
 
-.shen_feature__title {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 2px;
-}
-
-.shen_feature__desc {
-  font-size: 13px;
-  line-height: 1.8;
-  color: var(--shen_ink_soft);
-}
-
-.shen_feature__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: auto;
-  padding-top: 8px;
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--shen_accent);
-}
-
-.shen_feature__go i {
-  transition: transform 0.3s ease;
-}
-
-.shen_feature:hover .shen_feature__go i {
-  transform: translateX(4px);
-}
-
-/* ---------------- 项目信息条 ---------------- */
-.shen_project-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-top: 44px;
-  padding: 18px 26px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
-  background: rgba(255, 253, 249, 0.72);
-  border: 1px solid var(--shen_line);
-  border-radius: 999px;
-  box-shadow: 0 10px 26px rgba(96, 78, 58, 0.06);
-}
-
-.shen_project-bar__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.shen_project-bar__item i {
-  font-size: 15px;
-  color: var(--shen_accent);
-}
-
-.shen_project-bar__divider {
-  color: var(--shen_accent_soft);
-}
-
-/* ---------------- 页脚层级 ---------------- */
-.shen_footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* ---------------- 响应式 ---------------- */
-@media (max-width: 900px) {
-  .shen_banner__content {
-    max-width: 440px;
+@media (max-width: 1024px) {
+  .shen_ikea-header__inner {
+    flex-wrap: wrap;
+    padding: 10px 0;
+    gap: 8px 14px;
   }
 
-  .shen_section__head {
-    align-items: center;
+  .shen_ikea-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .shen_ikea-tools {
+    margin-left: auto;
+  }
+
+  .shen_ikea-footer__inner {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .shen_cats__grid,
+  .shen_featured__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shen_inspiration__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_service {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 0;
+  }
+
+  .shen_service__item:nth-child(3) {
+    border-left: none;
   }
 }
 
 @media (max-width: 720px) {
-  .shen_index-main {
-    padding-top: 18px;
+  .shen_utility__left {
+    display: none;
   }
 
-  .shen_banner {
-    border-radius: var(--shen_radius);
+  .shen_utility__inner {
+    justify-content: center;
   }
 
-  .shen_banner__swiper {
-    height: 300px;
+  .shen_ikea-tool {
+    padding: 8px 7px;
+    font-size: 12px;
   }
 
-  .shen_banner__content {
-    max-width: 360px;
-    margin: 0 22px;
+  .shen_search {
+    display: none;
   }
 
-  .shen_banner__title {
-    letter-spacing: 2px;
+  .shen_hero {
+    margin-top: 12px;
+    border-radius: 12px;
   }
 
-  .shen_banner__desc {
+  .shen_hero__swiper {
+    height: 400px;
+  }
+
+  .shen_hero__content {
+    margin: 0 22px 28px;
+  }
+
+  .shen_hero__desc {
     font-size: 13px;
   }
 
-  .shen_section__head {
+  .shen_hero__arrow {
+    display: none;
+  }
+
+  .shen_home .shen_section__title {
+    font-size: 22px;
+  }
+
+  .shen_cats,
+  .shen_featured,
+  .shen_inspiration,
+  .shen_service {
+    margin-top: 46px;
+  }
+
+  .shen_ikea-head {
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 8px;
   }
 
-  .shen_project-bar {
-    border-radius: var(--shen_radius);
-    line-height: 1.8;
-  }
-}
-
-@media (max-width: 560px) {
-  .shen_banner__swiper {
+  .shen_inspiration__card {
     height: 280px;
   }
 
-  .shen_banner__content {
-    margin: 0 18px;
+  .shen_ikea-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    padding: 36px 0 26px;
   }
 
-  .shen_banner__eyebrow {
-    letter-spacing: 2px;
+  .shen_home-project {
+    letter-spacing: 0.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .shen_cats__grid,
+  .shen_featured__grid {
+    grid-template-columns: 1fr;
   }
 
-  .shen_banner__title {
-    font-size: 22px;
-    letter-spacing: 1px;
+  .shen_service {
+    grid-template-columns: 1fr;
   }
 
-  .shen_banner__desc {
-    margin-top: 10px;
-  }
-
-  .shen_banner__btn {
-    margin-top: 16px;
-    padding: 10px 20px;
-    font-size: 13px;
-  }
-
-  .shen_banner__pagination {
-    right: 16px !important;
-    bottom: 12px !important;
-  }
-
-  .shen_tab {
-    padding: 7px 14px;
-    font-size: 12px;
-  }
-
-  .shen_feature {
-    padding: 22px 20px;
-  }
-
-  .shen_project-bar {
-    padding: 14px 18px;
-    font-size: 12px;
-  }
-
-  .shen_project-bar__divider {
-    display: none;
+  .shen_service__item + .shen_service__item {
+    border-left: none;
+    border-top: 1px solid var(--shen_line);
+    padding-top: 14px;
   }
 }

@@ -2,6 +2,7 @@
 <!--
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 首页（index.html）
+版式参考 IKEA 中国官网：服务细条 / 吸顶主导航 / 全宽轮播 / 分类快捷入口 / 精选好物 / 灵感空间 / 服务保障 / 多列页脚
 -->
 <html lang="zh-CN">
 <head>
@@ -16,15 +17,24 @@
   <link rel="stylesheet" href="./css/shen_common.css">
   <link rel="stylesheet" href="./css/shen_index.css">
 </head>
-<body>
-  <!-- 背景：粒子连线画布 + 柔光 -->
-  <canvas id="shen_canvas" class="shen_canvas" aria-hidden="true"></canvas>
-  <div class="shen_glow shen_glow--left" aria-hidden="true"></div>
-  <div class="shen_glow shen_glow--right" aria-hidden="true"></div>
+<body class="shen_home">
 
-  <!-- ================= 标准页头 ================= -->
-  <header class="shen_header">
-    <div class="shen_header__inner">
+  <!-- ================= 1. 顶部服务细条 ================= -->
+  <div class="shen_utility">
+    <div class="shen_utility__inner">
+      <p class="shen_utility__left">家居好物 · 原木素色生活提案</p>
+      <nav class="shen_utility__links" aria-label="服务导航">
+        <a class="shen_utility__link" href="./about.html"><i class="ri-store-3-line"></i>配送服务</a>
+        <a class="shen_utility__link" href="./about.html"><i class="ri-home-4-line"></i>门店信息</a>
+        <a class="shen_utility__link" href="./about.html"><i class="ri-customer-service-2-line"></i>客服中心</a>
+        <a class="shen_utility__link" href="./database.html"><i class="ri-database-2-line"></i>数据库测试</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ================= 2. 主导航（白色、吸顶、滚动加阴影） ================= -->
+  <header class="shen_header shen_ikea-header">
+    <div class="shen_header__inner shen_ikea-header__inner">
       <a class="shen_brand" href="./index.html">
         <span class="shen_brand__mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>
         <span class="shen_brand__text">
@@ -33,160 +43,227 @@
         </span>
       </a>
 
-      <nav class="shen_nav" aria-label="主导航">
+      <nav class="shen_nav shen_ikea-nav" aria-label="主导航">
         <a class="shen_nav__link" href="./index.html">首页</a>
         <a class="shen_nav__link" href="./list.html">全部商品</a>
-        <a class="shen_nav__link" href="./search.html">搜索</a>
-        <a class="shen_nav__link" href="./list.html" title="商品详情示例入口，请从商品卡片进入">商品详情</a>
-        <a class="shen_nav__link" href="./ai-advisor.html">AI 顾问</a>
-        <a class="shen_nav__link" href="./about.html">关于</a>
-        <a class="shen_nav__link" href="./profile.html">我的</a>
-        <a class="shen_nav__link" href="./login.html">登录</a>
-        <a class="shen_nav__link" href="./register.html">注册</a>
-        <a class="shen_nav__link" href="./admin-dashboard.html" data-shen_admin="1">管理端</a>
-        <a class="shen_nav__link" href="./database.html">数据库测试</a>
+        <a class="shen_nav__link" href="./list.html?categoryId=1">收纳用品</a>
+        <a class="shen_nav__link" href="./list.html?categoryId=2">客厅家具</a>
+        <a class="shen_nav__link" href="./list.html?categoryId=3">卧室家具</a>
+        <a class="shen_nav__link" href="./list.html?categoryId=4">灯具照明</a>
+        <a class="shen_nav__link" href="./list.html?categoryId=5">软装布艺</a>
+        <a class="shen_nav__link" href="./ai-advisor.html">AI家居顾问</a>
       </nav>
 
-      <!-- 用户区由 shen_common.js 的 shen_initHeader() 自动渲染 -->
-      <div class="shen_header__user" id="shen_header_user"></div>
+      <div class="shen_ikea-tools">
+        <form class="shen_search" id="shen_search_form" role="search" action="./search.html" method="get">
+          <i class="ri-search-line shen_search__icon" aria-hidden="true"></i>
+          <input
+            class="shen_search__input"
+            id="shen_search_input"
+            name="kw"
+            type="search"
+            placeholder="搜索家居好物"
+            aria-label="搜索商品"
+            autocomplete="off">
+          <button class="shen_search__btn" type="submit" aria-label="搜索">
+            <i class="ri-search-line"></i>
+          </button>
+        </form>
+        <a class="shen_ikea-tool" href="./profile.html"><i class="ri-user-line"></i>我的</a>
+        <a class="shen_ikea-tool" href="./login.html"><i class="ri-login-box-line"></i>登录</a>
+        <a class="shen_ikea-tool shen_ikea-tool--admin" href="./admin-dashboard.html"><i class="ri-dashboard-line"></i>管理端</a>
+      </div>
     </div>
   </header>
 
-  <!-- ================= 主体 ================= -->
-  <main class="shen_index-main">
-    <div class="shen_container">
+  <main class="shen_home-main">
 
-      <!-- 1. 轮播区 -->
-      <section class="shen_banner" aria-label="精选家居场景轮播">
-        <div class="swiper shen_banner__swiper">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide shen_banner__slide">
-              <img
-                class="shen_banner__img"
-                src="./images/banner/shen_banner_01.svg"
-                alt="原木客厅与绿植家居场景"
-                onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
-              <div class="shen_banner__content">
-                <span class="shen_banner__eyebrow">HOME GOODS · 2026</span>
-                <h1 class="shen_banner__title">原木素色，生活本来的样子</h1>
-                <p class="shen_banner__desc">从收纳到客厅，从一盏灯到一块布，这里收录值得久处的家居好物。</p>
-                <a class="shen_btn shen_btn--primary shen_banner__btn" href="./list.html">
-                  进入全部商品 <i class="ri-arrow-right-line"></i>
-                </a>
+    <!-- ================= 3. Hero 大图轮播 ================= -->
+    <section class="shen_hero" aria-label="精选家居场景轮播">
+      <div class="swiper shen_hero__swiper">
+        <div class="swiper-wrapper">
+          <article class="swiper-slide shen_hero__slide">
+            <img
+              class="shen_hero__img"
+              src="./images/banner/shen_banner_01.svg"
+              alt="原木客厅与绿植家居场景"
+              onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
+            <span class="shen_hero__shade" aria-hidden="true"></span>
+            <div class="shen_hero__content">
+              <span class="shen_hero__eyebrow">NATURAL HOME · 2026</span>
+              <h1 class="shen_hero__title">把自然，安放成家</h1>
+              <p class="shen_hero__desc">原木的温润、素色的留白，让日常回到安静而明亮的样子。</p>
+              <div class="shen_hero__actions">
+                <a class="shen_hero__btn shen_hero__btn--solid" href="./list.html">选购好物 <i class="ri-arrow-right-line"></i></a>
+                <a class="shen_hero__btn shen_hero__btn--light" href="./ai-advisor.html"><i class="ri-sparkling-2-line"></i>AI 帮我选</a>
               </div>
             </div>
+          </article>
 
-            <div class="swiper-slide shen_banner__slide">
-              <img
-                class="shen_banner__img"
-                src="./images/banner/shen_banner_02.svg"
-                alt="藤编收纳与布艺家居场景"
-                onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
-              <div class="shen_banner__content">
-                <span class="shen_banner__eyebrow">NATURAL TEXTURE</span>
-                <h2 class="shen_banner__title">一器一物，安放日常</h2>
-                <p class="shen_banner__desc">藤编的呼吸感与原木的温润，让收纳与陈列也成为空间的一部分。</p>
-                <a class="shen_btn shen_btn--primary shen_banner__btn" href="./list.html">
-                  进入全部商品 <i class="ri-arrow-right-line"></i>
-                </a>
+          <article class="swiper-slide shen_hero__slide">
+            <img
+              class="shen_hero__img"
+              src="./images/banner/shen_banner_02.svg"
+              alt="藤编收纳与布艺家居场景"
+              onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
+            <span class="shen_hero__shade" aria-hidden="true"></span>
+            <div class="shen_hero__content">
+              <span class="shen_hero__eyebrow">SMART STORAGE</span>
+              <h2 class="shen_hero__title">一器一物，各得其所</h2>
+              <p class="shen_hero__desc">藤编、原木与亚克力，用恰到好处的收纳让空间重新呼吸。</p>
+              <div class="shen_hero__actions">
+                <a class="shen_hero__btn shen_hero__btn--solid" href="./list.html">选购好物 <i class="ri-arrow-right-line"></i></a>
+                <a class="shen_hero__btn shen_hero__btn--light" href="./ai-advisor.html"><i class="ri-sparkling-2-line"></i>AI 帮我选</a>
               </div>
             </div>
+          </article>
 
-            <div class="swiper-slide shen_banner__slide">
-              <img
-                class="shen_banner__img"
-                src="./images/banner/shen_banner_03.svg"
-                alt="绿植与暖光家居场景"
-                onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
-              <div class="shen_banner__content">
-                <span class="shen_banner__eyebrow">SOFT &amp; LIVELY</span>
-                <h2 class="shen_banner__title">把自然，搬进家里</h2>
-                <p class="shen_banner__desc">绿植、灯光与柔软布艺，用细节让家保持松弛与明亮。</p>
-                <a class="shen_btn shen_btn--primary shen_banner__btn" href="./list.html">
-                  进入全部商品 <i class="ri-arrow-right-line"></i>
-                </a>
+          <article class="swiper-slide shen_hero__slide">
+            <img
+              class="shen_hero__img"
+              src="./images/banner/shen_banner_03.svg"
+              alt="绿植与暖光家居场景"
+              onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
+            <span class="shen_hero__shade" aria-hidden="true"></span>
+            <div class="shen_hero__content">
+              <span class="shen_hero__eyebrow">BEDROOM RENEW</span>
+              <h2 class="shen_hero__title">睡进一片原木色</h2>
+              <p class="shen_hero__desc">柔软布艺与暖光相伴，为卧室留一段慢下来的时间。</p>
+              <div class="shen_hero__actions">
+                <a class="shen_hero__btn shen_hero__btn--solid" href="./list.html">选购好物 <i class="ri-arrow-right-line"></i></a>
+                <a class="shen_hero__btn shen_hero__btn--light" href="./ai-advisor.html"><i class="ri-sparkling-2-line"></i>AI 帮我选</a>
               </div>
             </div>
-          </div>
-          <!-- 可点击分页指示点（呼吸动画） -->
-          <div class="swiper-pagination shen_banner__pagination"></div>
-        </div>
-      </section>
-
-      <!-- 2. 分类 tab + 热门商品 -->
-      <section class="shen_section shen_index-section" aria-labelledby="shen_goods_title">
-        <div class="shen_section__head">
-          <div>
-            <h2 class="shen_section__title" id="shen_goods_title">热门好物</h2>
-            <p class="shen_section__desc">点击分类切换，发现合心意的家居单品</p>
-          </div>
-          <a class="shen_section__more" href="./list.html">查看全部 <i class="ri-arrow-right-line"></i></a>
+          </article>
         </div>
 
-        <div class="shen_tabs-row">
-          <div class="shen_tabs" id="shen_category_tabs" role="tablist" aria-label="商品分类">
-            <button class="shen_tab shen_tab--active" type="button" data-category="0" role="tab" aria-selected="true">全部</button>
-          </div>
-          <span class="shen_index-hint" id="shen_goods_hint">正在加载分类…</span>
+        <button class="shen_hero__arrow shen_hero__arrow--prev" type="button" aria-label="上一张">
+          <i class="ri-arrow-left-s-line"></i>
+        </button>
+        <button class="shen_hero__arrow shen_hero__arrow--next" type="button" aria-label="下一张">
+          <i class="ri-arrow-right-s-line"></i>
+        </button>
+        <div class="swiper-pagination shen_hero__pagination"></div>
+      </div>
+      <!-- 粒子画布仅覆盖 Hero 区域 -->
+      <canvas id="shen_canvas" class="shen_hero__canvas" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ================= 4. 分类快捷入口 ================= -->
+    <section class="shen_section shen_cats" aria-labelledby="shen_cats_title">
+      <div class="shen_ikea-head">
+        <h2 class="shen_section__title" id="shen_cats_title">按空间挑选</h2>
+        <a class="shen_section__more" href="./list.html">全部分类 <i class="ri-arrow-right-line"></i></a>
+      </div>
+      <div class="shen_cats__grid" id="shen_cat_grid">
+        <div class="shen_loading"><span class="shen_loading__spinner"></span>正在加载分类…</div>
+      </div>
+    </section>
+
+    <!-- ================= 5. 精选好物 ================= -->
+    <section class="shen_section shen_featured" aria-labelledby="shen_goods_title">
+      <div class="shen_ikea-head">
+        <div class="shen_ikea-head__left">
+          <h2 class="shen_section__title" id="shen_goods_title">精选好物</h2>
+          <p class="shen_section__desc">按分类浏览，挑一件值得久处的家居单品</p>
         </div>
+        <a class="shen_section__more" href="./list.html">查看全部 <i class="ri-arrow-right-line"></i></a>
+      </div>
 
-        <div class="shen_goods-wrap" id="shen_goods_wrap" aria-live="polite">
-          <div class="shen_loading">
-            <span class="shen_loading__spinner"></span>正在加载好物…
-          </div>
+      <div class="shen_featured__tabsrow">
+        <div class="shen_featured__tabs" id="shen_category_tabs" role="tablist" aria-label="商品分类">
+          <button class="shen_featured__tab shen_featured__tab--active" type="button" data-category="0" role="tab" aria-selected="true">全部</button>
         </div>
-      </section>
+        <span class="shen_featured__hint" id="shen_goods_hint">正在加载好物…</span>
+      </div>
 
-      <!-- 3. 特色入口区 -->
-      <section class="shen_section" aria-labelledby="shen_feature_title">
-        <div class="shen_section__head">
-          <div>
-            <h2 class="shen_section__title" id="shen_feature_title">特色入口</h2>
-            <p class="shen_section__desc">三个入口，快速开始你的家居探索</p>
-          </div>
+      <div class="shen_featured__grid" id="shen_goods_wrap" aria-live="polite">
+        <div class="shen_loading"><span class="shen_loading__spinner"></span>正在加载好物…</div>
+      </div>
+    </section>
+
+    <!-- ================= 6. 灵感空间 ================= -->
+    <section class="shen_section shen_inspiration" aria-labelledby="shen_inspiration_title">
+      <div class="shen_ikea-head">
+        <div class="shen_ikea-head__left">
+          <h2 class="shen_section__title" id="shen_inspiration_title">灵感空间</h2>
+          <p class="shen_section__desc">从两个真实的生活场景出发，找到属于你的布置方式</p>
         </div>
+        <a class="shen_section__more" href="./list.html">更多灵感 <i class="ri-arrow-right-line"></i></a>
+      </div>
 
-        <div class="shen_feature-grid">
-          <a class="shen_feature" href="./ai-advisor.html">
-            <span class="shen_feature__icon"><i class="ri-sparkling-2-line"></i></span>
-            <h3 class="shen_feature__title">AI 家居顾问</h3>
-            <p class="shen_feature__desc">描述你的空间与喜好，获得搭配建议与好物清单。</p>
-            <span class="shen_feature__go">立即体验 <i class="ri-arrow-right-line"></i></span>
-          </a>
+      <div class="shen_inspiration__grid">
+        <a class="shen_inspiration__card" href="./list.html?categoryId=1">
+          <img
+            class="shen_inspiration__img"
+            src="./images/banner/shen_banner_02.svg"
+            alt="客厅收纳灵感场景"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
+          <span class="shen_inspiration__shade" aria-hidden="true"></span>
+          <span class="shen_inspiration__content">
+            <span class="shen_inspiration__tag">客厅 · 收纳</span>
+            <span class="shen_inspiration__title">客厅收纳灵感</span>
+            <span class="shen_inspiration__desc">用藤编与开放格，把杂物藏进看得见的秩序里。</span>
+            <span class="shen_inspiration__go">发现灵感 <i class="ri-arrow-right-line"></i></span>
+          </span>
+        </a>
 
-          <a class="shen_feature" href="./list.html">
-            <span class="shen_feature__icon"><i class="ri-store-3-line"></i></span>
-            <h3 class="shen_feature__title">全部商品</h3>
-            <p class="shen_feature__desc">按分类浏览家居好物，筛选属于你的日常。</p>
-            <span class="shen_feature__go">去逛一逛 <i class="ri-arrow-right-line"></i></span>
-          </a>
+        <a class="shen_inspiration__card" href="./list.html?categoryId=3">
+          <img
+            class="shen_inspiration__img"
+            src="./images/banner/shen_banner_03.svg"
+            alt="卧室焕新场景"
+            loading="lazy"
+            onerror="this.onerror=null;this.src='./images/banner/shen_banner_01.svg';">
+          <span class="shen_inspiration__shade" aria-hidden="true"></span>
+          <span class="shen_inspiration__content">
+            <span class="shen_inspiration__tag">卧室 · 焕新</span>
+            <span class="shen_inspiration__title">卧室焕新计划</span>
+            <span class="shen_inspiration__desc">换一套柔软布艺，让睡眠回到松弛与安静。</span>
+            <span class="shen_inspiration__go">发现灵感 <i class="ri-arrow-right-line"></i></span>
+          </span>
+        </a>
+      </div>
+    </section>
 
-          <a class="shen_feature" href="./profile.html">
-            <span class="shen_feature__icon"><i class="ri-user-heart-line"></i></span>
-            <h3 class="shen_feature__title">我的</h3>
-            <p class="shen_feature__desc">查看账号信息与个人资料，管理你的家居心愿单。</p>
-            <span class="shen_feature__go">进入个人中心 <i class="ri-arrow-right-line"></i></span>
-          </a>
-        </div>
-      </section>
+    <!-- ================= 7. 会员 / 服务保障 ================= -->
+    <section class="shen_service" aria-label="服务保障">
+      <div class="shen_service__item">
+        <span class="shen_service__icon"><i class="ri-shield-star-line"></i></span>
+        <span class="shen_service__text">
+          <strong class="shen_service__title">正品保障</strong>
+          <span class="shen_service__desc">官方直采，放心选购</span>
+        </span>
+      </div>
+      <div class="shen_service__item">
+        <span class="shen_service__icon"><i class="ri-refresh-line"></i></span>
+        <span class="shen_service__text">
+          <strong class="shen_service__title">七天无理由</strong>
+          <span class="shen_service__desc">到货不满意可退换</span>
+        </span>
+      </div>
+      <div class="shen_service__item">
+        <span class="shen_service__icon"><i class="ri-time-line"></i></span>
+        <span class="shen_service__text">
+          <strong class="shen_service__title">极速配送</strong>
+          <span class="shen_service__desc">下单后 48 小时内发出</span>
+        </span>
+      </div>
+      <div class="shen_service__item">
+        <span class="shen_service__icon"><i class="ri-customer-service-2-line"></i></span>
+        <span class="shen_service__text">
+          <strong class="shen_service__title">专属客服</strong>
+          <span class="shen_service__desc">一对一解答搭配问题</span>
+        </span>
+      </div>
+    </section>
 
-      <!-- 4. 项目信息条 -->
-      <section class="shen_project-bar" aria-label="项目信息">
-        <span class="shen_project-bar__item"><i class="ri-user-3-line"></i>姓名：沈畅</span>
-        <span class="shen_project-bar__divider">｜</span>
-        <span class="shen_project-bar__item"><i class="ri-id-card-line"></i>学号：24001010931</span>
-        <span class="shen_project-bar__divider">｜</span>
-        <span class="shen_project-bar__item"><i class="ri-home-heart-line"></i>项目：家居好物</span>
-        <span class="shen_project-bar__divider">｜</span>
-        <span class="shen_project-bar__item"><i class="ri-price-tag-3-line"></i>类别：自选</span>
-      </section>
-
-    </div>
   </main>
 
-  <!-- ================= 标准页脚 ================= -->
-  <footer class="shen_footer">
-    <div class="shen_footer__inner">
+  <!-- ================= 8. 页脚（多列链接） ================= -->
+  <footer class="shen_footer shen_ikea-footer">
+    <div class="shen_footer__inner shen_ikea-footer__inner">
       <div class="shen_footer__col shen_footer__col--brand">
         <a class="shen_brand" href="./index.html">
           <span class="shen_brand__mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>
@@ -199,31 +276,58 @@
       </div>
 
       <div class="shen_footer__col">
-        <h4 class="shen_footer__title">快捷导航</h4>
-        <a class="shen_footer__link" href="./list.html">全部商品</a>
-        <a class="shen_footer__link" href="./search.html">搜索好物</a>
-        <a class="shen_footer__link" href="./ai-advisor.html">AI 家居顾问</a>
-        <a class="shen_footer__link" href="./profile.html">我的</a>
-      </div>
-
-      <div class="shen_footer__col">
-        <h4 class="shen_footer__title">更多页面</h4>
+        <h4 class="shen_footer__title">关于家居好物</h4>
         <a class="shen_footer__link" href="./about.html">品牌故事</a>
-        <a class="shen_footer__link" href="./detail.html?id=1">商品详情示例</a>
-        <a class="shen_footer__link" href="./admin-dashboard.html">管理端</a>
-        <a class="shen_footer__link" href="./database.html">数据库测试</a>
-        <a class="shen_footer__link" href="./login.html">登录 / 注册</a>
+        <a class="shen_footer__link" href="./list.html">全部商品</a>
+        <a class="shen_footer__link" href="./ai-advisor.html">AI 家居顾问</a>
+        <a class="shen_footer__link" href="./search.html">搜索好物</a>
       </div>
 
       <div class="shen_footer__col">
-        <h4 class="shen_footer__title">课程信息</h4>
-        <p class="shen_footer__desc">沈畅 · 24001010931</p>
-        <p class="shen_footer__desc">高级网页设计 I · 三级项目</p>
-        <p class="shen_footer__desc">项目类别：自选</p>
+        <h4 class="shen_footer__title">购物指南</h4>
+        <a class="shen_footer__link" href="./list.html">商品列表</a>
+        <a class="shen_footer__link" href="./detail.html?id=1">商品详情示例</a>
+        <a class="shen_footer__link" href="./profile.html">我的账户</a>
+        <a class="shen_footer__link" href="./register.html">注册会员</a>
+      </div>
+
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">客户服务</h4>
+        <a class="shen_footer__link" href="./login.html">登录</a>
+        <a class="shen_footer__link" href="./admin-dashboard.html">管理端</a>
+        <a class="shen_footer__link" href="./admin-category.html">分类管理</a>
+        <a class="shen_footer__link" href="./admin-goods.html">商品管理</a>
+        <a class="shen_footer__link" href="./admin-user.html">用户管理</a>
+        <a class="shen_footer__link" href="./admin-login.html">管理员登录</a>
+        <a class="shen_footer__link" href="./database.html">数据库测试</a>
+      </div>
+
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">关注我们</h4>
+        <a class="shen_footer__link" href="./about.html"><i class="ri-mail-line"></i> 微信公众号</a>
+        <a class="shen_footer__link" href="./about.html"><i class="ri-heart-line"></i> 小红书</a>
+        <a class="shen_footer__link" href="./about.html"><i class="ri-information-line"></i> 联系我们</a>
+        <a class="shen_footer__link" href="./register.html"><i class="ri-user-add-line"></i> 加入会员</a>
       </div>
     </div>
-    <div class="shen_footer__bar">© 2026 家居好物 · 沈畅 24001010931</div>
+
+    <div class="shen_footer__bar shen_ikea-footer__bar">
+      <span>沈畅 · 24001010931 · 家居好物</span>
+      <span class="shen_ikea-footer__bar-links">
+        <a href="./index.html">首页</a>
+        <a href="./about.html">关于</a>
+        <a href="./login.html">登录</a>
+        <a href="./register.html">注册</a>
+        <a href="./database.html">数据库测试</a>
+        <a href="./admin-dashboard.html">管理端</a>
+      </span>
+    </div>
   </footer>
+
+  <!-- ================= 9. 项目信息条（页面最底部） ================= -->
+  <div class="shen_home-project" aria-label="项目信息">
+    姓名：沈畅 ｜ 学号：24001010931 ｜ 项目：家居好物 ｜ 类别：自选
+  </div>
 
   <script src="./js/swiper-bundle.min.js"></script>
   <script src="./js/shen_common.js"></script>
