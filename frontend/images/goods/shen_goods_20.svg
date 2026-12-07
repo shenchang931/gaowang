@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="shenBg20" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f2ea"/>
+      <stop offset="1" stop-color="#ecdfce"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#shenBg20)"/>
+  <circle cx="400" cy="262" r="170" fill="#ffffff" opacity="0.3"/>
+  <path d="M150 494H650" stroke="#d0bca2" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="400" cy="486" rx="110" ry="14" fill="#dbc7ad" opacity="0.55"/>
+  <g stroke="#8a7158" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 284Q386 218 348 176M400 284Q400 212 400 158M400 284Q416 220 456 184" fill="none" stroke-width="4"/>
+    <rect x="354" y="284" width="92" height="18" rx="8" fill="#b99c7c" stroke-width="5"/>
+    <path d="M372 302C340 322 318 362 318 402Q318 468 400 476Q482 468 482 402C482 362 460 322 428 302Z" fill="#c9b39a"/>
+    <ellipse cx="348" cy="176" rx="15" ry="15" fill="#dccbb3" stroke-width="4"/>
+    <ellipse cx="400" cy="158" rx="15" ry="15" fill="#dccbb3" stroke-width="4"/>
+    <ellipse cx="456" cy="184" rx="15" ry="15" fill="#dccbb3" stroke-width="4"/>
+    <circle cx="348" cy="176" r="6" fill="#8a7158" stroke-width="3"/>
+    <circle cx="400" cy="158" r="6" fill="#8a7158" stroke-width="3"/>
+    <circle cx="456" cy="184" r="6" fill="#8a7158" stroke-width="3"/>
+  </g>
+  <g stroke="#345f45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="372" cy="230" rx="9" ry="20" fill="#3f7d52" transform="rotate(-34 372 230)"/>
+    <ellipse cx="428" cy="238" rx="9" ry="20" fill="#5a9470" transform="rotate(34 428 238)"/>
+    <ellipse cx="386" cy="266" rx="8" ry="17" fill="#5a9470" transform="rotate(-24 386 266)"/>
+  </g>
+</svg>

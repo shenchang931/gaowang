@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 搜索结果页
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索好物 | 家居好物</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_search.css">
+</head>
+<body>
+  <!-- 标准页头 -->
+  <header class="shen_header">
+    <div class="shen_header__inner">
+      <a class="shen_brand" href="./index.html">
+        <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+        <span class="shen_brand__text">
+          <span class="shen_brand__name">家居好物</span>
+          <span class="shen_brand__slogan">原木素色生活提案</span>
+        </span>
+      </a>
+      <nav class="shen_nav">
+        <a class="shen_nav__link" href="./index.html">首页</a>
+        <a class="shen_nav__link" href="./list.html">全部商品</a>
+        <a class="shen_nav__link" href="./search.html">搜索</a>
+        <a class="shen_nav__link" href="./ai-advisor.html">AI 顾问</a>
+        <a class="shen_nav__link" href="./about.html">关于</a>
+        <a class="shen_nav__link" href="./profile.html">我的</a>
+        <a class="shen_nav__link" href="./admin-dashboard.html">管理端</a>
+      </nav>
+      <div class="shen_header__user" id="shen_header_user"></div>
+    </div>
+  </header>
+
+  <main class="shen_page shen_search">
+    <!-- 搜索区 -->
+    <section class="shen_search__hero">
+      <nav class="shen_search__breadcrumb" aria-label="面包屑">
+        <a href="./index.html"><i class="ri-home-4-line"></i>首页</a>
+        <span class="shen_search__breadcrumb-sep">/</span>
+        <span>搜索</span>
+      </nav>
+      <h1 class="shen_search__title">搜索家居好物</h1>
+      <p class="shen_search__desc">输入商品名称、材质或场景关键词，找到属于你的那件器物。</p>
+
+      <form class="shen_search__box" id="shen_search_form" role="search">
+        <i class="ri-search-2-line shen_search__box-icon"></i>
+        <input
+          class="shen_search__input"
+          id="shen_search_input"
+          type="search"
+          name="kw"
+          placeholder="试试搜索「收纳」「原木」「客厅」…"
+          autocomplete="off"
+          aria-label="搜索关键词"
+        >
+        <button class="shen_btn shen_btn--primary shen_search__submit" type="submit">
+          <i class="ri-search-line"></i>搜索
+        </button>
+      </form>
+    </section>
+
+    <!-- 无关键词：搜索历史 + 热门搜索 -->
+    <section class="shen_search__panel" id="shen_search_default">
+      <div class="shen_search__block">
+        <div class="shen_search__block-head">
+          <h2 class="shen_search__block-title"><i class="ri-history-line"></i>搜索历史</h2>
+          <button class="shen_search__clear" id="shen_search_clear" type="button">
+            <i class="ri-delete-bin-6-line"></i>清空
+          </button>
+        </div>
+        <div class="shen_search__chips" id="shen_search_history">
+          <p class="shen_search__hint">暂无搜索历史，试试下面的热门关键词。</p>
+        </div>
+      </div>
+
+      <div class="shen_search__block">
+        <div class="shen_search__block-head">
+          <h2 class="shen_search__block-title"><i class="ri-fire-line"></i>热门搜索</h2>
+        </div>
+        <div class="shen_search__chips" id="shen_search_hot"></div>
+      </div>
+    </section>
+
+    <!-- 搜索结果 -->
+    <section class="shen_search__result" id="shen_search_result" hidden>
+      <header class="shen_search__result-head">
+        <h2 class="shen_search__result-title">
+          搜索结果：<span class="shen_search__result-kw" id="shen_search_kw"></span>
+        </h2>
+        <span class="shen_search__result-count" id="shen_search_count">正在搜索…</span>
+      </header>
+      <div class="shen_search__body" id="shen_search_body">
+        <div class="shen_loading">
+          <span class="shen_loading__spinner"></span>
+          <span>正在搜索…</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 标准页脚 -->
+  <footer class="shen_footer">
+    <div class="shen_footer__inner">
+      <div class="shen_footer__col shen_footer__col--brand">
+        <a class="shen_brand" href="./index.html">
+          <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+          <span class="shen_brand__text">
+            <span class="shen_brand__name">家居好物</span>
+            <span class="shen_brand__slogan">原木素色生活提案</span>
+          </span>
+        </a>
+        <p class="shen_footer__desc">原木、素色与留白，收录值得久处的家居好物。</p>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">快捷导航</h4>
+        <a class="shen_footer__link" href="./index.html">首页</a>
+        <a class="shen_footer__link" href="./list.html">全部商品</a>
+        <a class="shen_footer__link" href="./search.html">搜索好物</a>
+        <a class="shen_footer__link" href="./ai-advisor.html">AI 顾问</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">友情链接</h4>
+        <a class="shen_footer__link" href="./about.html">品牌故事</a>
+        <a class="shen_footer__link" href="./profile.html">个人中心</a>
+        <a class="shen_footer__link" href="./admin-dashboard.html">管理端</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">课程信息</h4>
+        <p class="shen_footer__desc">沈畅 · 24001010931</p>
+        <p class="shen_footer__desc">高级网页设计 I · 三级项目</p>
+      </div>
+    </div>
+    <div class="shen_footer__bar">© 2026 家居好物 · 沈畅 24001010931</div>
+  </footer>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_search.js"></script>
+</body>
+</html>

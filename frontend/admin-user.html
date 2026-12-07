@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 管理端用户管理（admin-user.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>用户管理 | 家居好物 · 管理端</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_admin.css">
+</head>
+<body class="shen_admin_body">
+  <div class="shen_admin">
+    <aside class="shen_admin__sidebar" id="shen_admin_sidebar"></aside>
+
+    <div class="shen_admin__main">
+      <header class="shen_admin__topbar" id="shen_admin_topbar"></header>
+
+      <main class="shen_admin__content">
+        <section class="shen_admin__panel">
+          <div class="shen_admin__toolbar">
+            <div class="shen_admin__search">
+              <input class="shen_form__input" id="shen_user_kw" type="search" placeholder="搜索用户名 / 邮箱">
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_user_search" type="button">
+                <i class="ri-search-line"></i>搜索
+              </button>
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_user_reset" type="button">
+                <i class="ri-refresh-line"></i>重置
+              </button>
+            </div>
+            <button class="shen_btn shen_btn--primary shen_btn--sm" id="shen_user_add" type="button">
+              <i class="ri-add-line"></i>新增用户
+            </button>
+          </div>
+
+          <div class="shen_admin__table-wrap">
+            <table class="shen_admin__table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>用户名</th>
+                  <th>邮箱</th>
+                  <th>角色</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="shen_user_tbody">
+                <tr><td class="shen_admin__empty" colspan="6">正在加载用户…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="shen_admin__pager" id="shen_user_pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <dialog class="shen_admin__dialog" id="shen_user_dialog">
+    <div class="shen_admin__dialog-head">
+      <span class="shen_admin__dialog-title" id="shen_user_dialog_title">新增用户</span>
+      <button class="shen_admin__dialog-close" type="button" data-shen-close aria-label="关闭">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+
+    <form id="shen_user_form" novalidate>
+      <div class="shen_admin__dialog-body">
+        <div class="shen_admin__error" id="shen_user_form_error"></div>
+
+        <div class="shen_admin__form-grid">
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_user_username">用户名 *</label>
+            <input class="shen_form__input" id="shen_user_username" type="text" maxlength="20" placeholder="2-20 个字符">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_user_role">角色 *</label>
+            <select class="shen_form__input" id="shen_user_role">
+              <option value="user">普通用户（user）</option>
+              <option value="admin">管理员（admin）</option>
+            </select>
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_user_email">邮箱</label>
+            <input class="shen_form__input" id="shen_user_email" type="email" maxlength="80" placeholder="如：user@suwu.com">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_user_password">密码</label>
+            <input class="shen_form__input" id="shen_user_password" type="password" maxlength="40" placeholder="新增必填；编辑时留空表示不修改">
+          </div>
+        </div>
+      </div>
+
+      <div class="shen_admin__dialog-foot">
+        <button class="shen_btn shen_btn--ghost" type="button" data-shen-close>取消</button>
+        <button class="shen_btn shen_btn--primary" id="shen_user_save" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/shen_admin_user.js"></script>
+</body>
+</html>

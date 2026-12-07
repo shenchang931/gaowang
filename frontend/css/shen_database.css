@@ -1,0 +1,312 @@
+/*
+姓名：沈畅 | 学号：24001010931 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+:root {
+  --shen_bg: #faf7f2;
+  --shen_ink: #2f2a25;
+  --shen_ink_soft: #6f665c;
+  --shen_line: rgba(80, 68, 55, 0.12);
+  --shen_accent: #8a7158;
+  --shen_ok: #3f7d52;
+  --shen_ok_bg: rgba(63, 125, 82, 0.09);
+  --shen_err: #b4473c;
+  --shen_err_bg: rgba(180, 71, 60, 0.09);
+  --shen_card: rgba(255, 253, 249, 0.86);
+  --shen_shadow: 0 20px 50px rgba(96, 78, 58, 0.12);
+  --shen_radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  color: var(--shen_ink);
+  background:
+    radial-gradient(circle at 10% 6%, #fdf6ec 0%, transparent 48%),
+    radial-gradient(circle at 90% 88%, #eef1e8 0%, transparent 50%),
+    var(--shen_bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.shen_glow {
+  position: fixed;
+  width: 44vw;
+  height: 44vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.42;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.shen_glow--left {
+  left: -14vw;
+  top: -12vw;
+  background: #f2e3cb;
+}
+
+.shen_glow--right {
+  right: -16vw;
+  bottom: -14vw;
+  background: #dfe7d6;
+}
+
+.shen_page {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 92vw);
+  margin: 0 auto;
+  padding: 32px 0 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 头部 ---------- */
+.shen_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border: 1px solid var(--shen_line);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.66);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 24px rgba(96, 78, 58, 0.06);
+}
+
+.shen_brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.shen_brand__mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--shen_ink);
+  color: #fffaf2;
+  font-size: 17px;
+}
+
+.shen_brand__name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 4px;
+}
+
+.shen_back {
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--shen_accent);
+  text-decoration: none;
+  padding: 7px 16px;
+  border: 1px solid rgba(138, 113, 88, 0.28);
+  border-radius: 999px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.shen_back:hover {
+  background: var(--shen_ink);
+  color: #fffaf2;
+}
+
+/* ---------- 主体卡片 ---------- */
+.shen_main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 0;
+}
+
+.shen_card {
+  width: min(460px, 100%);
+  padding: 44px 40px 34px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  background: var(--shen_card);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shen_shadow);
+  text-align: center;
+}
+
+.shen_card__eyebrow {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--shen_accent);
+}
+
+.shen_card__title {
+  margin-top: 14px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.shen_card__desc {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--shen_ink_soft);
+}
+
+/* ---------- 表单 ---------- */
+.shen_form {
+  margin-top: 30px;
+  text-align: left;
+}
+
+.shen_form__item {
+  margin-bottom: 18px;
+}
+
+.shen_form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_form__input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  color: var(--shen_ink);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(80, 68, 55, 0.16);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shen_form__input:focus {
+  border-color: rgba(138, 113, 88, 0.6);
+  box-shadow: 0 0 0 4px rgba(138, 113, 88, 0.10);
+}
+
+.shen_form__submit {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 18px;
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: #fffaf2;
+  background: var(--shen_ink);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.25s ease, background 0.3s ease, opacity 0.3s ease;
+}
+
+.shen_form__submit:hover:not(:disabled) {
+  background: #453d34;
+  transform: translateY(-2px);
+}
+
+.shen_form__submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- 结果提示 ---------- */
+.shen_result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: left;
+  animation: shen_fade 0.35s ease;
+}
+
+.shen_result--success {
+  color: var(--shen_ok);
+  background: var(--shen_ok_bg);
+  border: 1px solid rgba(63, 125, 82, 0.28);
+}
+
+.shen_result--error {
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+  border: 1px solid rgba(180, 71, 60, 0.28);
+}
+
+.shen_result__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 50%;
+  font-size: 12px;
+  color: #fff;
+}
+
+.shen_result--success .shen_result__icon {
+  background: var(--shen_ok);
+}
+
+.shen_result--error .shen_result__icon {
+  background: var(--shen_err);
+}
+
+.shen_tip {
+  margin-top: 20px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+}
+
+@keyframes shen_fade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 页脚 ---------- */
+.shen_footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--shen_ink_soft);
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 560px) {
+  .shen_page {
+    width: 92vw;
+    padding-top: 20px;
+  }
+
+  .shen_card {
+    padding: 34px 24px 26px;
+  }
+
+  .shen_card__title {
+    font-size: 24px;
+  }
+}

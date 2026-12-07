@@ -1,0 +1,870 @@
+/*
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 管理端公共样式（shen_admin.css）
+覆盖：登录页卡片、后台侧边栏/顶栏布局、统计卡片、图表卡片、数据表格、分页、弹窗表单。
+依赖：shen_common.css（设计变量 + 按钮 / 表单 / Toast 基础样式）
+*/
+
+/* ======================= 登录页 ======================= */
+body.shen_admin_login_body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 10%, #fdf3e6 0%, transparent 46%),
+    radial-gradient(circle at 88% 92%, #eef1e8 0%, transparent 48%),
+    var(--shen_bg);
+}
+
+.shen_login {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 36px 20px;
+}
+
+.shen_login__card {
+  width: min(430px, 100%);
+  padding: 40px 36px 34px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background: var(--shen_white);
+  box-shadow: var(--shen_shadow);
+}
+
+.shen_login__brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.shen_login__mark {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  font-size: 24px;
+  color: #fbf3e6;
+  background: var(--shen_ink);
+  border-radius: 15px;
+}
+
+.shen_login__name {
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 21px;
+  letter-spacing: 3px;
+}
+
+.shen_login__sub {
+  margin-top: 2px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_login__title {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.shen_login__desc {
+  margin: 6px 0 24px;
+  font-size: 13px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_login__hint {
+  margin-top: 22px;
+  padding: 12px 14px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--shen_ink_soft);
+  background: var(--shen_accent_bg);
+  border-radius: 12px;
+}
+
+.shen_login__hint strong {
+  color: var(--shen_accent);
+  font-weight: 600;
+}
+
+.shen_login__error {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+  border: 1px solid rgba(180, 71, 60, 0.24);
+  border-radius: 10px;
+}
+
+.shen_login__error.is-show {
+  display: block;
+}
+
+.shen_login__submit {
+  width: 100%;
+  margin-top: 6px;
+  padding: 14px 26px;
+  letter-spacing: 4px;
+}
+
+.shen_login__back {
+  display: block;
+  margin-top: 18px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--shen_ink_mute);
+  transition: color 0.25s ease;
+}
+
+.shen_login__back:hover {
+  color: var(--shen_accent);
+}
+
+/* ======================= 后台整体布局 ======================= */
+body.shen_admin_body {
+  min-height: 100vh;
+  background: var(--shen_bg_soft);
+}
+
+.shen_admin {
+  display: flex;
+  min-height: 100vh;
+}
+
+.shen_admin__sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 236px;
+  padding: 24px 16px 18px;
+  color: #efe7dc;
+  background: linear-gradient(180deg, #332d27 0%, #2a2521 100%);
+  box-shadow: 6px 0 26px rgba(47, 42, 37, 0.14);
+}
+
+.shen_admin__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 8px 22px;
+  border-bottom: 1px solid rgba(239, 231, 220, 0.12);
+}
+
+.shen_admin__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  color: #2f2a25;
+  background: var(--shen_accent_soft);
+  border-radius: 12px;
+}
+
+.shen_admin__brand-name {
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 17px;
+  letter-spacing: 2px;
+  color: #fdf8f1;
+}
+
+.shen_admin__brand-sub {
+  margin-top: 2px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(239, 231, 220, 0.55);
+}
+
+.shen_admin__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 18px;
+}
+
+.shen_admin__nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 11px 14px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: rgba(239, 231, 220, 0.78);
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 11px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.shen_admin__nav-item i {
+  font-size: 18px;
+}
+
+.shen_admin__nav-item:hover {
+  color: #fffdf9;
+  background: rgba(239, 231, 220, 0.10);
+}
+
+.shen_admin__nav-item.is-active {
+  color: #2f2a25;
+  background: var(--shen_accent_soft);
+  font-weight: 600;
+}
+
+.shen_admin__nav-divider {
+  height: 1px;
+  margin: 14px 8px;
+  background: rgba(239, 231, 220, 0.12);
+}
+
+.shen_admin__nav-item--logout {
+  color: rgba(239, 231, 220, 0.62);
+}
+
+.shen_admin__nav-item--logout:hover {
+  color: #ffd9d3;
+  background: rgba(180, 71, 60, 0.24);
+}
+
+.shen_admin__sidebar-foot {
+  margin-top: auto;
+  padding: 14px 8px 0;
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  color: rgba(239, 231, 220, 0.38);
+}
+
+.shen_admin__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin-left: 236px;
+}
+
+.shen_admin__topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 68px;
+  padding: 0 28px;
+  background: rgba(255, 253, 249, 0.94);
+  border-bottom: 1px solid var(--shen_line);
+  backdrop-filter: blur(10px);
+}
+
+.shen_admin__topbar-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.shen_admin__topbar-title h1 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.shen_admin__topbar-title span {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_admin__topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.shen_admin__avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-size: 17px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 50%;
+}
+
+.shen_admin__user-name {
+  font-weight: 500;
+}
+
+.shen_admin__role {
+  padding: 2px 9px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 999px;
+}
+
+.shen_admin__topbar-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: var(--shen_ink_soft);
+  background: transparent;
+  border: 1px solid var(--shen_line_strong);
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.shen_admin__topbar-logout:hover {
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+  border-color: rgba(180, 71, 60, 0.3);
+}
+
+.shen_admin__content {
+  flex: 1;
+  padding: 26px 28px 48px;
+}
+
+/* ======================= 仪表盘 ======================= */
+@keyframes shen_admin_spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.shen_admin__stat-icon .ri-loader-4-line {
+  animation: shen_admin_spin 1s linear infinite;
+}
+
+.shen_admin__stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.shen_admin__stat {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: var(--shen_white);
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  box-shadow: 0 12px 30px rgba(96, 78, 58, 0.07);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shen_admin__stat:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shen_shadow);
+}
+
+.shen_admin__stat-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 15px;
+}
+
+.shen_admin__stat-label {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_admin__stat-value {
+  margin-top: 4px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--shen_ink);
+}
+
+.shen_admin__charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.shen_admin__panel {
+  background: var(--shen_white);
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  box-shadow: 0 12px 30px rgba(96, 78, 58, 0.07);
+}
+
+.shen_admin__panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_admin__panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.shen_admin__panel-title i {
+  font-size: 18px;
+  color: var(--shen_accent);
+}
+
+.shen_admin__panel-sub {
+  font-size: 12px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_admin__panel-body {
+  padding: 18px 20px 22px;
+}
+
+.shen_admin__chart {
+  width: 100%;
+  height: 330px;
+}
+
+.shen_admin__error {
+  display: none;
+  margin-bottom: 18px;
+  padding: 14px 18px;
+  font-size: 13px;
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+  border: 1px solid rgba(180, 71, 60, 0.24);
+  border-radius: 12px;
+}
+
+.shen_admin__error.is-show {
+  display: block;
+}
+
+/* ======================= 列表页工具栏 ======================= */
+.shen_admin__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_admin__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.shen_admin__search .shen_form__input {
+  width: 250px;
+  padding: 9px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.shen_admin__toolbar-tip {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+/* ======================= 数据表格 ======================= */
+.shen_admin__table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.shen_admin__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.shen_admin__table th {
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-align: left;
+  color: var(--shen_ink_soft);
+  background: rgba(244, 237, 227, 0.7);
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_admin__table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--shen_line);
+  color: var(--shen_ink);
+}
+
+.shen_admin__table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.shen_admin__table tbody tr:hover {
+  background: rgba(138, 113, 88, 0.055);
+}
+
+.shen_admin__table .shen_admin__col-id {
+  color: var(--shen_ink_mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.shen_admin__thumb {
+  width: 52px;
+  height: 52px;
+  object-fit: cover;
+  border: 1px solid var(--shen_line);
+  border-radius: 10px;
+  background: var(--shen_bg_soft);
+}
+
+.shen_admin__goods-title {
+  display: block;
+  max-width: 220px;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+}
+
+.shen_admin__tags {
+  display: inline-block;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  color: var(--shen_ink_soft);
+}
+
+.shen_admin__price {
+  font-weight: 600;
+  color: var(--shen_accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.shen_admin__badge {
+  display: inline-block;
+  padding: 3px 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-radius: 999px;
+}
+
+.shen_admin__badge--admin {
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+}
+
+.shen_admin__badge--user {
+  color: var(--shen_ink_soft);
+  background: rgba(80, 68, 55, 0.07);
+}
+
+.shen_admin__empty {
+  padding: 46px 20px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--shen_ink_mute);
+}
+
+.shen_admin__actions {
+  display: flex;
+  gap: 8px;
+}
+
+.shen_admin__action {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  font-size: 12.5px;
+  color: var(--shen_accent);
+  background: transparent;
+  border: 1px solid rgba(138, 113, 88, 0.3);
+  border-radius: 8px;
+  transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.shen_admin__action:hover {
+  color: #fffaf2;
+  background: var(--shen_accent);
+  border-color: var(--shen_accent);
+}
+
+.shen_admin__action--danger {
+  color: var(--shen_err);
+  border-color: rgba(180, 71, 60, 0.32);
+}
+
+.shen_admin__action--danger:hover {
+  color: #fff;
+  background: var(--shen_err);
+  border-color: var(--shen_err);
+}
+
+/* ======================= 分页 ======================= */
+.shen_admin__pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 20px;
+  border-top: 1px solid var(--shen_line);
+}
+
+.shen_admin__pager-info {
+  font-size: 12.5px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_admin__pager-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.shen_admin__page-btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  color: var(--shen_ink);
+  background: var(--shen_white);
+  border: 1px solid var(--shen_line_strong);
+  border-radius: 9px;
+  transition: color 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+}
+
+.shen_admin__page-btn:hover:not(:disabled) {
+  color: var(--shen_accent);
+  border-color: rgba(138, 113, 88, 0.5);
+}
+
+.shen_admin__page-btn.is-active {
+  color: #fffaf2;
+  background: var(--shen_ink);
+  border-color: var(--shen_ink);
+}
+
+.shen_admin__page-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.shen_admin__page-ellipsis {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  font-size: 13px;
+  color: var(--shen_ink_mute);
+}
+
+/* ======================= 弹窗表单 ======================= */
+.shen_admin__dialog {
+  width: min(680px, 92vw);
+  padding: 0;
+  color: var(--shen_ink);
+  background: var(--shen_white);
+  border: none;
+  border-radius: 20px;
+  box-shadow: 0 30px 70px rgba(47, 42, 37, 0.3);
+}
+
+.shen_admin__dialog::backdrop {
+  background: rgba(47, 42, 37, 0.46);
+  backdrop-filter: blur(2px);
+}
+
+.shen_admin__dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_admin__dialog-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.shen_admin__dialog-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  color: var(--shen_ink_mute);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.shen_admin__dialog-close:hover {
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+}
+
+.shen_admin__dialog-body {
+  max-height: 68vh;
+  padding: 22px 24px;
+  overflow-y: auto;
+}
+
+.shen_admin__dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--shen_line);
+}
+
+.shen_admin__dialog .shen_btn {
+  padding: 10px 24px;
+  letter-spacing: 2px;
+}
+
+.shen_admin__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+
+.shen_admin__form-grid .shen_form__item {
+  margin-bottom: 16px;
+}
+
+.shen_admin__form-full {
+  grid-column: 1 / -1;
+}
+
+.shen_admin__form-grid .shen_form__input {
+  padding: 10px 14px;
+  font-size: 14px;
+  border-radius: 10px;
+}
+
+.shen_admin__field-error {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--shen_err);
+  min-height: 0;
+}
+
+.shen_admin__cover-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_admin__cover-preview img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border: 1px solid var(--shen_line);
+  border-radius: 10px;
+  background: var(--shen_bg_soft);
+}
+
+/* ======================= 响应式 ======================= */
+@media (max-width: 1180px) {
+  .shen_admin__stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .shen_admin__charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .shen_admin__sidebar {
+    position: static;
+    width: 100%;
+    padding: 16px;
+  }
+
+  .shen_admin {
+    flex-direction: column;
+  }
+
+  .shen_admin__main {
+    margin-left: 0;
+  }
+
+  .shen_admin__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .shen_admin__nav-item {
+    width: auto;
+  }
+
+  .shen_admin__nav-divider,
+  .shen_admin__sidebar-foot {
+    display: none;
+  }
+
+  .shen_admin__content {
+    padding: 18px 16px 36px;
+  }
+
+  .shen_admin__topbar {
+    padding: 0 16px;
+  }
+
+  .shen_admin__topbar-title span {
+    display: none;
+  }
+
+  .shen_admin__user-name,
+  .shen_admin__role {
+    display: none;
+  }
+
+  .shen_admin__form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

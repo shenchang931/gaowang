@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 管理端商品管理（admin-goods.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品管理 | 家居好物 · 管理端</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_admin.css">
+</head>
+<body class="shen_admin_body">
+  <div class="shen_admin">
+    <aside class="shen_admin__sidebar" id="shen_admin_sidebar"></aside>
+
+    <div class="shen_admin__main">
+      <header class="shen_admin__topbar" id="shen_admin_topbar"></header>
+
+      <main class="shen_admin__content">
+        <section class="shen_admin__panel">
+          <div class="shen_admin__toolbar">
+            <div class="shen_admin__search">
+              <input class="shen_form__input" id="shen_goods_kw" type="search" placeholder="搜索标题 / 标签 / 描述">
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_goods_search" type="button">
+                <i class="ri-search-line"></i>搜索
+              </button>
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_goods_reset" type="button">
+                <i class="ri-refresh-line"></i>重置
+              </button>
+            </div>
+            <button class="shen_btn shen_btn--primary shen_btn--sm" id="shen_goods_add" type="button">
+              <i class="ri-add-line"></i>新增商品
+            </button>
+          </div>
+
+          <div class="shen_admin__table-wrap">
+            <table class="shen_admin__table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>封面</th>
+                  <th>标题</th>
+                  <th>分类</th>
+                  <th>价格</th>
+                  <th>库存</th>
+                  <th>材质</th>
+                  <th>标签</th>
+                  <th>创建时间</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="shen_goods_tbody">
+                <tr><td class="shen_admin__empty" colspan="10">正在加载商品…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="shen_admin__pager" id="shen_goods_pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <dialog class="shen_admin__dialog" id="shen_goods_dialog">
+    <div class="shen_admin__dialog-head">
+      <span class="shen_admin__dialog-title" id="shen_goods_dialog_title">新增商品</span>
+      <button class="shen_admin__dialog-close" type="button" data-shen-close aria-label="关闭">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+
+    <form id="shen_goods_form" novalidate>
+      <div class="shen_admin__dialog-body">
+        <div class="shen_admin__error" id="shen_goods_form_error"></div>
+
+        <div class="shen_admin__form-grid">
+          <div class="shen_form__item shen_admin__form-full">
+            <label class="shen_form__label" for="shen_goods_title">商品标题 *</label>
+            <input class="shen_form__input" id="shen_goods_title" type="text" maxlength="100" placeholder="如：北欧原木风多层收纳架">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_category">商品分类 *</label>
+            <select class="shen_form__input" id="shen_goods_category">
+              <option value="">请选择分类</option>
+            </select>
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_cover">封面图 *</label>
+            <select class="shen_form__input" id="shen_goods_cover"></select>
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_price">价格（元）*</label>
+            <input class="shen_form__input" id="shen_goods_price" type="number" min="0" step="0.01" placeholder="如：269.00">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_stock">库存（件）*</label>
+            <input class="shen_form__input" id="shen_goods_stock" type="number" min="0" step="1" placeholder="如：120">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_material">材质</label>
+            <input class="shen_form__input" id="shen_goods_material" type="text" maxlength="30" placeholder="如：实木">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_goods_tags">标签</label>
+            <input class="shen_form__input" id="shen_goods_tags" type="text" maxlength="80" placeholder="多个标签用逗号分隔，如：原木风,收纳,客厅">
+          </div>
+
+          <div class="shen_form__item shen_admin__form-full">
+            <label class="shen_form__label">封面预览</label>
+            <div class="shen_admin__cover-preview">
+              <img id="shen_goods_cover_preview" src="./images/goods/shen_goods_01.svg" alt="封面预览">
+              <span id="shen_goods_cover_path">./images/goods/shen_goods_01.svg</span>
+            </div>
+          </div>
+
+          <div class="shen_form__item shen_admin__form-full">
+            <label class="shen_form__label" for="shen_goods_description">商品描述</label>
+            <textarea class="shen_form__input" id="shen_goods_description" rows="4" maxlength="500" placeholder="介绍商品的材质、尺寸与使用场景"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="shen_admin__dialog-foot">
+        <button class="shen_btn shen_btn--ghost" type="button" data-shen-close>取消</button>
+        <button class="shen_btn shen_btn--primary" id="shen_goods_save" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/shen_admin_goods.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="shenBg15" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6efe6"/>
+      <stop offset="1" stop-color="#e9dccc"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#shenBg15)"/>
+  <circle cx="400" cy="300" r="180" fill="#ffffff" opacity="0.28"/>
+  <path d="M110 508H690" stroke="#cbb79c" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <g stroke="#8a7158" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="250" y="148" width="300" height="316" rx="6" fill="#f6efe6" stroke-width="4" opacity="0.8"/>
+    <path d="M400 148V464M250 306H550" stroke-width="3" opacity="0.4"/>
+    <rect x="300" y="128" width="200" height="344" fill="#ffffff" stroke-width="3" opacity="0.45"/>
+    <path d="M150 120Q192 198 172 280Q152 362 182 470H270Q250 386 268 300Q286 214 250 120Z" fill="#b99c7c"/>
+    <path d="M650 120Q608 198 628 280Q648 362 618 470H530Q550 386 532 300Q514 214 550 120Z" fill="#b99c7c"/>
+    <path d="M196 160Q214 230 200 300M236 160Q220 240 240 320M604 160Q586 230 600 300M564 160Q580 240 560 320" fill="none" stroke-width="3" opacity="0.5"/>
+    <rect x="146" y="292" width="136" height="16" rx="8" fill="#8a7158"/>
+    <rect x="518" y="292" width="136" height="16" rx="8" fill="#8a7158"/>
+    <path d="M132 112H668" stroke="#6f665c" stroke-width="10"/>
+    <circle cx="132" cy="112" r="14" fill="#8a7158" stroke-width="4"/>
+    <circle cx="668" cy="112" r="14" fill="#8a7158" stroke-width="4"/>
+  </g>
+</svg>

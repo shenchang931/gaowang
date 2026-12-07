@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 素物家居</title>
+  <link rel="stylesheet" href="./css/shen_database.css">
+</head>
+<body>
+  <div class="shen_glow shen_glow--left"></div>
+  <div class="shen_glow shen_glow--right"></div>
+
+  <div class="shen_page">
+    <header class="shen_header">
+      <a class="shen_brand" href="./index.html">
+        <span class="shen_brand__mark">素</span>
+        <span class="shen_brand__name">素物家居</span>
+      </a>
+      <a class="shen_back" href="./index.html">返回首页</a>
+    </header>
+
+    <main class="shen_main">
+      <section class="shen_card">
+        <p class="shen_card__eyebrow">DATABASE CONNECTION</p>
+        <h1 class="shen_card__title">数据库连接测试</h1>
+        <p class="shen_card__desc">输入 MySQL 数据库的用户名与密码，验证数据库是否可以正常连接。</p>
+
+        <form class="shen_form" id="shen_db_form" autocomplete="off">
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_db_user">用户名</label>
+            <input class="shen_form__input" type="text" id="shen_db_user" value="root" placeholder="请输入数据库用户名">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_db_password">密码</label>
+            <input class="shen_form__input" type="password" id="shen_db_password" value="123456" placeholder="请输入数据库密码">
+          </div>
+
+          <button class="shen_form__submit" type="submit" id="shen_db_submit">连接数据库</button>
+        </form>
+
+        <div class="shen_result" id="shen_db_result" hidden>
+          <span class="shen_result__icon" id="shen_db_result_icon"></span>
+          <span class="shen_result__text" id="shen_db_result_text"></span>
+        </div>
+
+        <p class="shen_tip">默认账号：root ／ 默认密码：123456</p>
+      </section>
+    </main>
+
+    <footer class="shen_footer">
+      <span>沈畅 · 24001010931</span>
+      <span>素物家居 · 数据库连接测试</span>
+    </footer>
+  </div>
+
+  <script src="./js/shen_database.js"></script>
+</body>
+</html>

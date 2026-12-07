@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="shenBannerBg3" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#faf3ea"/>
+      <stop offset="1" stop-color="#ecdfcd"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" rx="24" fill="url(#shenBannerBg3)"/>
+  <circle cx="600" cy="70" r="130" fill="#ffffff" opacity="0.3"/>
+  <circle cx="120" cy="360" r="100" fill="#ffffff" opacity="0.25"/>
+  <path d="M60 380H1140" stroke="#d0bca2" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <g stroke="#8a7158" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M430 30V142M760 30V118" stroke="#6f665c" stroke-width="4"/>
+    <path d="M388 142A42 42 0 0 1 472 142Z" fill="#b99c7c"/>
+    <rect x="382" y="138" width="96" height="10" rx="5" fill="#8a7158"/>
+    <circle cx="430" cy="158" r="9" fill="#c9b39a" stroke-width="3"/>
+    <path d="M726 118A34 34 0 0 1 794 118Z" fill="#b99c7c"/>
+    <rect x="720" y="114" width="80" height="10" rx="5" fill="#8a7158"/>
+    <circle cx="760" cy="132" r="8" fill="#c9b39a" stroke-width="3"/>
+    <rect x="360" y="272" width="440" height="16" rx="8" fill="#c9b39a"/>
+    <path d="M398 288V380M762 288V380" stroke-width="5"/>
+    <path d="M424 336H736" stroke-width="4" opacity="0.7"/>
+    <ellipse cx="600" cy="296" rx="52" ry="10" fill="#b99c7c" stroke-width="3"/>
+    <circle cx="578" cy="284" r="10" fill="#dccbb3" stroke-width="3"/>
+    <circle cx="600" cy="280" r="10" fill="#dccbb3" stroke-width="3"/>
+    <circle cx="622" cy="284" r="10" fill="#dccbb3" stroke-width="3"/>
+    <path d="M300 236V380M356 236V380" stroke-width="5"/>
+    <rect x="292" y="226" width="72" height="12" rx="6" fill="#b99c7c"/>
+    <path d="M300 308H356" stroke-width="4"/>
+    <path d="M844 236V380M900 236V380" stroke-width="5"/>
+    <rect x="836" y="226" width="72" height="12" rx="6" fill="#b99c7c"/>
+    <path d="M844 308H900" stroke-width="4"/>
+    <rect x="86" y="168" width="188" height="12" rx="4" fill="#b99c7c"/>
+    <rect x="86" y="252" width="188" height="12" rx="4" fill="#b99c7c"/>
+    <circle cx="132" cy="140" r="26" fill="#f6efe6" stroke-width="4"/>
+    <circle cx="132" cy="140" r="16" fill="none" stroke-width="3" opacity="0.6"/>
+    <circle cx="184" cy="144" r="18" fill="#dccbb3" stroke-width="4"/>
+    <rect x="216" y="112" width="34" height="54" rx="8" fill="#c9b39a" stroke-width="4"/>
+    <rect x="112" y="214" width="42" height="36" rx="6" fill="#c9b39a" stroke-width="4"/>
+    <rect x="170" y="204" width="30" height="46" rx="8" fill="#b99c7c" stroke-width="4"/>
+    <circle cx="240" cy="228" r="22" fill="#f6efe6" stroke-width="4"/>
+    <path d="M1024 380V322" stroke-width="6"/>
+    <rect x="994" y="322" width="60" height="58" rx="10" fill="#b99c7c"/>
+  </g>
+  <g stroke="#345f45" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="1002" cy="276" rx="15" ry="34" fill="#3f7d52" transform="rotate(-30 1002 276)"/>
+    <ellipse cx="1024" cy="258" rx="15" ry="34" fill="#5a9470" transform="rotate(2 1024 258)"/>
+    <ellipse cx="1046" cy="278" rx="15" ry="34" fill="#3f7d52" transform="rotate(30 1046 278)"/>
+  </g>
+</svg>

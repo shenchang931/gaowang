@@ -1,0 +1,577 @@
+/*
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 个人中心样式（shen_profile.css）
+依赖：shen_common.css（变量、页头页脚、按钮、空状态、页脚）
+*/
+
+/* ---------------- 未登录引导 ---------------- */
+.shen_profile__guest {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0 16px;
+}
+
+/* hidden 属性优先于自定义 display，确保登录态切换正确显隐 */
+.shen_profile__guest[hidden],
+.shen_profile__layout[hidden] {
+  display: none;
+}
+
+.shen_profile__guest-card {
+  position: relative;
+  width: min(560px, 100%);
+  padding: 56px 42px 48px;
+  text-align: center;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background:
+    radial-gradient(circle at 88% 6%, rgba(201, 179, 154, 0.34) 0%, transparent 48%),
+    rgba(255, 253, 249, 0.9);
+  box-shadow: var(--shen_shadow);
+  animation: shen_profile_rise 0.6s cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+.shen_profile__guest-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 74px;
+  height: 74px;
+  font-size: 34px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border: 1px solid rgba(138, 113, 88, 0.24);
+  border-radius: 50%;
+}
+
+.shen_profile__guest-title {
+  margin-top: 20px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.shen_profile__guest-desc {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--shen_ink_soft);
+}
+
+.shen_profile__guest-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+/* ---------------- 已登录布局 ---------------- */
+.shen_profile__layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.shen_profile__aside {
+  position: sticky;
+  top: calc(var(--shen_header_h) + 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 个人信息卡 */
+.shen_profile__card {
+  padding: 32px 26px 26px;
+  text-align: center;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background: var(--shen_card);
+  box-shadow: var(--shen_shadow);
+  animation: shen_profile_rise 0.55s cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+.shen_profile__avatar {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 3px solid rgba(201, 179, 154, 0.55);
+  background: var(--shen_bg_soft);
+}
+
+.shen_profile__name {
+  margin-top: 14px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  word-break: break-all;
+}
+
+.shen_profile__email {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--shen_ink_soft);
+  word-break: break-all;
+}
+
+.shen_profile__role {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 12px;
+  padding: 4px 13px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border: 1px solid rgba(138, 113, 88, 0.22);
+  border-radius: 999px;
+  transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.shen_profile__role--admin {
+  color: #8a6a2f;
+  background: rgba(176, 141, 87, 0.16);
+  border-color: rgba(176, 141, 87, 0.36);
+}
+
+.shen_profile__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  text-align: left;
+  border-top: 1px dashed var(--shen_line);
+}
+
+.shen_profile__meta-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.shen_profile__meta-label {
+  flex: none;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_profile__meta-value {
+  color: var(--shen_ink_soft);
+  text-align: right;
+  word-break: break-all;
+}
+
+.shen_profile__logout {
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ---------------- 管理端入口 ---------------- */
+.shen_profile__admin {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 22px 18px;
+  border: 1px solid rgba(138, 113, 88, 0.28);
+  border-radius: var(--shen_radius);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(201, 179, 154, 0.42) 0%, transparent 55%),
+    linear-gradient(135deg, #fdf9f2 0%, #f4ecdf 100%);
+  box-shadow: 0 14px 32px rgba(96, 78, 58, 0.10);
+  animation: shen_profile_rise 0.65s cubic-bezier(0.22, 0.85, 0.3, 1) both;
+}
+
+.shen_profile__admin::after {
+  content: "";
+  position: absolute;
+  right: -38px;
+  bottom: -54px;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  border: 18px solid rgba(138, 113, 88, 0.07);
+  pointer-events: none;
+}
+
+.shen_profile__admin-eyebrow {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--shen_accent);
+}
+
+.shen_profile__admin-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 4px;
+}
+
+.shen_profile__admin-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  color: #fffaf2;
+  background: var(--shen_ink);
+  border-radius: 12px;
+  transition: transform 0.25s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shen_profile__admin-main > i:first-child {
+  flex: none;
+  font-size: 22px;
+}
+
+.shen_profile__admin-main span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.shen_profile__admin-main strong {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.shen_profile__admin-main small {
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+.shen_profile__admin-main:hover {
+  background: #453d34;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(47, 42, 37, 0.2);
+}
+
+.shen_profile__admin-links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.shen_profile__admin-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+  border-radius: 8px;
+  transition: color 0.25s ease, background 0.25s ease, padding-left 0.25s ease;
+}
+
+.shen_profile__admin-links a:hover {
+  color: var(--shen_accent);
+  background: rgba(255, 255, 255, 0.72);
+  padding-left: 14px;
+}
+
+.shen_profile__admin-links i {
+  flex: none;
+  font-size: 15px;
+  color: var(--shen_accent);
+}
+
+.shen_profile__admin-hint {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--shen_ink_mute);
+}
+
+/* ---------------- 收藏 / 历史面板 ---------------- */
+.shen_profile__content {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background: var(--shen_card);
+  box-shadow: var(--shen_shadow);
+}
+
+.shen_profile__tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 12px 20px 0;
+  border-bottom: 1px solid var(--shen_line);
+}
+
+.shen_profile__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px 14px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+  background: none;
+  border: none;
+  transition: color 0.25s ease;
+}
+
+.shen_profile__tab::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--shen_accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.shen_profile__tab:hover {
+  color: var(--shen_ink);
+}
+
+.shen_profile__tab.is-active {
+  color: var(--shen_ink);
+  font-weight: 600;
+}
+
+.shen_profile__tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.shen_profile__count {
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 18px;
+  text-align: center;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 999px;
+}
+
+.shen_profile__tab-actions {
+  margin-left: auto;
+  padding-bottom: 10px;
+}
+
+.shen_profile__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  font-size: 12px;
+  color: var(--shen_ink_mute);
+  background: none;
+  border: 1px solid var(--shen_line);
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.shen_profile__clear:hover {
+  color: var(--shen_err);
+  border-color: rgba(180, 71, 60, 0.35);
+  background: var(--shen_err_bg);
+}
+
+.shen_profile__clear:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.shen_profile__panel {
+  padding: 24px;
+}
+
+.shen_profile__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 18px;
+}
+
+.shen_profile__item {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--shen_line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  animation: shen_profile_pop 0.4s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.shen_profile__item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(138, 113, 88, 0.36);
+  box-shadow: 0 16px 30px rgba(96, 78, 58, 0.12);
+}
+
+.shen_profile__item-cover {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--shen_bg_soft);
+}
+
+.shen_profile__item-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.shen_profile__item:hover .shen_profile__item-cover img {
+  transform: scale(1.06);
+}
+
+.shen_profile__item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px 14px;
+}
+
+.shen_profile__item-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.5px;
+  color: var(--shen_ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shen_profile__item-meta {
+  font-size: 11px;
+  color: var(--shen_ink_mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.shen_profile__item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.shen_profile__item-price {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--shen_accent);
+}
+
+.shen_profile__item-del {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+  color: var(--shen_ink_mute);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.shen_profile__item-del:hover {
+  color: var(--shen_err);
+  background: var(--shen_err_bg);
+  border-color: rgba(180, 71, 60, 0.25);
+}
+
+/* 空状态内的按钮 */
+.shen_profile__panel .shen_empty .shen_btn {
+  margin-top: 6px;
+}
+
+/* ---------------- 动画 ---------------- */
+@keyframes shen_profile_rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shen_profile_pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1024px) {
+  .shen_profile__layout {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 900px) {
+  .shen_profile__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_profile__aside {
+    position: static;
+  }
+
+  .shen_profile__guest-card {
+    padding: 40px 26px 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shen_profile__panel {
+    padding: 18px;
+  }
+
+  .shen_profile__tabs {
+    padding: 10px 14px 0;
+  }
+
+  .shen_profile__grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+}

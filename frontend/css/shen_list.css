@@ -1,0 +1,260 @@
+/*
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 全部商品列表页样式（shen_list.css）
+依赖：shen_common.css（变量、页头页脚、商品卡片、分页、空状态、加载状态）
+*/
+
+/* ---------------- 顶部 banner ---------------- */
+.shen_list__banner {
+  position: relative;
+  overflow: hidden;
+  padding: 46px 44px 40px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background:
+    radial-gradient(circle at 88% 12%, rgba(201, 179, 154, 0.34) 0%, transparent 46%),
+    linear-gradient(120deg, #fdf9f2 0%, #f6efe4 52%, #f1eadf 100%);
+  box-shadow: var(--shen_shadow);
+}
+
+.shen_list__banner::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  bottom: -90px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  border: 26px solid rgba(138, 113, 88, 0.10);
+}
+
+.shen_list__banner-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* 面包屑 */
+.shen_list__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_list__breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--shen_ink_soft);
+  transition: color 0.25s ease;
+}
+
+.shen_list__breadcrumb a:hover {
+  color: var(--shen_accent);
+}
+
+.shen_list__breadcrumb-sep {
+  color: var(--shen_line_strong);
+}
+
+.shen_list__breadcrumb span:last-child {
+  color: var(--shen_accent);
+}
+
+.shen_list__banner-title {
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 10px;
+  line-height: 1.35;
+  color: var(--shen_ink);
+}
+
+.shen_list__banner-desc {
+  max-width: 560px;
+  margin-top: 14px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+}
+
+/* ---------------- 筛选栏 ---------------- */
+.shen_filter {
+  margin-top: 26px;
+  padding: 20px 24px 18px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  background: var(--shen_card);
+  box-shadow: 0 10px 26px rgba(96, 78, 58, 0.07);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.shen_filter__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+}
+
+.shen_filter__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_filter__label i {
+  font-size: 16px;
+  color: var(--shen_accent);
+}
+
+.shen_filter__cats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.shen_filter__chip {
+  padding: 7px 16px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+  background: rgba(255, 253, 249, 0.9);
+  border: 1px solid var(--shen_line);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.shen_filter__chip:hover {
+  color: var(--shen_accent);
+  border-color: rgba(138, 113, 88, 0.4);
+  transform: translateY(-1px);
+}
+
+.shen_filter__chip--active,
+.shen_filter__chip--active:hover {
+  color: #fffaf2;
+  background: var(--shen_ink);
+  border-color: var(--shen_ink);
+}
+
+.shen_filter__sort {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.shen_filter__sort-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_filter__select {
+  width: 150px;
+  padding: 9px 38px 9px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.shen_filter__count {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--shen_line);
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_filter__count strong {
+  margin: 0 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--shen_accent);
+}
+
+/* ---------------- 商品网格 ---------------- */
+.shen_list__body {
+  margin-top: 24px;
+  min-height: 240px;
+}
+
+.shen_list__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+/* 卡片补充信息 */
+.shen_list__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.shen_list__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_list__meta i {
+  font-size: 13px;
+  color: var(--shen_accent_soft);
+}
+
+.shen_list__stock {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_list__stock--low {
+  color: var(--shen_err);
+}
+
+/* 空状态中的返回按钮 */
+.shen_list__empty-actions {
+  margin-top: 8px;
+}
+
+/* ---------------- 响应式（PC 优先，仅兼容较窄窗口） ---------------- */
+@media (max-width: 1180px) {
+  .shen_list__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .shen_list__banner {
+    padding: 34px 26px 30px;
+  }
+
+  .shen_list__banner-title {
+    font-size: 28px;
+    letter-spacing: 6px;
+  }
+
+  .shen_list__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shen_filter__sort {
+    width: 100%;
+  }
+}

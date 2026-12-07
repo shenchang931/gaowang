@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="shenBg13" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f0e8"/>
+      <stop offset="1" stop-color="#eadccb"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#shenBg13)"/>
+  <circle cx="146" cy="482" r="108" fill="#ffffff" opacity="0.3"/>
+  <path d="M120 508H680" stroke="#cbb79c" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+  <g stroke="#8a7158" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M156 470Q142 470 150 456L296 308Q304 300 316 300H650Q666 300 672 312L562 466Q554 478 540 478H180Q166 478 156 470Z" fill="#c9b39a"/>
+    <path d="M196 446L318 330Q324 324 334 324H632Q642 324 646 332L524 444Q518 452 506 452H210Q198 452 196 446Z" fill="#e0cfb8" stroke-width="4" stroke-dasharray="12 9"/>
+    <path d="M280 420L360 366L440 420M360 366L440 320M440 320L520 366" fill="none" stroke-width="4" opacity="0.45"/>
+    <path d="M340 478V496M370 478V496M400 478V496M430 478V496M460 478V496M490 478V496" stroke-width="4" opacity="0.65"/>
+    <path d="M220 466V484M250 470V488M280 472V490M520 472V490M550 470V488M580 466V484" stroke-width="4" opacity="0.65"/>
+  </g>
+</svg>

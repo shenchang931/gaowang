@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 个人中心 / 我的（profile.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的 | 家居好物</title>
+  <meta name="description" content="家居好物个人中心：账号信息、我的收藏、浏览历史与管理端入口。">
+  <link rel="icon" type="image/svg+xml" href="./images/banner/shen_banner_01.svg">
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_profile.css">
+</head>
+<body>
+  <!-- 标准页头 -->
+  <header class="shen_header">
+    <div class="shen_header__inner">
+      <a class="shen_brand" href="./index.html">
+        <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+        <span class="shen_brand__text">
+          <span class="shen_brand__name">家居好物</span>
+          <span class="shen_brand__slogan">原木素色生活提案</span>
+        </span>
+      </a>
+      <nav class="shen_nav" aria-label="主导航">
+        <a class="shen_nav__link" href="./index.html">首页</a>
+        <a class="shen_nav__link" href="./list.html">全部商品</a>
+        <a class="shen_nav__link" href="./search.html">搜索</a>
+        <a class="shen_nav__link" href="./ai-advisor.html">AI 顾问</a>
+        <a class="shen_nav__link" href="./about.html">关于</a>
+        <a class="shen_nav__link" href="./profile.html">我的</a>
+        <a class="shen_nav__link" href="./admin-dashboard.html">管理端</a>
+      </nav>
+      <div class="shen_header__user" id="shen_header_user"></div>
+    </div>
+  </header>
+
+  <main class="shen_page shen_profile">
+    <!-- 未登录：登录引导 -->
+    <section class="shen_profile__guest" id="shen_profile_guest" hidden>
+      <div class="shen_profile__guest-card">
+        <span class="shen_profile__guest-icon"><i class="ri-user-heart-line"></i></span>
+        <h1 class="shen_profile__guest-title">登录后查看个人中心</h1>
+        <p class="shen_profile__guest-desc">登录后可以查看账号信息、我的收藏与浏览历史，并进入管理端。</p>
+        <div class="shen_profile__guest-actions">
+          <a class="shen_btn shen_btn--primary" href="./login.html"><i class="ri-login-box-line"></i>去登录</a>
+          <a class="shen_btn shen_btn--ghost" href="./register.html"><i class="ri-user-add-line"></i>去注册</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 已登录：个人信息 + 收藏 / 历史 -->
+    <div class="shen_profile__layout" id="shen_profile_main" hidden>
+      <aside class="shen_profile__aside">
+        <!-- 个人信息卡 -->
+        <section class="shen_profile__card" aria-labelledby="shen_profile_name">
+          <img
+            class="shen_profile__avatar"
+            src="./images/avatar/shen_avatar_default.svg"
+            alt="用户默认头像"
+          >
+          <h1 class="shen_profile__name" id="shen_profile_name">家居好物用户</h1>
+          <p class="shen_profile__email" id="shen_profile_email">—</p>
+          <span class="shen_profile__role" id="shen_profile_role">
+            <i class="ri-user-3-line" aria-hidden="true"></i>普通用户
+          </span>
+
+          <div class="shen_profile__meta">
+            <div class="shen_profile__meta-row">
+              <span class="shen_profile__meta-label">用户编号</span>
+              <span class="shen_profile__meta-value" id="shen_profile_uid">—</span>
+            </div>
+            <div class="shen_profile__meta-row">
+              <span class="shen_profile__meta-label">注册时间</span>
+              <span class="shen_profile__meta-value" id="shen_profile_joined">—</span>
+            </div>
+          </div>
+
+          <button class="shen_btn shen_btn--ghost shen_profile__logout" id="shen_profile_logout" type="button">
+            <i class="ri-logout-box-r-line"></i>退出登录
+          </button>
+        </section>
+
+        <!-- 管理端入口 -->
+        <section class="shen_profile__admin" aria-labelledby="shen_profile_admin_title">
+          <p class="shen_profile__admin-eyebrow">ADMIN CONSOLE</p>
+          <h2 class="shen_profile__admin-title" id="shen_profile_admin_title">管理端</h2>
+
+          <a class="shen_profile__admin-main" href="./admin-dashboard.html" data-shen-admin-link="1">
+            <i class="ri-settings-3-line" aria-hidden="true"></i>
+            <span>
+              <strong>管理端首页</strong>
+              <small>数据概览与后台入口</small>
+            </span>
+            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+          </a>
+
+          <div class="shen_profile__admin-links">
+            <a href="./admin-goods.html" data-shen-admin-link="1">
+              <i class="ri-store-3-line" aria-hidden="true"></i>商品管理
+            </a>
+            <a href="./admin-category.html" data-shen-admin-link="1">
+              <i class="ri-list-unordered" aria-hidden="true"></i>分类管理
+            </a>
+            <a href="./admin-user.html" data-shen-admin-link="1">
+              <i class="ri-user-settings-line" aria-hidden="true"></i>用户管理
+            </a>
+          </div>
+
+          <p class="shen_profile__admin-hint" id="shen_profile_admin_hint">
+            管理端仅管理员可操作，普通账号进入后将无法使用后台功能。
+          </p>
+        </section>
+      </aside>
+
+      <section class="shen_profile__content" aria-label="我的收藏与浏览历史">
+        <div class="shen_profile__tabs" role="tablist" aria-label="个人数据切换">
+          <button
+            class="shen_profile__tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-shen-tab="fav"
+          >
+            <i class="ri-heart-3-line" aria-hidden="true"></i>我的收藏
+            <span class="shen_profile__count" id="shen_profile_fav_count">0</span>
+          </button>
+          <button
+            class="shen_profile__tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-shen-tab="history"
+          >
+            <i class="ri-history-line" aria-hidden="true"></i>浏览历史
+            <span class="shen_profile__count" id="shen_profile_history_count">0</span>
+          </button>
+          <div class="shen_profile__tab-actions">
+            <button class="shen_profile__clear" id="shen_profile_clear" type="button">
+              <i class="ri-delete-bin-6-line" aria-hidden="true"></i>清空当前
+            </button>
+          </div>
+        </div>
+
+        <div class="shen_profile__panel" id="shen_profile_panel" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 标准页脚 -->
+  <footer class="shen_footer">
+    <div class="shen_footer__inner">
+      <div class="shen_footer__col shen_footer__col--brand">
+        <a class="shen_brand" href="./index.html">
+          <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+          <span class="shen_brand__text">
+            <span class="shen_brand__name">家居好物</span>
+            <span class="shen_brand__slogan">原木素色生活提案</span>
+          </span>
+        </a>
+        <p class="shen_footer__desc">原木、素色与留白，收录值得久处的家居好物。</p>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">快捷导航</h4>
+        <a class="shen_footer__link" href="./index.html">首页</a>
+        <a class="shen_footer__link" href="./list.html">全部商品</a>
+        <a class="shen_footer__link" href="./search.html">搜索好物</a>
+        <a class="shen_footer__link" href="./ai-advisor.html">AI 顾问</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">更多页面</h4>
+        <a class="shen_footer__link" href="./about.html">品牌故事</a>
+        <a class="shen_footer__link" href="./login.html">登录</a>
+        <a class="shen_footer__link" href="./register.html">注册</a>
+        <a class="shen_footer__link" href="./admin-dashboard.html">管理端</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">课程信息</h4>
+        <p class="shen_footer__desc">沈畅 · 24001010931</p>
+        <p class="shen_footer__desc">高级网页设计 I · 三级项目</p>
+      </div>
+    </div>
+    <div class="shen_footer__bar">© 2026 家居好物 · 沈畅 24001010931</div>
+  </footer>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_profile.js"></script>
+</body>
+</html>

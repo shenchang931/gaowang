@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 管理端仪表盘（admin-dashboard.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 | 家居好物 · 管理端</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_admin.css">
+</head>
+<body class="shen_admin_body">
+  <div class="shen_admin">
+    <aside class="shen_admin__sidebar" id="shen_admin_sidebar"></aside>
+
+    <div class="shen_admin__main">
+      <header class="shen_admin__topbar" id="shen_admin_topbar"></header>
+
+      <main class="shen_admin__content">
+        <div class="shen_admin__error" id="shen_admin_error"></div>
+
+        <!-- 统计卡片 -->
+        <section class="shen_admin__stats" id="shen_admin_stats" aria-label="数据概览">
+          <article class="shen_admin__stat">
+            <span class="shen_admin__stat-icon"><i class="ri-loader-4-line"></i></span>
+            <div>
+              <p class="shen_admin__stat-label">数据加载中</p>
+              <p class="shen_admin__stat-value">--</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- 图表 -->
+        <section class="shen_admin__charts" aria-label="统计图表">
+          <article class="shen_admin__panel">
+            <div class="shen_admin__panel-head">
+              <span class="shen_admin__panel-title"><i class="ri-pie-chart-line"></i>各分类商品数量</span>
+              <span class="shen_admin__panel-sub" id="shen_chart_category_sub">加载中…</span>
+            </div>
+            <div class="shen_admin__panel-body">
+              <div class="shen_admin__chart" id="shen_chart_category"></div>
+            </div>
+          </article>
+
+          <article class="shen_admin__panel">
+            <div class="shen_admin__panel-head">
+              <span class="shen_admin__panel-title"><i class="ri-line-chart-line"></i>近 7 天 AI 咨询量</span>
+              <span class="shen_admin__panel-sub" id="shen_chart_chat_sub">加载中…</span>
+            </div>
+            <div class="shen_admin__panel-body">
+              <div class="shen_admin__chart" id="shen_chart_chat"></div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/echarts.min.js"></script>
+  <script src="./js/shen_admin_dashboard.js"></script>
+</body>
+</html>

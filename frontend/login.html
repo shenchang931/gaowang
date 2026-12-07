@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 登录页（login.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 | 家居好物</title>
+  <meta name="description" content="登录家居好物，同步收藏与浏览历史。">
+  <link rel="icon" type="image/svg+xml" href="./images/banner/shen_banner_01.svg">
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_login.css">
+</head>
+<body>
+  <!-- 标准页头 -->
+  <header class="shen_header">
+    <div class="shen_header__inner">
+      <a class="shen_brand" href="./index.html">
+        <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+        <span class="shen_brand__text">
+          <span class="shen_brand__name">家居好物</span>
+          <span class="shen_brand__slogan">原木素色生活提案</span>
+        </span>
+      </a>
+      <nav class="shen_nav" aria-label="主导航">
+        <a class="shen_nav__link" href="./index.html">首页</a>
+        <a class="shen_nav__link" href="./list.html">全部商品</a>
+        <a class="shen_nav__link" href="./search.html">搜索</a>
+        <a class="shen_nav__link" href="./ai-advisor.html">AI 顾问</a>
+        <a class="shen_nav__link" href="./about.html">关于</a>
+        <a class="shen_nav__link" href="./profile.html">我的</a>
+        <a class="shen_nav__link" href="./admin-dashboard.html">管理端</a>
+      </nav>
+      <div class="shen_header__user" id="shen_header_user"></div>
+    </div>
+  </header>
+
+  <main class="shen_page shen_auth">
+    <span class="shen_auth__glow" aria-hidden="true"></span>
+
+    <section class="shen_auth__card" aria-labelledby="shen_login_title">
+      <a class="shen_auth__brand" href="./index.html">
+        <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+        <span class="shen_brand__text">
+          <span class="shen_brand__name">家居好物</span>
+          <span class="shen_brand__slogan">原木素色生活提案</span>
+        </span>
+      </a>
+
+      <h1 class="shen_auth__title" id="shen_login_title">欢迎回来</h1>
+      <p class="shen_auth__desc">登录后可同步收藏，查看你的浏览足迹。</p>
+
+      <form class="shen_auth__form" id="shen_login_form" novalidate>
+        <div class="shen_form__item">
+          <label class="shen_form__label" for="shen_login_username">用户名</label>
+          <div class="shen_auth__field" id="shen_login_username_field">
+            <i class="ri-user-3-line shen_auth__field-icon" aria-hidden="true"></i>
+            <input
+              class="shen_form__input shen_auth__input"
+              id="shen_login_username"
+              name="shen_username"
+              type="text"
+              placeholder="请输入用户名"
+              autocomplete="username"
+              maxlength="20"
+              aria-describedby="shen_login_username_err"
+            >
+          </div>
+          <p class="shen_form__error" id="shen_login_username_err" hidden></p>
+        </div>
+
+        <div class="shen_form__item">
+          <label class="shen_form__label" for="shen_login_password">密码</label>
+          <div class="shen_auth__field" id="shen_login_password_field">
+            <i class="ri-lock-2-line shen_auth__field-icon" aria-hidden="true"></i>
+            <input
+              class="shen_form__input shen_auth__input"
+              id="shen_login_password"
+              name="shen_password"
+              type="password"
+              placeholder="请输入密码"
+              autocomplete="current-password"
+              maxlength="20"
+              aria-describedby="shen_login_password_err"
+            >
+            <button
+              class="shen_auth__toggle"
+              id="shen_login_toggle"
+              type="button"
+              aria-label="显示密码"
+              aria-pressed="false"
+            >
+              <i class="ri-eye-line"></i>
+            </button>
+          </div>
+          <p class="shen_form__error" id="shen_login_password_err" hidden></p>
+        </div>
+
+        <p class="shen_auth__error" id="shen_login_error" role="alert" hidden>
+          <i class="ri-error-warning-line" aria-hidden="true"></i>
+          <span id="shen_login_error_text"></span>
+        </p>
+
+        <button class="shen_btn shen_btn--primary shen_auth__submit" id="shen_login_submit" type="submit">
+          <span class="shen_auth__spinner" id="shen_login_spinner" hidden aria-hidden="true"></span>
+          <span id="shen_login_submit_text">登录</span>
+        </button>
+      </form>
+
+      <p class="shen_auth__switch">
+        还没有账号？<a href="./register.html">去注册<i class="ri-arrow-right-line"></i></a>
+      </p>
+    </section>
+  </main>
+
+  <!-- 标准页脚 -->
+  <footer class="shen_footer">
+    <div class="shen_footer__inner">
+      <div class="shen_footer__col shen_footer__col--brand">
+        <a class="shen_brand" href="./index.html">
+          <span class="shen_brand__mark"><i class="ri-home-smile-2-line"></i></span>
+          <span class="shen_brand__text">
+            <span class="shen_brand__name">家居好物</span>
+            <span class="shen_brand__slogan">原木素色生活提案</span>
+          </span>
+        </a>
+        <p class="shen_footer__desc">原木、素色与留白，收录值得久处的家居好物。</p>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">快捷导航</h4>
+        <a class="shen_footer__link" href="./index.html">首页</a>
+        <a class="shen_footer__link" href="./list.html">全部商品</a>
+        <a class="shen_footer__link" href="./search.html">搜索好物</a>
+        <a class="shen_footer__link" href="./profile.html">我的</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">友情链接</h4>
+        <a class="shen_footer__link" href="./about.html">品牌故事</a>
+        <a class="shen_footer__link" href="./register.html">注册账号</a>
+        <a class="shen_footer__link" href="./admin-dashboard.html">管理端</a>
+      </div>
+      <div class="shen_footer__col">
+        <h4 class="shen_footer__title">课程信息</h4>
+        <p class="shen_footer__desc">沈畅 · 24001010931</p>
+        <p class="shen_footer__desc">高级网页设计 I · 三级项目</p>
+      </div>
+    </div>
+    <div class="shen_footer__bar">© 2026 家居好物 · 沈畅 24001010931</div>
+  </footer>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_login.js"></script>
+</body>
+</html>

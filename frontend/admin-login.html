@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 后台管理登录页（admin-login.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>管理端登录 | 家居好物</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_admin.css">
+</head>
+<body class="shen_admin_login_body">
+  <main class="shen_login">
+    <section class="shen_login__card" aria-label="管理端登录">
+      <div class="shen_login__brand">
+        <span class="shen_login__mark"><i class="ri-home-smile-2-line"></i></span>
+        <span>
+          <span class="shen_login__name">家居好物</span>
+          <p class="shen_login__sub">HOME GOODS · ADMIN</p>
+        </span>
+      </div>
+
+      <h1 class="shen_login__title">管理端登录</h1>
+      <p class="shen_login__desc">请使用管理员账号登录，管理商品、分类与用户数据。</p>
+
+      <form id="shen_login_form" novalidate>
+        <div class="shen_form__item">
+          <label class="shen_form__label" for="shen_login_username">账号</label>
+          <input
+            class="shen_form__input"
+            id="shen_login_username"
+            name="shen_username"
+            type="text"
+            autocomplete="username"
+            placeholder="请输入管理员账号"
+          >
+        </div>
+
+        <div class="shen_form__item">
+          <label class="shen_form__label" for="shen_login_password">密码</label>
+          <input
+            class="shen_form__input"
+            id="shen_login_password"
+            name="shen_password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="请输入密码"
+          >
+        </div>
+
+        <div class="shen_login__error" id="shen_login_error"></div>
+
+        <button class="shen_btn shen_btn--primary shen_login__submit" id="shen_login_submit" type="submit">
+          <i class="ri-lock-2-line"></i>登录后台
+        </button>
+      </form>
+
+      <div class="shen_login__hint">
+        演示账号：<strong>admin</strong> ／ 密码：<strong>123456</strong><br>
+        仅 <strong>admin</strong> 角色的账号可进入后台。
+      </div>
+
+      <a class="shen_login__back" href="./index.html"><i class="ri-arrow-go-back-line"></i> 返回前台首页</a>
+    </section>
+  </main>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_admin_login.js"></script>
+</body>
+</html>

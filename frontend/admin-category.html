@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - 管理端分类管理（admin-category.html）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理 | 家居好物 · 管理端</title>
+  <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_common.css">
+  <link rel="stylesheet" href="./css/shen_admin.css">
+</head>
+<body class="shen_admin_body">
+  <div class="shen_admin">
+    <aside class="shen_admin__sidebar" id="shen_admin_sidebar"></aside>
+
+    <div class="shen_admin__main">
+      <header class="shen_admin__topbar" id="shen_admin_topbar"></header>
+
+      <main class="shen_admin__content">
+        <section class="shen_admin__panel">
+          <div class="shen_admin__toolbar">
+            <div class="shen_admin__search">
+              <input class="shen_form__input" id="shen_category_kw" type="search" placeholder="搜索分类名称">
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_category_search" type="button">
+                <i class="ri-search-line"></i>搜索
+              </button>
+              <button class="shen_btn shen_btn--ghost shen_btn--sm" id="shen_category_reset" type="button">
+                <i class="ri-refresh-line"></i>重置
+              </button>
+            </div>
+            <button class="shen_btn shen_btn--primary shen_btn--sm" id="shen_category_add" type="button">
+              <i class="ri-add-line"></i>新增分类
+            </button>
+          </div>
+
+          <div class="shen_admin__table-wrap">
+            <table class="shen_admin__table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>分类名称</th>
+                  <th>排序</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="shen_category_tbody">
+                <tr><td class="shen_admin__empty" colspan="4">正在加载分类…</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="shen_admin__pager" id="shen_category_pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- 新增 / 编辑弹窗 -->
+  <dialog class="shen_admin__dialog" id="shen_category_dialog">
+    <div class="shen_admin__dialog-head">
+      <span class="shen_admin__dialog-title" id="shen_category_dialog_title">新增分类</span>
+      <button class="shen_admin__dialog-close" type="button" data-shen-close aria-label="关闭">
+        <i class="ri-close-line"></i>
+      </button>
+    </div>
+
+    <form id="shen_category_form" novalidate>
+      <div class="shen_admin__dialog-body">
+        <div class="shen_admin__error" id="shen_category_form_error"></div>
+
+        <div class="shen_admin__form-grid">
+          <div class="shen_form__item shen_admin__form-full">
+            <label class="shen_form__label" for="shen_category_name">分类名称 *</label>
+            <input class="shen_form__input" id="shen_category_name" type="text" maxlength="30" placeholder="如：收纳整理">
+          </div>
+
+          <div class="shen_form__item">
+            <label class="shen_form__label" for="shen_category_sort">排序值</label>
+            <input class="shen_form__input" id="shen_category_sort" type="number" step="1" placeholder="数字越小越靠前，默认 0">
+          </div>
+        </div>
+      </div>
+
+      <div class="shen_admin__dialog-foot">
+        <button class="shen_btn shen_btn--ghost" type="button" data-shen-close>取消</button>
+        <button class="shen_btn shen_btn--primary" id="shen_category_save" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/shen_common.js"></script>
+  <script src="./js/shen_admin_common.js"></script>
+  <script src="./js/shen_admin_category.js"></script>
+</body>
+</html>

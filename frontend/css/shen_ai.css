@@ -1,0 +1,618 @@
+/*
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+家居好物 - AI 家居智能顾问页样式（shen_ai.css）
+依赖：shen_common.css（变量、按钮、卡片、表单、页头页脚）
+*/
+
+/* ---------------- 顶部介绍 ---------------- */
+.shen_ai__hero {
+  padding: 10px 0 34px;
+  text-align: center;
+}
+
+.shen_ai__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-radius: 999px;
+}
+
+.shen_ai__title {
+  margin-top: 14px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 8px;
+  color: var(--shen_ink);
+}
+
+.shen_ai__subtitle {
+  max-width: 680px;
+  margin: 12px auto 0;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin-top: 20px;
+}
+
+.shen_ai__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__points i {
+  font-size: 16px;
+  color: var(--shen_accent);
+}
+
+/* ---------------- 主布局 ---------------- */
+.shen_ai__layout {
+  display: grid;
+  grid-template-columns: 400px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------------- 表单 ---------------- */
+.shen_ai__form .shen_card__desc {
+  margin-bottom: 22px;
+}
+
+.shen_ai__form .shen_form__item:last-of-type {
+  margin-bottom: 8px;
+}
+
+.shen_ai__counter {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: right;
+  letter-spacing: 1px;
+  color: var(--shen_ink_mute);
+}
+
+.shen_ai__submit {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 26px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  background: var(--shen_accent);
+}
+
+.shen_ai__submit:hover {
+  background: #79624c;
+}
+
+/* 按钮内 loading 图标旋转 */
+.shen_ai__submit.is-loading i {
+  animation: shen_ai_spin 0.9s linear infinite;
+}
+
+/* ---------------- 结果区 ---------------- */
+.shen_ai__result {
+  min-height: 560px;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius_lg);
+  background: var(--shen_card);
+  box-shadow: var(--shen_shadow);
+  backdrop-filter: blur(10px);
+}
+
+/* 初始占位 */
+.shen_ai__placeholder {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  animation: shen_ai_fadeUp 0.6s ease both;
+}
+
+.shen_ai__placeholder img {
+  width: min(320px, 76%);
+  border-radius: var(--shen_radius);
+  opacity: 0.92;
+  transition: transform 0.5s ease;
+}
+
+.shen_ai__placeholder:hover img {
+  transform: translateY(-6px) scale(1.02);
+}
+
+.shen_ai__placeholder-title {
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  color: var(--shen_ink);
+}
+
+.shen_ai__placeholder-desc {
+  max-width: 400px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--shen_ink_soft);
+}
+
+/* 请求中：思考动画 + 骨架 */
+.shen_ai__thinking {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 12px 4px;
+}
+
+.shen_ai__thinking-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--shen_accent);
+}
+
+.shen_ai__thinking-spinner {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(138, 113, 88, 0.2);
+  border-top-color: var(--shen_accent);
+  border-radius: 50%;
+  animation: shen_ai_spin 0.85s linear infinite;
+}
+
+.shen_ai__dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.shen_ai__dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--shen_accent);
+  animation: shen_ai_dot 1.2s ease-in-out infinite;
+}
+
+.shen_ai__dots span:nth-child(2) {
+  animation-delay: 0.18s;
+}
+
+.shen_ai__dots span:nth-child(3) {
+  animation-delay: 0.36s;
+}
+
+.shen_ai__skeleton {
+  padding: 24px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.shen_ai__skeleton-bar {
+  height: 13px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(201, 179, 154, 0.18) 25%, rgba(201, 179, 154, 0.38) 37%, rgba(201, 179, 154, 0.18) 63%);
+  background-size: 400% 100%;
+  animation: shen_ai_shimmer 1.4s ease infinite;
+}
+
+.shen_ai__skeleton-bar:nth-child(2) {
+  width: 82%;
+}
+
+.shen_ai__skeleton-bar:nth-child(3) {
+  width: 64%;
+  margin-bottom: 0;
+}
+
+/* 成功结果整体淡入 */
+.shen_ai__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: shen_ai_fadeUp 0.5s ease both;
+}
+
+.shen_ai__summary {
+  position: relative;
+  padding: 22px 24px 22px 26px;
+  border: 1px solid rgba(138, 113, 88, 0.2);
+  border-radius: var(--shen_radius);
+  background: var(--shen_accent_bg);
+}
+
+.shen_ai__summary::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: var(--shen_accent);
+}
+
+.shen_ai__block-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-family: "Songti SC", "SimSun", Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  color: var(--shen_ink);
+}
+
+.shen_ai__block-title i {
+  font-size: 18px;
+  color: var(--shen_accent);
+}
+
+.shen_ai__summary-text {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__tips {
+  padding: 22px 24px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.shen_ai__tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 7px 0;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__tip i {
+  flex: none;
+  margin-top: 3px;
+  font-size: 16px;
+  color: var(--shen_ok);
+}
+
+.shen_ai__goods {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.shen_ai__good {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--shen_line);
+  border-radius: var(--shen_radius);
+  background: rgba(255, 255, 255, 0.6);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.shen_ai__good:hover {
+  transform: translateX(4px);
+  border-color: rgba(138, 113, 88, 0.4);
+  background: var(--shen_white);
+  box-shadow: 0 14px 30px rgba(96, 78, 58, 0.1);
+}
+
+.shen_ai__good-cover {
+  flex: none;
+  width: 104px;
+  height: 104px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--shen_bg_soft);
+}
+
+.shen_ai__good-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.shen_ai__good:hover .shen_ai__good-cover img {
+  transform: scale(1.06);
+}
+
+.shen_ai__good-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 2px 4px 2px 0;
+}
+
+.shen_ai__good-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 1px;
+  color: var(--shen_ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.shen_ai__good-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__good-reason i {
+  flex: none;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--shen_accent);
+}
+
+.shen_ai__good-price {
+  margin-top: auto;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--shen_accent);
+}
+
+.shen_ai__good-arrow {
+  align-self: center;
+  font-size: 20px;
+  color: var(--shen_accent_soft);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.shen_ai__good:hover .shen_ai__good-arrow {
+  transform: translateX(3px);
+  color: var(--shen_accent);
+}
+
+/* AI 兜底提示条 */
+.shen_ai__notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #9a6a2c;
+  background: rgba(214, 158, 73, 0.12);
+  border: 1px solid rgba(214, 158, 73, 0.32);
+  border-radius: 12px;
+  animation: shen_ai_fadeUp 0.4s ease both;
+}
+
+.shen_ai__notice i {
+  flex: none;
+  font-size: 17px;
+}
+
+/* 失败：静态建议 */
+.shen_ai__static {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: shen_ai_fadeUp 0.5s ease both;
+}
+
+.shen_ai__static-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid rgba(180, 71, 60, 0.22);
+  border-radius: var(--shen_radius);
+  background: var(--shen_err_bg);
+}
+
+.shen_ai__static-head i {
+  font-size: 22px;
+  color: var(--shen_err);
+}
+
+.shen_ai__static-head h3 {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--shen_ink);
+}
+
+.shen_ai__static-head p {
+  margin-top: 4px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__static-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.shen_ai__static-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--shen_accent);
+  background: var(--shen_white);
+  border: 1px solid rgba(138, 113, 88, 0.3);
+  border-radius: 12px;
+  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.shen_ai__static-link:hover {
+  color: #fffaf2;
+  background: var(--shen_accent);
+  border-color: var(--shen_accent);
+  transform: translateY(-2px);
+}
+
+/* ---------------- 最近提问 ---------------- */
+.shen_ai__history {
+  margin-top: 24px;
+  padding: 20px 24px;
+  border: 1px dashed var(--shen_line_strong);
+  border-radius: var(--shen_radius);
+  background: rgba(255, 253, 249, 0.6);
+}
+
+.shen_ai__history[hidden] {
+  display: none;
+}
+
+.shen_ai__history-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--shen_ink_soft);
+}
+
+.shen_ai__history-title i {
+  font-size: 16px;
+  color: var(--shen_accent);
+}
+
+.shen_ai__history-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.shen_ai__history-item {
+  max-width: 320px;
+  padding: 8px 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--shen_ink_soft);
+  background: var(--shen_white);
+  border: 1px solid var(--shen_line);
+  border-radius: 999px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.shen_ai__history-item:hover {
+  color: var(--shen_accent);
+  background: var(--shen_accent_bg);
+  border-color: rgba(138, 113, 88, 0.35);
+}
+
+/* ---------------- 动画 ---------------- */
+@keyframes shen_ai_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shen_ai_fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shen_ai_dot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.28;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes shen_ai_shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1024px) {
+  .shen_ai__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .shen_ai__result {
+    min-height: 420px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shen_ai__title {
+    font-size: 28px;
+    letter-spacing: 5px;
+  }
+
+  .shen_ai__result {
+    padding: 20px;
+  }
+
+  .shen_ai__good-cover {
+    width: 84px;
+    height: 84px;
+  }
+
+  .shen_ai__points {
+    gap: 8px 16px;
+  }
+}

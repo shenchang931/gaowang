@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="shenBg11" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6efe6"/>
+      <stop offset="1" stop-color="#e8dac8"/>
+    </linearGradient>
+    <linearGradient id="shenGlow11" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7ecd9" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#f7ecd9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#shenBg11)"/>
+  <circle cx="160" cy="470" r="110" fill="#ffffff" opacity="0.3"/>
+  <path d="M132 506H668" stroke="#cbb79c" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <path d="M268 276L196 496H604L532 276Z" fill="url(#shenGlow11)"/>
+  <g stroke="#8a7158" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M400 40V198" stroke="#6f665c" stroke-width="5"/>
+    <rect x="374" y="40" width="52" height="14" rx="7" fill="#6f665c"/>
+    <path d="M272 258A128 128 0 0 1 528 258Z" fill="#b99c7c"/>
+    <rect x="264" y="250" width="272" height="18" rx="9" fill="#8a7158"/>
+    <circle cx="400" cy="292" r="22" fill="#c9b39a" stroke-width="4"/>
+    <circle cx="400" cy="292" r="42" fill="none" stroke-width="3" opacity="0.45"/>
+    <circle cx="400" cy="292" r="62" fill="none" stroke-width="2" opacity="0.3"/>
+    <path d="M336 214A70 70 0 0 1 464 214" fill="none" stroke-width="3" opacity="0.5"/>
+  </g>
+</svg>

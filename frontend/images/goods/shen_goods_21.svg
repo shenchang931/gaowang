@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash -->
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="shenBg21" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#f4efe9"/>
+      <stop offset="1" stop-color="#e6d9c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="36" fill="url(#shenBg21)"/>
+  <circle cx="160" cy="150" r="82" fill="#ffffff" opacity="0.35"/>
+  <path d="M140 500H660" stroke="#cbb79c" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+  <ellipse cx="400" cy="494" rx="120" ry="14" fill="#d8c4aa" opacity="0.55"/>
+  <g stroke="#8a7158" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M360 322L326 180M382 322L370 152M400 322L400 134M420 322L432 158M442 322L476 192" fill="none" stroke-width="4"/>
+    <path d="M338 322L468 322L434 470Q400 488 366 470Z" fill="#dccbb3"/>
+    <path d="M338 322L400 428L468 322" fill="none" stroke-width="3" opacity="0.5"/>
+    <rect x="358" y="366" width="84" height="18" rx="9" fill="#8a7158"/>
+    <rect x="398" y="336" width="8" height="30" rx="4" fill="#8a7158" stroke-width="3"/>
+  </g>
+  <g stroke="#8a7158" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="326" cy="172" rx="19" ry="50" fill="#c9b39a" transform="rotate(-9 326 172)"/>
+    <ellipse cx="370" cy="144" rx="18" ry="48" fill="#dccbb3"/>
+    <ellipse cx="400" cy="124" rx="18" ry="46" fill="#c9b39a"/>
+    <ellipse cx="432" cy="150" rx="18" ry="48" fill="#dccbb3" transform="rotate(7 432 150)"/>
+    <ellipse cx="476" cy="186" rx="17" ry="46" fill="#b99c7c" transform="rotate(15 476 186)"/>
+    <path d="M292 250Q286 292 296 330M508 258Q516 296 504 332" fill="none" stroke-width="3" opacity="0.65"/>
+    <ellipse cx="294" cy="252" rx="7" ry="16" fill="#b99c7c" transform="rotate(-18 294 252)"/>
+    <ellipse cx="506" cy="260" rx="7" ry="16" fill="#b99c7c" transform="rotate(18 506 260)"/>
+  </g>
+</svg>
