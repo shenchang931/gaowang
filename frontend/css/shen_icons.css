@@ -1,0 +1,246 @@
+/* 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+   ri-* 图标改为本地 SVG CSS mask 实现，彻底摆脱图标字体依赖。
+   图标资源位于 ../images/icons/，页面运行时无需外网。 */
+
+[class^="ri-"], [class*=" ri-"] {
+  font-family: inherit !important;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1;
+  vertical-align: -0.125em;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.ri-add-line::before { content: "" !important; }
+.ri-add-line { -webkit-mask-image: url("../images/icons/ri-add-line.svg"); mask-image: url("../images/icons/ri-add-line.svg"); }
+
+.ri-archive-line::before { content: "" !important; }
+.ri-archive-line { -webkit-mask-image: url("../images/icons/ri-archive-line.svg"); mask-image: url("../images/icons/ri-archive-line.svg"); }
+
+.ri-arrow-go-back-line::before { content: "" !important; }
+.ri-arrow-go-back-line { -webkit-mask-image: url("../images/icons/ri-arrow-go-back-line.svg"); mask-image: url("../images/icons/ri-arrow-go-back-line.svg"); }
+
+.ri-arrow-left-line::before { content: "" !important; }
+.ri-arrow-left-line { -webkit-mask-image: url("../images/icons/ri-arrow-left-line.svg"); mask-image: url("../images/icons/ri-arrow-left-line.svg"); }
+
+.ri-arrow-left-s-line::before { content: "" !important; }
+.ri-arrow-left-s-line { -webkit-mask-image: url("../images/icons/ri-arrow-left-s-line.svg"); mask-image: url("../images/icons/ri-arrow-left-s-line.svg"); }
+
+.ri-arrow-right-line::before { content: "" !important; }
+.ri-arrow-right-line { -webkit-mask-image: url("../images/icons/ri-arrow-right-line.svg"); mask-image: url("../images/icons/ri-arrow-right-line.svg"); }
+
+.ri-arrow-right-s-line::before { content: "" !important; }
+.ri-arrow-right-s-line { -webkit-mask-image: url("../images/icons/ri-arrow-right-s-line.svg"); mask-image: url("../images/icons/ri-arrow-right-s-line.svg"); }
+
+.ri-arrow-up-line::before { content: "" !important; }
+.ri-arrow-up-line { -webkit-mask-image: url("../images/icons/ri-arrow-up-line.svg"); mask-image: url("../images/icons/ri-arrow-up-line.svg"); }
+
+.ri-bookmark-3-line::before { content: "" !important; }
+.ri-bookmark-3-line { -webkit-mask-image: url("../images/icons/ri-bookmark-3-line.svg"); mask-image: url("../images/icons/ri-bookmark-3-line.svg"); }
+
+.ri-checkbox-circle-line::before { content: "" !important; }
+.ri-checkbox-circle-line { -webkit-mask-image: url("../images/icons/ri-checkbox-circle-line.svg"); mask-image: url("../images/icons/ri-checkbox-circle-line.svg"); }
+
+.ri-close-line::before { content: "" !important; }
+.ri-close-line { -webkit-mask-image: url("../images/icons/ri-close-line.svg"); mask-image: url("../images/icons/ri-close-line.svg"); }
+
+.ri-cloud-off-line::before { content: "" !important; }
+.ri-cloud-off-line { -webkit-mask-image: url("../images/icons/ri-cloud-off-line.svg"); mask-image: url("../images/icons/ri-cloud-off-line.svg"); }
+
+.ri-contrast-line::before { content: "" !important; }
+.ri-contrast-line { -webkit-mask-image: url("../images/icons/ri-contrast-line.svg"); mask-image: url("../images/icons/ri-contrast-line.svg"); }
+
+.ri-customer-service-2-line::before { content: "" !important; }
+.ri-customer-service-2-line { -webkit-mask-image: url("../images/icons/ri-customer-service-2-line.svg"); mask-image: url("../images/icons/ri-customer-service-2-line.svg"); }
+
+.ri-dashboard-line::before { content: "" !important; }
+.ri-dashboard-line { -webkit-mask-image: url("../images/icons/ri-dashboard-line.svg"); mask-image: url("../images/icons/ri-dashboard-line.svg"); }
+
+.ri-database-2-line::before { content: "" !important; }
+.ri-database-2-line { -webkit-mask-image: url("../images/icons/ri-database-2-line.svg"); mask-image: url("../images/icons/ri-database-2-line.svg"); }
+
+.ri-delete-bin-6-line::before { content: "" !important; }
+.ri-delete-bin-6-line { -webkit-mask-image: url("../images/icons/ri-delete-bin-6-line.svg"); mask-image: url("../images/icons/ri-delete-bin-6-line.svg"); }
+
+.ri-delete-bin-line::before { content: "" !important; }
+.ri-delete-bin-line { -webkit-mask-image: url("../images/icons/ri-delete-bin-line.svg"); mask-image: url("../images/icons/ri-delete-bin-line.svg"); }
+
+.ri-edit-line::before { content: "" !important; }
+.ri-edit-line { -webkit-mask-image: url("../images/icons/ri-edit-line.svg"); mask-image: url("../images/icons/ri-edit-line.svg"); }
+
+.ri-emotion-sad-line::before { content: "" !important; }
+.ri-emotion-sad-line { -webkit-mask-image: url("../images/icons/ri-emotion-sad-line.svg"); mask-image: url("../images/icons/ri-emotion-sad-line.svg"); }
+
+.ri-error-warning-line::before { content: "" !important; }
+.ri-error-warning-line { -webkit-mask-image: url("../images/icons/ri-error-warning-line.svg"); mask-image: url("../images/icons/ri-error-warning-line.svg"); }
+
+.ri-eye-line::before { content: "" !important; }
+.ri-eye-line { -webkit-mask-image: url("../images/icons/ri-eye-line.svg"); mask-image: url("../images/icons/ri-eye-line.svg"); }
+
+.ri-eye-off-line::before { content: "" !important; }
+.ri-eye-off-line { -webkit-mask-image: url("../images/icons/ri-eye-off-line.svg"); mask-image: url("../images/icons/ri-eye-off-line.svg"); }
+
+.ri-filter-3-line::before { content: "" !important; }
+.ri-filter-3-line { -webkit-mask-image: url("../images/icons/ri-filter-3-line.svg"); mask-image: url("../images/icons/ri-filter-3-line.svg"); }
+
+.ri-fire-line::before { content: "" !important; }
+.ri-fire-line { -webkit-mask-image: url("../images/icons/ri-fire-line.svg"); mask-image: url("../images/icons/ri-fire-line.svg"); }
+
+.ri-graduation-cap-line::before { content: "" !important; }
+.ri-graduation-cap-line { -webkit-mask-image: url("../images/icons/ri-graduation-cap-line.svg"); mask-image: url("../images/icons/ri-graduation-cap-line.svg"); }
+
+.ri-heart-3-line::before { content: "" !important; }
+.ri-heart-3-line { -webkit-mask-image: url("../images/icons/ri-heart-3-line.svg"); mask-image: url("../images/icons/ri-heart-3-line.svg"); }
+
+.ri-heart-add-line::before { content: "" !important; }
+.ri-heart-add-line { -webkit-mask-image: url("../images/icons/ri-heart-add-line.svg"); mask-image: url("../images/icons/ri-heart-add-line.svg"); }
+
+.ri-heart-fill::before { content: "" !important; }
+.ri-heart-fill { -webkit-mask-image: url("../images/icons/ri-heart-fill.svg"); mask-image: url("../images/icons/ri-heart-fill.svg"); }
+
+.ri-heart-line::before { content: "" !important; }
+.ri-heart-line { -webkit-mask-image: url("../images/icons/ri-heart-line.svg"); mask-image: url("../images/icons/ri-heart-line.svg"); }
+
+.ri-history-line::before { content: "" !important; }
+.ri-history-line { -webkit-mask-image: url("../images/icons/ri-history-line.svg"); mask-image: url("../images/icons/ri-history-line.svg"); }
+
+.ri-home-4-line::before { content: "" !important; }
+.ri-home-4-line { -webkit-mask-image: url("../images/icons/ri-home-4-line.svg"); mask-image: url("../images/icons/ri-home-4-line.svg"); }
+
+.ri-home-heart-line::before { content: "" !important; }
+.ri-home-heart-line { -webkit-mask-image: url("../images/icons/ri-home-heart-line.svg"); mask-image: url("../images/icons/ri-home-heart-line.svg"); }
+
+.ri-html5-line::before { content: "" !important; }
+.ri-html5-line { -webkit-mask-image: url("../images/icons/ri-html5-line.svg"); mask-image: url("../images/icons/ri-html5-line.svg"); }
+
+.ri-id-card-line::before { content: "" !important; }
+.ri-id-card-line { -webkit-mask-image: url("../images/icons/ri-id-card-line.svg"); mask-image: url("../images/icons/ri-id-card-line.svg"); }
+
+.ri-image-line::before { content: "" !important; }
+.ri-image-line { -webkit-mask-image: url("../images/icons/ri-image-line.svg"); mask-image: url("../images/icons/ri-image-line.svg"); }
+
+.ri-inbox-2-line::before { content: "" !important; }
+.ri-inbox-2-line { -webkit-mask-image: url("../images/icons/ri-inbox-2-line.svg"); mask-image: url("../images/icons/ri-inbox-2-line.svg"); }
+
+.ri-inbox-line::before { content: "" !important; }
+.ri-inbox-line { -webkit-mask-image: url("../images/icons/ri-inbox-line.svg"); mask-image: url("../images/icons/ri-inbox-line.svg"); }
+
+.ri-information-line::before { content: "" !important; }
+.ri-information-line { -webkit-mask-image: url("../images/icons/ri-information-line.svg"); mask-image: url("../images/icons/ri-information-line.svg"); }
+
+.ri-leaf-line::before { content: "" !important; }
+.ri-leaf-line { -webkit-mask-image: url("../images/icons/ri-leaf-line.svg"); mask-image: url("../images/icons/ri-leaf-line.svg"); }
+
+.ri-lightbulb-flash-line::before { content: "" !important; }
+.ri-lightbulb-flash-line { -webkit-mask-image: url("../images/icons/ri-lightbulb-flash-line.svg"); mask-image: url("../images/icons/ri-lightbulb-flash-line.svg"); }
+
+.ri-line-chart-line::before { content: "" !important; }
+.ri-line-chart-line { -webkit-mask-image: url("../images/icons/ri-line-chart-line.svg"); mask-image: url("../images/icons/ri-line-chart-line.svg"); }
+
+.ri-list-unordered::before { content: "" !important; }
+.ri-list-unordered { -webkit-mask-image: url("../images/icons/ri-list-unordered.svg"); mask-image: url("../images/icons/ri-list-unordered.svg"); }
+
+.ri-loader-4-line::before { content: "" !important; }
+.ri-loader-4-line { -webkit-mask-image: url("../images/icons/ri-loader-4-line.svg"); mask-image: url("../images/icons/ri-loader-4-line.svg"); }
+
+.ri-lock-2-line::before { content: "" !important; }
+.ri-lock-2-line { -webkit-mask-image: url("../images/icons/ri-lock-2-line.svg"); mask-image: url("../images/icons/ri-lock-2-line.svg"); }
+
+.ri-login-box-line::before { content: "" !important; }
+.ri-login-box-line { -webkit-mask-image: url("../images/icons/ri-login-box-line.svg"); mask-image: url("../images/icons/ri-login-box-line.svg"); }
+
+.ri-logout-box-r-line::before { content: "" !important; }
+.ri-logout-box-r-line { -webkit-mask-image: url("../images/icons/ri-logout-box-r-line.svg"); mask-image: url("../images/icons/ri-logout-box-r-line.svg"); }
+
+.ri-magic-line::before { content: "" !important; }
+.ri-magic-line { -webkit-mask-image: url("../images/icons/ri-magic-line.svg"); mask-image: url("../images/icons/ri-magic-line.svg"); }
+
+.ri-mail-line::before { content: "" !important; }
+.ri-mail-line { -webkit-mask-image: url("../images/icons/ri-mail-line.svg"); mask-image: url("../images/icons/ri-mail-line.svg"); }
+
+.ri-money-cny-circle-line::before { content: "" !important; }
+.ri-money-cny-circle-line { -webkit-mask-image: url("../images/icons/ri-money-cny-circle-line.svg"); mask-image: url("../images/icons/ri-money-cny-circle-line.svg"); }
+
+.ri-palette-line::before { content: "" !important; }
+.ri-palette-line { -webkit-mask-image: url("../images/icons/ri-palette-line.svg"); mask-image: url("../images/icons/ri-palette-line.svg"); }
+
+.ri-pie-chart-line::before { content: "" !important; }
+.ri-pie-chart-line { -webkit-mask-image: url("../images/icons/ri-pie-chart-line.svg"); mask-image: url("../images/icons/ri-pie-chart-line.svg"); }
+
+.ri-price-tag-3-line::before { content: "" !important; }
+.ri-price-tag-3-line { -webkit-mask-image: url("../images/icons/ri-price-tag-3-line.svg"); mask-image: url("../images/icons/ri-price-tag-3-line.svg"); }
+
+.ri-quill-pen-line::before { content: "" !important; }
+.ri-quill-pen-line { -webkit-mask-image: url("../images/icons/ri-quill-pen-line.svg"); mask-image: url("../images/icons/ri-quill-pen-line.svg"); }
+
+.ri-refresh-line::before { content: "" !important; }
+.ri-refresh-line { -webkit-mask-image: url("../images/icons/ri-refresh-line.svg"); mask-image: url("../images/icons/ri-refresh-line.svg"); }
+
+.ri-robot-2-line::before { content: "" !important; }
+.ri-robot-2-line { -webkit-mask-image: url("../images/icons/ri-robot-2-line.svg"); mask-image: url("../images/icons/ri-robot-2-line.svg"); }
+
+.ri-search-2-line::before { content: "" !important; }
+.ri-search-2-line { -webkit-mask-image: url("../images/icons/ri-search-2-line.svg"); mask-image: url("../images/icons/ri-search-2-line.svg"); }
+
+.ri-search-line::before { content: "" !important; }
+.ri-search-line { -webkit-mask-image: url("../images/icons/ri-search-line.svg"); mask-image: url("../images/icons/ri-search-line.svg"); }
+
+.ri-server-line::before { content: "" !important; }
+.ri-server-line { -webkit-mask-image: url("../images/icons/ri-server-line.svg"); mask-image: url("../images/icons/ri-server-line.svg"); }
+
+.ri-settings-3-line::before { content: "" !important; }
+.ri-settings-3-line { -webkit-mask-image: url("../images/icons/ri-settings-3-line.svg"); mask-image: url("../images/icons/ri-settings-3-line.svg"); }
+
+.ri-shield-star-line::before { content: "" !important; }
+.ri-shield-star-line { -webkit-mask-image: url("../images/icons/ri-shield-star-line.svg"); mask-image: url("../images/icons/ri-shield-star-line.svg"); }
+
+.ri-shopping-bag-3-line::before { content: "" !important; }
+.ri-shopping-bag-3-line { -webkit-mask-image: url("../images/icons/ri-shopping-bag-3-line.svg"); mask-image: url("../images/icons/ri-shopping-bag-3-line.svg"); }
+
+.ri-sofa-line::before { content: "" !important; }
+.ri-sofa-line { -webkit-mask-image: url("../images/icons/ri-sofa-line.svg"); mask-image: url("../images/icons/ri-sofa-line.svg"); }
+
+.ri-sparkling-2-line::before { content: "" !important; }
+.ri-sparkling-2-line { -webkit-mask-image: url("../images/icons/ri-sparkling-2-line.svg"); mask-image: url("../images/icons/ri-sparkling-2-line.svg"); }
+
+.ri-sparkling-line::before { content: "" !important; }
+.ri-sparkling-line { -webkit-mask-image: url("../images/icons/ri-sparkling-line.svg"); mask-image: url("../images/icons/ri-sparkling-line.svg"); }
+
+.ri-stack-line::before { content: "" !important; }
+.ri-stack-line { -webkit-mask-image: url("../images/icons/ri-stack-line.svg"); mask-image: url("../images/icons/ri-stack-line.svg"); }
+
+.ri-store-3-line::before { content: "" !important; }
+.ri-store-3-line { -webkit-mask-image: url("../images/icons/ri-store-3-line.svg"); mask-image: url("../images/icons/ri-store-3-line.svg"); }
+
+.ri-time-line::before { content: "" !important; }
+.ri-time-line { -webkit-mask-image: url("../images/icons/ri-time-line.svg"); mask-image: url("../images/icons/ri-time-line.svg"); }
+
+.ri-tree-line::before { content: "" !important; }
+.ri-tree-line { -webkit-mask-image: url("../images/icons/ri-tree-line.svg"); mask-image: url("../images/icons/ri-tree-line.svg"); }
+
+.ri-user-3-line::before { content: "" !important; }
+.ri-user-3-line { -webkit-mask-image: url("../images/icons/ri-user-3-line.svg"); mask-image: url("../images/icons/ri-user-3-line.svg"); }
+
+.ri-user-add-line::before { content: "" !important; }
+.ri-user-add-line { -webkit-mask-image: url("../images/icons/ri-user-add-line.svg"); mask-image: url("../images/icons/ri-user-add-line.svg"); }
+
+.ri-user-heart-line::before { content: "" !important; }
+.ri-user-heart-line { -webkit-mask-image: url("../images/icons/ri-user-heart-line.svg"); mask-image: url("../images/icons/ri-user-heart-line.svg"); }
+
+.ri-user-line::before { content: "" !important; }
+.ri-user-line { -webkit-mask-image: url("../images/icons/ri-user-line.svg"); mask-image: url("../images/icons/ri-user-line.svg"); }
+
+.ri-user-settings-line::before { content: "" !important; }
+.ri-user-settings-line { -webkit-mask-image: url("../images/icons/ri-user-settings-line.svg"); mask-image: url("../images/icons/ri-user-settings-line.svg"); }
+
+.ri-user-smile-line::before { content: "" !important; }
+.ri-user-smile-line { -webkit-mask-image: url("../images/icons/ri-user-smile-line.svg"); mask-image: url("../images/icons/ri-user-smile-line.svg"); }

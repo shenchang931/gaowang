@@ -208,3 +208,17 @@ Server requested authentication using caching_sha2_password, which needs the ser
 ```
 
 - 修改说明：将页头/页脚、登录注册页、后台侧边栏、database.html 中深色圆形品牌标记内的 iconfont 图标 `<i class="ri-home-smile-2-line">` 全部替换为内联 SVG 房子图标（`.shen_brand__icon`，20×20，不依赖字体），并在各页 CSS 中补充尺寸规则。
+
+## 2026-12-07
+
+- 时间：2026-12-07 15:57
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+用户的浏览器无法加载本地 remixicon 字体：所有 <i class="ri-xxx-line"></i> 图标显示为方框。要求彻底摆脱图标字体依赖，把全站正在使用的 ri-* 图标改为基于内联/本地 SVG 的 CSS mask 图标，外观保持一致。
+扫描 frontend 下 .html/.js 收集全部 ri-* class（排除 ri-lg/ri-sm 尺寸类），逐个下载 SVG 到 frontend/images/icons/<class>.svg（来源 api.iconify.design/ri/<name>.svg），
+生成 frontend/css/shen_icons.css（基础规则 + 每个图标的 ::before{content:""} 与 mask-image），并在这 15 个页面 remixicon.css 之后引入该样式表；自测图标资源 200 且视觉效果正常。
+```
+
+- 修改说明：从 Iconify 下载 75 个 ri-* 图标 SVG 至 `frontend/images/icons/`，新建 `frontend/css/shen_icons.css` 用 `background-color: currentColor` + `mask-image` 渲染图标，并在 15 个 HTML 中引入；全站不再依赖 remixicon 字体文件。
