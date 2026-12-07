@@ -211,6 +211,18 @@ Server requested authentication using caching_sha2_password, which needs the ser
 
 ## 2026-12-07
 
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+这个网站的首页要模仿一个网站来做，帮我修改这个首页并且帮我找到合适的网站
+```
+
+- 修改说明：选定对标宜家 IKEA 中国官网（ikea.cn），重写 `frontend/index.html`、`shen_index.css`、`shen_index.js`：顶部服务细条、白色吸顶导航 + 胶囊搜索、Hero 大图轮播（圆点/箭头/5s 自动播放）、分类快捷入口、精选好物 tab + 商品网格、灵感空间双卡、服务保障条、多列页脚。
+
+## 2026-12-07
+
 - 时间：2026-12-07 15:57
 - 大模型：DeepSeek-V4.1-Flash
 - 提示词全文：
