@@ -65,14 +65,16 @@
 
   /* ================= 布局 ================= */
 
-  // 宜家风格蓝黄 SVG logo
+  // 墨绿方块 + 白色房屋线性图标 + 深墨绿字 logo
   function shen_adminLogoSvg(shen_className) {
     return (
-      '<svg class="' + shen_className + '" viewBox="0 0 132 52" role="img" aria-label="家居好物">' +
-      '<rect x="1" y="1" width="130" height="50" rx="7" fill="#0058A3"></rect>' +
-      '<ellipse cx="66" cy="26" rx="55" ry="21" fill="#FFDA1A"></ellipse>' +
-      '<text x="66" y="33" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1" fill="#0058A3">家居好物</text>' +
-      "</svg>"
+      '<svg class="' + shen_className + '" viewBox="0 0 134 52" role="img" aria-label="家居好物">' +
+      '<rect x="0" y="5" width="42" height="42" rx="9" fill="#2F4F43"></rect>' +
+      '<path d="M9 26.2 L21 15.4 L33 26.2" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<path d="M13.2 24.6 V38.4 H28.8 V24.6" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<path d="M18.6 38.4 V31.6 H23.4 V38.4" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>' +
+      '<text x="52" y="35" font-size="18.5" font-weight="800" letter-spacing="1" fill="#1E2320">家居好物</text>' +
+      '</svg>'
     );
   }
 

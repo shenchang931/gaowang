@@ -13,7 +13,7 @@
   align-items: flex-end;
   min-height: 360px;
   padding: 48px;
-  background: #111 url("../images/photo/shen_room_living.jpg") center / cover no-repeat;
+  background: #1E2320 url("../images/photo/shen_room_living.jpg") center / cover no-repeat;
 }
 
 .shen_about__banner::before {
@@ -182,7 +182,7 @@
   font-size: 22px;
   color: #ffffff;
   border-radius: 50%;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
 }
 
 .shen_about__project-title {

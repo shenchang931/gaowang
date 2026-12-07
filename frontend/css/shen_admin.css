@@ -1,7 +1,7 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 管理端公共样式（shen_admin.css）
-视觉：与前台宜家风格统一（#111111 / #f5f5f5 / #0058A3 / #FFDA1A / #E00751）。
+视觉：与前台宜家风格统一（#1E2320 / #F1ECE4 / #2F4F43 / #E8DCC8 / #B85C4A）。
 覆盖：登录页卡片、后台侧边栏 / 顶栏、统计卡片、图表面板、数据表格、分页、弹窗表单。
 依赖：shen_common.css（reset / 按钮 / 表单 / Toast 基础结构，本文件负责后台视觉覆盖）
 */
@@ -11,13 +11,13 @@ body.shen_admin_body,
 body.shen_admin_login_body {
   min-height: 100vh;
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
 }
 
 body.shen_admin_body :focus-visible,
 body.shen_admin_login_body :focus-visible {
-  outline: 2px solid rgba(0, 88, 163, 0.55);
+  outline: 2px solid rgba(47, 79, 67, 0.55);
   outline-offset: 2px;
 }
 
@@ -33,7 +33,7 @@ body.shen_admin_login_body :focus-visible {
   width: min(420px, 100%);
   padding: 40px 36px 32px;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 8px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
 }
@@ -60,47 +60,47 @@ body.shen_admin_login_body :focus-visible {
 .shen_login__brand-sub {
   font-size: 12px;
   letter-spacing: 6px;
-  color: #767676;
+  color: #7A7D76;
 }
 
 .shen_login__title {
   font-size: 24px;
   font-weight: 700;
   line-height: 1.3;
-  color: #111111;
+  color: #1E2320;
 }
 
 .shen_login__desc {
   margin: 8px 0 26px;
   font-size: 13px;
   line-height: 1.7;
-  color: #767676;
+  color: #7A7D76;
 }
 
 .shen_login .shen_form__label {
   margin-bottom: 8px;
   font-size: 13px;
   letter-spacing: 0;
-  color: #484848;
+  color: #5B5F5A;
 }
 
 .shen_login .shen_form__input {
   padding: 12px 14px;
   font-size: 14px;
-  color: #111111;
-  background: #f5f5f5;
-  border: 1px solid #f5f5f5;
+  color: #1E2320;
+  background: #F1ECE4;
+  border: 1px solid #F1ECE4;
   border-radius: 4px;
 }
 
 .shen_login .shen_form__input::placeholder {
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_login .shen_form__input:focus {
   background: #ffffff;
-  border-color: #0058a3;
-  box-shadow: 0 0 0 2px rgba(0, 88, 163, 0.18);
+  border-color: #2F4F43;
+  box-shadow: 0 0 0 2px rgba(47, 79, 67, 0.18);
 }
 
 .shen_login__error {
@@ -108,9 +108,9 @@ body.shen_admin_login_body :focus-visible {
   margin-top: 14px;
   padding: 10px 14px;
   font-size: 13px;
-  color: #e00751;
-  background: #fdf0f4;
-  border: 1px solid rgba(224, 7, 81, 0.24);
+  color: #B85C4A;
+  background: #F9E7E5;
+  border: 1px solid rgba(184, 92, 74, 0.24);
   border-radius: 4px;
 }
 
@@ -132,13 +132,13 @@ body.shen_admin_login_body :focus-visible {
   padding: 12px 14px;
   font-size: 12px;
   line-height: 1.9;
-  color: #484848;
-  background: #f5f5f5;
+  color: #5B5F5A;
+  background: #F1ECE4;
   border-radius: 4px;
 }
 
 .shen_login__hint strong {
-  color: #111111;
+  color: #1E2320;
   font-weight: 700;
 }
 
@@ -149,12 +149,12 @@ body.shen_admin_login_body :focus-visible {
   gap: 6px;
   margin-top: 18px;
   font-size: 13px;
-  color: #767676;
+  color: #7A7D76;
   transition: color 0.2s ease;
 }
 
 .shen_login__back:hover {
-  color: #0058a3;
+  color: #2F4F43;
   text-decoration: underline;
 }
 
@@ -168,29 +168,29 @@ body.shen_admin_login_body .shen_btn {
 .shen_admin .shen_btn--primary,
 body.shen_admin_login_body .shen_btn--primary {
   color: #ffffff;
-  background: #111111;
+  background: #2F4F43;
 }
 
 .shen_admin .shen_btn--primary:hover,
 body.shen_admin_login_body .shen_btn--primary:hover {
   color: #ffffff;
-  background: #333333;
+  background: #263F36;
   transform: none;
   box-shadow: none;
 }
 
 .shen_admin .shen_btn--ghost,
 body.shen_admin_login_body .shen_btn--ghost {
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
-  border-color: #dfdfdf;
+  border-color: #E3DCD2;
 }
 
 .shen_admin .shen_btn--ghost:hover,
 body.shen_admin_login_body .shen_btn--ghost:hover {
-  color: #111111;
-  background: #f5f5f5;
-  border-color: #111111;
+  color: #1E2320;
+  background: #F1ECE4;
+  border-color: #1E2320;
   transform: none;
 }
 
@@ -215,18 +215,18 @@ body.shen_admin_body {
   width: 220px;
   padding: 20px 14px 18px;
   background: #ffffff;
-  border-right: 1px solid #dfdfdf;
+  border-right: 1px solid #E3DCD2;
 }
 
 .shen_admin__brand {
   padding: 4px 10px 16px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__brand-caption {
   font-size: 12px;
   letter-spacing: 2px;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_admin__nav {
@@ -244,7 +244,7 @@ body.shen_admin_body {
   padding: 12px 14px;
   font-size: 14px;
   letter-spacing: 0;
-  color: #484848;
+  color: #5B5F5A;
   text-align: left;
   background: transparent;
   border: none;
@@ -258,15 +258,15 @@ body.shen_admin_body {
 }
 
 .shen_admin__nav-item:hover {
-  color: #111111;
-  background: #f5f5f5;
-  border-left-color: #dfdfdf;
+  color: #1E2320;
+  background: #F1ECE4;
+  border-left-color: #E3DCD2;
 }
 
 .shen_admin__nav-item.is-active {
   color: #ffffff;
-  background: #111111;
-  border-left-color: #0058a3;
+  background: #2F4F43;
+  border-left-color: #2F4F43;
   font-weight: 600;
 }
 
@@ -276,8 +276,8 @@ body.shen_admin_body {
   font-size: 11px;
   line-height: 1.8;
   letter-spacing: 0;
-  color: #9a9a9a;
-  border-top: 1px solid #f0f0f0;
+  color: #7A7D76;
+  border-top: 1px solid #E3DCD2;
 }
 
 .shen_admin__main {
@@ -299,7 +299,7 @@ body.shen_admin_body {
   height: 68px;
   padding: 0 32px;
   background: #ffffff;
-  border-bottom: 1px solid #dfdfdf;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__topbar-brand {
@@ -331,7 +331,7 @@ body.shen_admin_body {
 .shen_admin__topbar-name em {
   font-style: normal;
   font-weight: 500;
-  color: #484848;
+  color: #5B5F5A;
 }
 
 .shen_admin__topbar-actions {
@@ -347,14 +347,14 @@ body.shen_admin_body {
   gap: 6px;
   padding: 8px 14px;
   font-size: 13px;
-  color: #484848;
+  color: #5B5F5A;
   border-radius: 999px;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .shen_admin__topbar-link:hover {
-  color: #111111;
-  background: #f5f5f5;
+  color: #1E2320;
+  background: #F1ECE4;
 }
 
 .shen_admin__topbar-logout {
@@ -363,15 +363,15 @@ body.shen_admin_body {
   gap: 6px;
   padding: 8px 16px;
   font-size: 13px;
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 999px;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
 .shen_admin__topbar-logout:hover {
-  border-color: #111111;
+  border-color: #1E2320;
 }
 
 .shen_admin__content {
@@ -389,7 +389,7 @@ body.shen_admin_body {
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0;
-  color: #111111;
+  color: #1E2320;
 }
 
 .shen_admin__head--lg .shen_admin__head-title {
@@ -400,7 +400,7 @@ body.shen_admin_body {
 .shen_admin__head-desc {
   margin-top: 8px;
   font-size: 13px;
-  color: #767676;
+  color: #7A7D76;
 }
 
 /* ======================= 仪表盘统计卡 ======================= */
@@ -429,7 +429,7 @@ body.shen_admin_body {
   gap: 16px;
   padding: 24px;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 4px;
 }
 
@@ -440,15 +440,15 @@ body.shen_admin_body {
   width: 48px;
   height: 48px;
   font-size: 22px;
-  color: #0058a3;
-  background: #f5f5f5;
+  color: #2F4F43;
+  background: #F1ECE4;
   border-radius: 4px;
 }
 
 .shen_admin__stat-label {
   font-size: 13px;
   letter-spacing: 0;
-  color: #767676;
+  color: #7A7D76;
 }
 
 .shen_admin__stat-value {
@@ -456,7 +456,7 @@ body.shen_admin_body {
   font-size: 32px;
   font-weight: 700;
   line-height: 1.1;
-  color: #111111;
+  color: #1E2320;
 }
 
 /* ======================= 图表面板 ======================= */
@@ -470,7 +470,7 @@ body.shen_admin_body {
 .shen_admin__panel {
   overflow: hidden;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 4px;
 }
 
@@ -480,7 +480,7 @@ body.shen_admin_body {
   justify-content: space-between;
   gap: 12px;
   padding: 16px 20px;
-  border-bottom: 1px solid #dfdfdf;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__panel-title {
@@ -490,17 +490,17 @@ body.shen_admin_body {
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 0;
-  color: #111111;
+  color: #1E2320;
 }
 
 .shen_admin__panel-title i {
   font-size: 18px;
-  color: #0058a3;
+  color: #2F4F43;
 }
 
 .shen_admin__panel-sub {
   font-size: 12px;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_admin__panel-body {
@@ -517,9 +517,9 @@ body.shen_admin_body {
   margin-bottom: 18px;
   padding: 12px 16px;
   font-size: 13px;
-  color: #e00751;
-  background: #fdf0f4;
-  border: 1px solid rgba(224, 7, 81, 0.24);
+  color: #B85C4A;
+  background: #F9E7E5;
+  border: 1px solid rgba(184, 92, 74, 0.24);
   border-radius: 4px;
 }
 
@@ -535,7 +535,7 @@ body.shen_admin_body {
   justify-content: space-between;
   gap: 14px;
   padding: 16px 20px;
-  border-bottom: 1px solid #dfdfdf;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__search {
@@ -549,21 +549,21 @@ body.shen_admin_body {
   width: 260px;
   padding: 9px 14px;
   font-size: 14px;
-  background: #f5f5f5;
-  border: 1px solid #f5f5f5;
+  background: #F1ECE4;
+  border: 1px solid #F1ECE4;
   border-radius: 4px;
 }
 
 .shen_admin__search .shen_form__input:focus {
   background: #ffffff;
-  border-color: #0058a3;
-  box-shadow: 0 0 0 2px rgba(0, 88, 163, 0.18);
+  border-color: #2F4F43;
+  box-shadow: 0 0 0 2px rgba(47, 79, 67, 0.18);
 }
 
 .shen_admin__toolbar-tip {
   font-size: 12px;
   letter-spacing: 0;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 /* ======================= 数据表格 ======================= */
@@ -585,16 +585,16 @@ body.shen_admin_body {
   font-weight: 600;
   letter-spacing: 0;
   text-align: left;
-  color: #484848;
-  background: #f5f5f5;
-  border-bottom: 1px solid #dfdfdf;
+  color: #5B5F5A;
+  background: #F1ECE4;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__table td {
   padding: 13px 12px;
   vertical-align: middle;
-  color: #111111;
-  border-bottom: 1px solid #f0f0f0;
+  color: #1E2320;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__table tbody tr {
@@ -602,11 +602,11 @@ body.shen_admin_body {
 }
 
 .shen_admin__table tbody tr:hover {
-  background: #f5f5f5;
+  background: #F1ECE4;
 }
 
 .shen_admin__table .shen_admin__col-id {
-  color: #9a9a9a;
+  color: #7A7D76;
   font-variant-numeric: tabular-nums;
 }
 
@@ -616,8 +616,8 @@ body.shen_admin_body {
   max-width: 64px;
   height: 48px;
   object-fit: cover;
-  background: #f5f5f5;
-  border: 1px solid #dfdfdf;
+  background: #F1ECE4;
+  border: 1px solid #E3DCD2;
   border-radius: 4px;
 }
 
@@ -635,12 +635,12 @@ body.shen_admin_body {
   overflow: hidden;
   text-overflow: ellipsis;
   vertical-align: middle;
-  color: #484848;
+  color: #5B5F5A;
 }
 
 .shen_admin__price {
   font-weight: 700;
-  color: #111111;
+  color: #1E2320;
   font-variant-numeric: tabular-nums;
 }
 
@@ -653,20 +653,20 @@ body.shen_admin_body {
 }
 
 .shen_admin__badge--admin {
-  color: #0058a3;
-  background: rgba(0, 88, 163, 0.08);
+  color: #2F4F43;
+  background: rgba(47, 79, 67, 0.08);
 }
 
 .shen_admin__badge--user {
-  color: #484848;
-  background: #f5f5f5;
+  color: #5B5F5A;
+  background: #F1ECE4;
 }
 
 .shen_admin__empty {
   padding: 48px 20px;
   font-size: 13px;
   text-align: center;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_admin__actions {
@@ -680,29 +680,29 @@ body.shen_admin_body {
   gap: 4px;
   padding: 6px 14px;
   font-size: 12.5px;
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 999px;
   transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
 .shen_admin__action:hover {
   color: #ffffff;
-  background: #111111;
-  border-color: #111111;
+  background: #2F4F43;
+  border-color: #1E2320;
 }
 
 .shen_admin__action--danger {
-  color: #e00751;
+  color: #B85C4A;
   background: #ffffff;
-  border-color: rgba(224, 7, 81, 0.35);
+  border-color: rgba(184, 92, 74, 0.35);
 }
 
 .shen_admin__action--danger:hover {
   color: #ffffff;
-  background: #e00751;
-  border-color: #e00751;
+  background: #B85C4A;
+  border-color: #B85C4A;
 }
 
 /* ======================= 分页 ======================= */
@@ -713,12 +713,12 @@ body.shen_admin_body {
   justify-content: space-between;
   gap: 12px;
   padding: 15px 20px;
-  border-top: 1px solid #dfdfdf;
+  border-top: 1px solid #E3DCD2;
 }
 
 .shen_admin__pager-info {
   font-size: 12.5px;
-  color: #767676;
+  color: #7A7D76;
 }
 
 .shen_admin__pager-btns {
@@ -732,23 +732,23 @@ body.shen_admin_body {
   height: 34px;
   padding: 0 10px;
   font-size: 13px;
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 0;
   transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .shen_admin__page-btn:hover:not(:disabled) {
-  color: #111111;
-  background: #f5f5f5;
-  border-color: #111111;
+  color: #1E2320;
+  background: #F1ECE4;
+  border-color: #1E2320;
 }
 
 .shen_admin__page-btn.is-active {
   color: #ffffff;
-  background: #111111;
-  border-color: #111111;
+  background: #2F4F43;
+  border-color: #1E2320;
 }
 
 .shen_admin__page-btn:disabled {
@@ -761,22 +761,22 @@ body.shen_admin_body {
   place-items: center;
   min-width: 22px;
   font-size: 13px;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 /* ======================= 弹窗表单 ======================= */
 .shen_admin__dialog {
   width: min(680px, 92vw);
   padding: 0;
-  color: #111111;
+  color: #1E2320;
   background: #ffffff;
-  border: 1px solid #dfdfdf;
+  border: 1px solid #E3DCD2;
   border-radius: 8px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
 }
 
 .shen_admin__dialog::backdrop {
-  background: rgba(17, 17, 17, 0.5);
+  background: rgba(30, 35, 32, 0.5);
 }
 
 .shen_admin__dialog-head {
@@ -784,7 +784,7 @@ body.shen_admin_body {
   align-items: center;
   justify-content: space-between;
   padding: 20px 24px;
-  border-bottom: 1px solid #dfdfdf;
+  border-bottom: 1px solid #E3DCD2;
 }
 
 .shen_admin__dialog-title {
@@ -799,7 +799,7 @@ body.shen_admin_body {
   width: 32px;
   height: 32px;
   font-size: 18px;
-  color: #484848;
+  color: #5B5F5A;
   background: transparent;
   border: none;
   border-radius: 50%;
@@ -807,8 +807,8 @@ body.shen_admin_body {
 }
 
 .shen_admin__dialog-close:hover {
-  color: #111111;
-  background: #f5f5f5;
+  color: #1E2320;
+  background: #F1ECE4;
 }
 
 .shen_admin__dialog-body {
@@ -822,7 +822,7 @@ body.shen_admin_body {
   justify-content: flex-end;
   gap: 12px;
   padding: 16px 24px;
-  border-top: 1px solid #dfdfdf;
+  border-top: 1px solid #E3DCD2;
 }
 
 .shen_admin__dialog .shen_btn {
@@ -849,32 +849,32 @@ body.shen_admin_body {
   margin-bottom: 8px;
   font-size: 13px;
   letter-spacing: 0;
-  color: #484848;
+  color: #5B5F5A;
 }
 
 .shen_admin .shen_form__input {
   padding: 10px 14px;
   font-size: 14px;
-  color: #111111;
-  background: #f5f5f5;
-  border: 1px solid #f5f5f5;
+  color: #1E2320;
+  background: #F1ECE4;
+  border: 1px solid #F1ECE4;
   border-radius: 4px;
 }
 
 .shen_admin .shen_form__input::placeholder {
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_admin .shen_form__input:focus {
   background: #ffffff;
-  border-color: #0058a3;
-  box-shadow: 0 0 0 2px rgba(0, 88, 163, 0.18);
+  border-color: #2F4F43;
+  box-shadow: 0 0 0 2px rgba(47, 79, 67, 0.18);
 }
 
 .shen_admin select.shen_form__input {
-  background-color: #f5f5f5;
-  background-image: linear-gradient(45deg, transparent 50%, #111111 50%),
-    linear-gradient(135deg, #111111 50%, transparent 50%);
+  background-color: #F1ECE4;
+  background-image: linear-gradient(45deg, transparent 50%, #1E2320 50%),
+    linear-gradient(135deg, #1E2320 50%, transparent 50%);
   background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
@@ -889,7 +889,7 @@ body.shen_admin_body {
   min-height: 0;
   margin-top: 5px;
   font-size: 12px;
-  color: #e00751;
+  color: #B85C4A;
 }
 
 .shen_admin__cover-preview {
@@ -898,15 +898,15 @@ body.shen_admin_body {
   gap: 12px;
   margin-top: 8px;
   font-size: 12px;
-  color: #9a9a9a;
+  color: #7A7D76;
 }
 
 .shen_admin__cover-preview img {
   width: 64px;
   height: 48px;
   object-fit: cover;
-  background: #f5f5f5;
-  border: 1px solid #dfdfdf;
+  background: #F1ECE4;
+  border: 1px solid #E3DCD2;
   border-radius: 4px;
 }
 
@@ -927,7 +927,7 @@ body.shen_admin_body {
     width: 100%;
     padding: 14px 16px;
     border-right: none;
-    border-bottom: 1px solid #dfdfdf;
+    border-bottom: 1px solid #E3DCD2;
   }
 
   .shen_admin {
@@ -950,7 +950,7 @@ body.shen_admin_body {
   }
 
   .shen_admin__nav-item.is-active {
-    border-bottom-color: #0058a3;
+    border-bottom-color: #2F4F43;
   }
 
   .shen_admin__brand,

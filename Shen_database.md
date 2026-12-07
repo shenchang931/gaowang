@@ -196,3 +196,34 @@ UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_smart.jpg' WHERE s
 ```
 
 执行结果：每类 3 条，共 24 条封面更新完成。
+
+## 四、2026-12-07 商品封面改为逐件独立写实图
+
+为避免同分类商品共用一张图，为 24 件商品分别生成独立写实商品图（`frontend/images/photo/shen_goods_01.jpg` ~ `shen_goods_24.jpg`）。
+
+```sql
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_01.jpg' WHERE shen_id = 1;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_02.jpg' WHERE shen_id = 2;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_03.jpg' WHERE shen_id = 3;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_04.jpg' WHERE shen_id = 4;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_05.jpg' WHERE shen_id = 5;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_06.jpg' WHERE shen_id = 6;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_07.jpg' WHERE shen_id = 7;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_08.jpg' WHERE shen_id = 8;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_09.jpg' WHERE shen_id = 9;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_10.jpg' WHERE shen_id = 10;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_11.jpg' WHERE shen_id = 11;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_12.jpg' WHERE shen_id = 12;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_13.jpg' WHERE shen_id = 13;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_14.jpg' WHERE shen_id = 14;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_15.jpg' WHERE shen_id = 15;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_16.jpg' WHERE shen_id = 16;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_17.jpg' WHERE shen_id = 17;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_18.jpg' WHERE shen_id = 18;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_19.jpg' WHERE shen_id = 19;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_20.jpg' WHERE shen_id = 20;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_21.jpg' WHERE shen_id = 21;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_22.jpg' WHERE shen_id = 22;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_23.jpg' WHERE shen_id = 23;
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_24.jpg' WHERE shen_id = 24;
+```

@@ -57,7 +57,7 @@
 
 .shen_detail-skeleton__media {
   aspect-ratio: 1 / 1;
-  background: linear-gradient(100deg, #f2f2f2 30%, #fafafa 47%, #f2f2f2 64%);
+  background: linear-gradient(100deg, #F1ECE4 30%, #FAF8F4 47%, #F1ECE4 64%);
   background-size: 220% 100%;
   animation: shen_detail_shimmer 1.4s linear infinite;
 }
@@ -71,7 +71,7 @@
 
 .shen_detail-skeleton__line {
   height: 16px;
-  background: linear-gradient(100deg, #f2f2f2 30%, #fafafa 47%, #f2f2f2 64%);
+  background: linear-gradient(100deg, #F1ECE4 30%, #FAF8F4 47%, #F1ECE4 64%);
   background-size: 220% 100%;
   animation: shen_detail_shimmer 1.4s linear infinite;
 }
@@ -357,7 +357,7 @@
   padding: 2px 8px;
   font-size: 11px;
   color: #ffffff;
-  background: rgba(17, 17, 17, 0.78);
+  background: rgba(30, 35, 32, 0.78);
   border-radius: 2px;
 }
 

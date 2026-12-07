@@ -74,13 +74,13 @@
 .shen_result--success {
   color: var(--shen_ok);
   background: var(--shen_ok_bg);
-  border: 1px solid rgba(10, 143, 60, 0.3);
+  border: 1px solid rgba(63, 125, 90, 0.3);
 }
 
 .shen_result--error {
   color: var(--shen_err);
   background: var(--shen_err_bg);
-  border: 1px solid rgba(208, 2, 27, 0.3);
+  border: 1px solid rgba(192, 69, 62, 0.3);
 }
 
 .shen_result__icon {

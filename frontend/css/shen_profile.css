@@ -121,7 +121,7 @@
 
 .shen_profile__role--admin {
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
 }
 
 .shen_profile__meta {
@@ -185,7 +185,7 @@
   margin-top: 14px;
   padding: 12px 14px;
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   border-radius: 2px;
   transition: background 0.2s ease;
 }
@@ -214,7 +214,7 @@
 }
 
 .shen_profile__admin-main:hover {
-  background: #333333;
+  background: #263F36;
 }
 
 .shen_profile__admin-links {
@@ -289,7 +289,7 @@
   right: 14px;
   bottom: -1px;
   height: 2px;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   transform: scaleX(0);
   transition: transform 0.2s ease;
 }

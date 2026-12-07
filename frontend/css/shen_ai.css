@@ -171,7 +171,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   animation: shen_ai_dot 1.2s ease-in-out infinite;
 }
 
@@ -192,7 +192,7 @@
 .shen_ai__skeleton-bar {
   height: 13px;
   margin-bottom: 12px;
-  background: linear-gradient(90deg, #ededed 25%, #f7f7f7 37%, #ededed 63%);
+  background: linear-gradient(90deg, #E3DCD2 25%, #FAF8F4 37%, #E3DCD2 63%);
   background-size: 400% 100%;
   animation: shen_ai_shimmer 1.4s ease infinite;
 }
@@ -365,9 +365,9 @@
   padding: 11px 16px;
   font-size: 13px;
   line-height: 1.7;
-  color: #8a5a00;
-  background: #fff6e0;
-  border: 1px solid #f2d28a;
+  color: #6E5544;
+  background: #F5EAE0;
+  border: 1px solid #DCC3AC;
   border-radius: 2px;
 }
 
@@ -388,7 +388,7 @@
   align-items: flex-start;
   gap: 12px;
   padding: 18px 20px;
-  border: 1px solid rgba(208, 2, 27, 0.24);
+  border: 1px solid rgba(192, 69, 62, 0.24);
   border-radius: 2px;
   background: var(--shen_err_bg);
 }

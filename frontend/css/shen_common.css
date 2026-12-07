@@ -2,37 +2,39 @@
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 全站公共样式（shen_common.css）
 视觉规范：1:1 参照宜家中国官网 —— 黑条公告 / 白色页头 / 蓝黄 logo / 胶囊搜索 /
-主导航 / 白底商品卡 / 黑色胶囊主按钮 / 浅灰底 #f5f5f5 / 分隔线 #dfdfdf。
+主导航 / 白底商品卡 / 黑色胶囊主按钮 / 浅灰底 #F1ECE4 / 分隔线 #E3DCD2。
 所有前台页面共用本文件的页头、页脚、按钮、表单、商品卡与状态组件。
 */
 
 /* ================= 设计变量 ================= */
 :root {
-  --shen_ink: #111111;
-  --shen_body: #484848;
-  --shen_muted: #666666;
-  --shen_line: #dfdfdf;
-  --shen_soft: #f5f5f5;
+  --shen_ink: #1E2320;
+  --shen_primary: #2F4F43;
+  --shen_primary_dark: #263F36;
+  --shen_body: #5B5F5A;
+  --shen_muted: #7A7D76;
+  --shen_line: #E3DCD2;
+  --shen_soft: #F1ECE4;
   --shen_white: #ffffff;
-  --shen_blue: #0058a3;
-  --shen_yellow: #ffda1a;
-  --shen_red: #e00751;
-  --shen_ok: #0a8f3c;
-  --shen_ok_bg: #e8f5ec;
-  --shen_err: #d0021b;
-  --shen_err_bg: #fbeaec;
+  --shen_blue: #2F4F43;
+  --shen_yellow: #E8DCC8;
+  --shen_red: #B85C4A;
+  --shen_ok: #3F7D5A;
+  --shen_ok_bg: #E7F0E9;
+  --shen_err: #C0453E;
+  --shen_err_bg: #F9E7E5;
   --shen_radius: 2px;
   --shen_radius_lg: 4px;
   --shen_header_h: 96px;
   /* 兼容旧页面引用的变量名 */
   --shen_bg: #ffffff;
-  --shen_bg_soft: #f5f5f5;
-  --shen_ink_soft: #484848;
-  --shen_ink_mute: #666666;
-  --shen_line_strong: #bfbfbf;
-  --shen_accent: #111111;
-  --shen_accent_soft: #999999;
-  --shen_accent_bg: #f5f5f5;
+  --shen_bg_soft: #F1ECE4;
+  --shen_ink_soft: #5B5F5A;
+  --shen_ink_mute: #7A7D76;
+  --shen_line_strong: #CFC6BA;
+  --shen_accent: #1E2320;
+  --shen_accent_soft: #7A7D76;
+  --shen_accent_bg: #F1ECE4;
   --shen_card: #ffffff;
   --shen_shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
   --shen_shadow_hover: 0 6px 20px rgba(0, 0, 0, 0.10);
@@ -140,7 +142,7 @@ button {
 
 /* ================= 1. 顶部黑条 ================= */
 .shen_notice {
-  background: var(--shen_ink);
+  background: #1E2320;
   color: #ffffff;
 }
 
@@ -209,7 +211,7 @@ button {
   gap: 28px;
 }
 
-/* 蓝底 + 黄椭圆 + 蓝色粗体 logo */
+/* 墨绿圆角方块 + 白色房屋线性图标 + 深墨绿粗体 logo */
 .shen_logo {
   display: inline-flex;
   flex: none;
@@ -260,7 +262,7 @@ button {
 }
 
 .shen_site-header .shen_search__btn:hover {
-  background: #e6e6e6;
+  background: #E3DCD2;
 }
 
 .shen_site-header .shen_search__input {
@@ -400,7 +402,7 @@ button {
   right: 0;
   bottom: 10px;
   height: 2px;
-  background: var(--shen_ink);
+  background: #1E2320;
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 0.2s ease;
@@ -455,11 +457,11 @@ button {
 
 .shen_btn--primary {
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
 }
 
 .shen_btn--primary:hover {
-  background: #333333;
+  background: #263F36;
 }
 
 .shen_btn--ghost {
@@ -540,8 +542,8 @@ textarea.shen_form__input {
 
 select.shen_form__input {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, #666 50%),
-    linear-gradient(135deg, #666 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, #7A7D76 50%),
+    linear-gradient(135deg, #7A7D76 50%, transparent 50%);
   background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
@@ -555,7 +557,7 @@ select.shen_form__input {
 .shen_form__input:focus {
   background: #ffffff;
   border-color: var(--shen_blue);
-  box-shadow: 0 0 0 2px rgba(0, 88, 163, 0.16);
+  box-shadow: 0 0 0 2px rgba(47, 79, 67, 0.16);
 }
 
 .shen_form__error {
@@ -592,13 +594,13 @@ select.shen_form__input {
 .shen_toast--success {
   color: var(--shen_ok);
   background: var(--shen_ok_bg);
-  border: 1px solid rgba(10, 143, 60, 0.3);
+  border: 1px solid rgba(63, 125, 90, 0.3);
 }
 
 .shen_toast--error {
   color: var(--shen_err);
   background: var(--shen_err_bg);
-  border: 1px solid rgba(208, 2, 27, 0.3);
+  border: 1px solid rgba(192, 69, 62, 0.3);
 }
 
 .shen_toast i {
@@ -636,7 +638,7 @@ select.shen_form__input {
 
 .shen_backtop:hover {
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   border-color: var(--shen_ink);
 }
 
@@ -793,7 +795,7 @@ select.shen_form__input {
 .shen_pager__btn--active,
 .shen_pager__btn--active:hover {
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   border-color: var(--shen_ink);
 }
 
@@ -822,7 +824,7 @@ select.shen_form__input {
 
 .shen_empty i {
   font-size: 46px;
-  color: #b5b5b5;
+  color: #A8A69F;
 }
 
 .shen_empty__title {
@@ -933,7 +935,7 @@ select.shen_form__input {
 
 .shen_foot__social a:hover {
   color: #ffffff;
-  background: var(--shen_ink);
+  background: var(--shen_primary);
   border-color: var(--shen_ink);
 }
 
