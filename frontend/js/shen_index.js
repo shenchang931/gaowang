@@ -1,9 +1,9 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 首页脚本（shen_index.js）
-功能：Hero Swiper 自动轮播（箭头 + 圆点）、分类快捷入口、精选好物分类 tab、
-      搜索跳转、导航滚动阴影、Hero 区域 canvas 粒子背景。
-依赖：shen_common.js（shen_apiGet / shen_escapeHtml / shen_formatPrice）
+功能：吸顶页头滚动阴影、Hero Swiper 自动轮播（5s + 圆点 / 箭头）、
+      分类 tab、精选好物接口渲染、搜索跳转、Hero 区域低透明度 canvas 粒子、客服按钮。
+依赖：shen_common.js（shen_apiGet / shen_escapeHtml / shen_formatPrice / shen_showToast）
 */
 (function (window, document) {
   "use strict";
@@ -17,13 +17,6 @@
 
   // 商品请求序号：避免快速切换 tab 时旧响应覆盖新结果
   var shen_goodsRequestId = 0;
-
-  var shen_projectInfo = {
-    shen_name: "沈畅",
-    shen_studentId: "24001010931",
-    shen_projectName: "家居好物",
-    shen_category: "自选"
-  };
 
   /* ================= 工具方法 ================= */
 
@@ -52,52 +45,24 @@
     return "¥" + shen_num.toFixed(2);
   }
 
-  // 标签拆分：兼容英文逗号、中文逗号、顿号与空格
-  function shen_splitTags(shen_tagsRaw, shen_fallback) {
-    var shen_result = [];
-    var shen_parts = String(shen_tagsRaw || "").split(/[,，、\s]+/);
-    for (var shen_i = 0; shen_i < shen_parts.length; shen_i++) {
-      var shen_tag = shen_parts[shen_i].trim();
-      if (!shen_tag) continue;
-      if (shen_result.indexOf(shen_tag) === -1) shen_result.push(shen_tag);
-      if (shen_result.length >= 2) break;
-    }
-    if (!shen_result.length && shen_fallback) shen_result.push(shen_fallback);
-    return shen_result;
-  }
-
-  // 分类名 → 本地已下载图标
-  function shen_categoryIcon(shen_name) {
-    var shen_text = String(shen_name || "");
-    if (/收纳|整理/.test(shen_text)) return "ri-archive-line";
-    if (/客厅|沙发/.test(shen_text)) return "ri-sofa-line";
-    if (/卧室|床/.test(shen_text)) return "ri-home-heart-line";
-    if (/灯|照明/.test(shen_text)) return "ri-lightbulb-flash-line";
-    if (/软装|布艺|装饰/.test(shen_text)) return "ri-palette-line";
-    if (/餐厨|厨房|餐具/.test(shen_text)) return "ri-store-3-line";
-    if (/绿植|花艺|植物/.test(shen_text)) return "ri-leaf-line";
-    if (/智能/.test(shen_text)) return "ri-robot-2-line";
-    return "ri-home-4-line";
-  }
-
-  /* ================= 导航滚动阴影 ================= */
+  /* ================= 吸顶页头滚动阴影 ================= */
 
   function shen_initHeaderScroll() {
-    var shen_header = document.querySelector(".shen_ikea-header");
+    var shen_header = document.getElementById("shen_site_header");
     if (!shen_header) return;
 
     function shen_toggleHeader() {
       var shen_top = window.pageYOffset || document.documentElement.scrollTop || 0;
       if (shen_top > 8) {
-        shen_header.classList.add("shen_header--scrolled");
+        shen_header.classList.add("shen_site-header--scrolled");
       } else {
-        shen_header.classList.remove("shen_header--scrolled");
+        shen_header.classList.remove("shen_site-header--scrolled");
       }
     }
 
     window.addEventListener("scroll", shen_toggleHeader, { passive: true });
     shen_toggleHeader();
-    console.log("[家居好物] 首页导航滚动阴影已启动");
+    console.log("[家居好物] 吸顶页头滚动阴影已启动");
   }
 
   /* ================= Hero 轮播 ================= */
@@ -113,7 +78,7 @@
 
     new window.Swiper(shen_box, {
       loop: true,
-      speed: 750,
+      speed: 700,
       grabCursor: true,
       autoplay: {
         delay: 5000,
@@ -128,9 +93,7 @@
         el: ".shen_hero__pagination",
         clickable: true
       },
-      keyboard: {
-        enabled: true
-      },
+      keyboard: { enabled: true },
       a11y: {
         prevSlideMessage: "上一张",
         nextSlideMessage: "下一张",
@@ -141,7 +104,7 @@
     console.log("[家居好物] Hero 轮播已启动（5s 自动播放 + 圆点 / 箭头）");
   }
 
-  /* ================= Hero canvas 粒子背景 ================= */
+  /* ================= Hero canvas 粒子 ================= */
 
   function shen_initCanvas() {
     var shen_canvas = document.getElementById("shen_canvas");
@@ -155,24 +118,23 @@
     var shen_dots = [];
     var shen_rafId = 0;
     var shen_resizeTimer = 0;
-    var shen_linkDistance = 118;
+    var shen_linkDistance = 120;
 
     function shen_seedDots() {
-      var shen_total = Math.round((shen_width * shen_height) / 26000);
-      shen_total = Math.max(24, Math.min(64, shen_total));
+      var shen_total = Math.round((shen_width * shen_height) / 28000);
+      shen_total = Math.max(22, Math.min(56, shen_total));
       shen_dots = [];
       for (var shen_i = 0; shen_i < shen_total; shen_i++) {
         shen_dots.push({
           shen_x: Math.random() * shen_width,
           shen_y: Math.random() * shen_height,
-          shen_vx: (Math.random() - 0.5) * 0.22,
-          shen_vy: (Math.random() - 0.5) * 0.22,
-          shen_r: Math.random() * 1.5 + 0.9
+          shen_vx: (Math.random() - 0.5) * 0.2,
+          shen_vy: (Math.random() - 0.5) * 0.2,
+          shen_r: Math.random() * 1.4 + 0.8
         });
       }
     }
 
-    // 只用 Hero 的尺寸绘制，DPR 适配高分屏
     function shen_resize() {
       var shen_rect = shen_hero.getBoundingClientRect();
       shen_width = Math.max(1, shen_rect.width);
@@ -206,7 +168,7 @@
         if (shen_dot.shen_y > shen_height + 20) shen_dot.shen_y = -20;
       }
 
-      // 连线：低透明度，不干扰图片与文字
+      // 连线：极低透明度，不遮挡图文
       shen_ctx.lineWidth = 0.7;
       for (shen_i = 0; shen_i < shen_dots.length; shen_i++) {
         shen_dot = shen_dots[shen_i];
@@ -217,7 +179,7 @@
           shen_dist = Math.sqrt(shen_dx * shen_dx + shen_dy * shen_dy);
           if (shen_dist < shen_linkDistance) {
             shen_ctx.strokeStyle =
-              "rgba(138, 113, 88, " + (0.14 * (1 - shen_dist / shen_linkDistance)).toFixed(3) + ")";
+              "rgba(255, 255, 255, " + (0.18 * (1 - shen_dist / shen_linkDistance)).toFixed(3) + ")";
             shen_ctx.beginPath();
             shen_ctx.moveTo(shen_dot.shen_x, shen_dot.shen_y);
             shen_ctx.lineTo(shen_other.shen_x, shen_other.shen_y);
@@ -226,7 +188,7 @@
         }
       }
 
-      shen_ctx.fillStyle = "rgba(47, 42, 37, 0.22)";
+      shen_ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
       for (shen_i = 0; shen_i < shen_dots.length; shen_i++) {
         shen_dot = shen_dots[shen_i];
         shen_ctx.beginPath();
@@ -271,10 +233,71 @@
 
     shen_resize();
     shen_startLoop();
-    console.log("[家居好物] Hero 区域 canvas 粒子背景已启动");
+    console.log("[家居好物] Hero 区域 canvas 粒子已启动");
   }
 
-  /* ================= 分类快捷入口 ================= */
+  /* ================= 分类 tab ================= */
+
+  function shen_renderTabs(shen_list) {
+    var shen_box = document.getElementById("shen_category_tabs");
+    if (!shen_box) return;
+
+    var shen_html =
+      '<button class="shen_picks__tab shen_picks__tab--active" type="button" data-category="0" role="tab" aria-selected="true">全部</button>';
+
+    for (var shen_i = 0; shen_i < shen_list.length; shen_i++) {
+      var shen_item = shen_list[shen_i] || {};
+      var shen_id = Number(shen_item.shen_id);
+      var shen_name = shen_item.shen_name || "";
+      if (!shen_id || !shen_name) continue;
+
+      shen_html +=
+        '<button class="shen_picks__tab" type="button" data-category="' + shen_id +
+        '" role="tab" aria-selected="false">' + shen_toText(shen_name) + "</button>";
+    }
+
+    shen_box.innerHTML = shen_html;
+    shen_setActiveTab(shen_state.shen_categoryId);
+  }
+
+  function shen_setActiveTab(shen_targetId) {
+    var shen_tabs = document.querySelectorAll("#shen_category_tabs .shen_picks__tab");
+    for (var shen_i = 0; shen_i < shen_tabs.length; shen_i++) {
+      var shen_id = Number(shen_tabs[shen_i].getAttribute("data-category")) || 0;
+      var shen_active = shen_id === shen_targetId;
+      if (shen_active) {
+        shen_tabs[shen_i].classList.add("shen_picks__tab--active");
+      } else {
+        shen_tabs[shen_i].classList.remove("shen_picks__tab--active");
+      }
+      shen_tabs[shen_i].setAttribute("aria-selected", shen_active ? "true" : "false");
+    }
+  }
+
+  function shen_loadCategories() {
+    if (typeof window.shen_apiGet !== "function") {
+      console.error("[家居好物] shen_apiGet 不可用，无法请求分类");
+      return;
+    }
+
+    window.shen_apiGet("/api/category/list").then(function (shen_res) {
+      if (!shen_res || shen_res.code !== 0 || !Array.isArray(shen_res.data)) {
+        console.error("[家居好物] 分类加载失败：", shen_res);
+        return;
+      }
+
+      shen_state.shen_categories = shen_res.data;
+      console.log("[家居好物] 分类列表：", shen_res.data);
+      shen_renderTabs(shen_res.data);
+    });
+  }
+
+  /* ================= 精选好物 ================= */
+
+  function shen_setHint(shen_text) {
+    var shen_hint = document.getElementById("shen_goods_hint");
+    if (shen_hint) shen_hint.textContent = shen_text || "";
+  }
 
   function shen_emptyHtml(shen_title, shen_desc) {
     return (
@@ -286,131 +309,27 @@
     );
   }
 
-  function shen_renderCategoryCards(shen_list) {
-    var shen_box = document.getElementById("shen_cat_grid");
-    if (!shen_box) return;
-
-    if (!shen_list.length) {
-      shen_box.innerHTML = shen_emptyHtml("暂无分类", "请稍后刷新页面重试");
-      return;
-    }
-
-    var shen_html = "";
-    var shen_max = Math.min(shen_list.length, 8);
-
-    for (var shen_i = 0; shen_i < shen_max; shen_i++) {
-      var shen_item = shen_list[shen_i] || {};
-      var shen_id = Number(shen_item.shen_id);
-      var shen_name = shen_item.shen_name || "";
-      if (!shen_id || !shen_name) continue;
-
-      shen_html +=
-        '<a class="shen_cat-card" href="./list.html?categoryId=' + encodeURIComponent(shen_id) + '">' +
-        '<span class="shen_cat-card__icon"><i class="' + shen_categoryIcon(shen_name) + '"></i></span>' +
-        '<span class="shen_cat-card__name">' + shen_toText(shen_name) + "</span>" +
-        '<span class="shen_cat-card__go">去看看 <i class="ri-arrow-right-line"></i></span>' +
-        "</a>";
-    }
-
-    shen_box.innerHTML = shen_html;
-    console.log("[家居好物] 分类快捷入口已渲染：", shen_max, "个");
-  }
-
-  /* ================= 精选好物分类 tab ================= */
-
-  function shen_renderTabs(shen_list) {
-    var shen_box = document.getElementById("shen_category_tabs");
-    if (!shen_box) return;
-
-    var shen_html =
-      '<button class="shen_featured__tab shen_featured__tab--active" type="button" data-category="0" role="tab" aria-selected="true">全部</button>';
-
-    var shen_max = Math.min(shen_list.length, 5);
-    for (var shen_i = 0; shen_i < shen_max; shen_i++) {
-      var shen_item = shen_list[shen_i] || {};
-      var shen_id = Number(shen_item.shen_id);
-      var shen_name = shen_item.shen_name || "";
-      if (!shen_id || !shen_name) continue;
-
-      shen_html +=
-        '<button class="shen_featured__tab" type="button" data-category="' + shen_id +
-        '" role="tab" aria-selected="false">' + shen_toText(shen_name) + "</button>";
-    }
-
-    shen_box.innerHTML = shen_html;
-    shen_setActiveTab(shen_state.shen_categoryId);
-  }
-
-  function shen_setActiveTab(shen_targetId) {
-    var shen_tabs = document.querySelectorAll("#shen_category_tabs .shen_featured__tab");
-    for (var shen_i = 0; shen_i < shen_tabs.length; shen_i++) {
-      var shen_id = Number(shen_tabs[shen_i].getAttribute("data-category")) || 0;
-      var shen_active = shen_id === shen_targetId;
-      if (shen_active) {
-        shen_tabs[shen_i].classList.add("shen_featured__tab--active");
-      } else {
-        shen_tabs[shen_i].classList.remove("shen_featured__tab--active");
-      }
-      shen_tabs[shen_i].setAttribute("aria-selected", shen_active ? "true" : "false");
-    }
-  }
-
-  function shen_loadCategories() {
-    if (typeof window.shen_apiGet !== "function") {
-      console.error("[家居好物] shen_apiGet 不可用，无法请求分类");
-      shen_renderCategoryCards([]);
-      return;
-    }
-
-    window.shen_apiGet("/api/category/list").then(function (shen_res) {
-      if (!shen_res || shen_res.code !== 0 || !Array.isArray(shen_res.data)) {
-        console.error("[家居好物] 分类加载失败：", shen_res);
-        shen_renderCategoryCards([]);
-        return;
-      }
-
-      shen_state.shen_categories = shen_res.data;
-      console.log("[家居好物] 分类列表：", shen_res.data);
-      shen_renderCategoryCards(shen_res.data);
-      shen_renderTabs(shen_res.data);
-    });
-  }
-
-  /* ================= 精选好物商品 ================= */
-
-  function shen_setHint(shen_text) {
-    var shen_hint = document.getElementById("shen_goods_hint");
-    if (shen_hint) shen_hint.textContent = shen_text || "";
-  }
-
   function shen_buildGoodsCard(shen_item) {
     var shen_source = shen_item || {};
     var shen_id = Number(shen_source.shen_id) || 0;
     var shen_title = shen_source.shen_title || "未命名好物";
-    var shen_cover = shen_source.shen_cover || "./images/banner/shen_banner_01.svg";
+    var shen_cover = shen_source.shen_cover || "./images/goods/shen_goods_01.svg";
     var shen_category = shen_source.shen_category_name || "家居好物";
-    var shen_tags = shen_splitTags(shen_source.shen_tags, shen_category);
-
-    var shen_tagHtml = "";
-    for (var shen_i = 0; shen_i < shen_tags.length; shen_i++) {
-      var shen_tagClass = "shen_pcard__tag";
-      if (/热|爆|推荐|人气/.test(shen_tags[shen_i])) {
-        shen_tagClass += " shen_pcard__tag--hot";
-      }
-      shen_tagHtml +=
-        '<span class="' + shen_tagClass + '">' + shen_toText(shen_tags[shen_i]) + "</span>";
-    }
 
     return (
       '<a class="shen_pcard" href="./detail.html?id=' + encodeURIComponent(shen_id) + '">' +
-      '<span class="shen_pcard__cover">' +
+      '<span class="shen_pcard__media">' +
       '<img src="' + shen_toText(shen_cover) + '" alt="' + shen_toText(shen_title) +
-      '" loading="lazy" onerror="this.onerror=null;this.src=\'./images/banner/shen_banner_01.svg\';">' +
-      '<span class="shen_pcard__badges">' + shen_tagHtml + "</span>" +
+      '" loading="lazy" onerror="this.onerror=null;this.src=\'./images/goods/shen_goods_01.svg\';">' +
       "</span>" +
+      '<span class="shen_pcard__body">' +
       '<span class="shen_pcard__cat">' + shen_toText(shen_category) + "</span>" +
       '<span class="shen_pcard__title">' + shen_toText(shen_title) + "</span>" +
+      '<span class="shen_pcard__price-row">' +
       '<span class="shen_pcard__price">' + shen_priceText(shen_source.shen_price) + "</span>" +
+      '<span class="shen_pcard__member">会员价</span>' +
+      "</span>" +
+      "</span>" +
       "</a>"
     );
   }
@@ -470,7 +389,6 @@
     });
   }
 
-  // 分类 tab 点击（事件委托，兼容动态渲染）
   function shen_initTabs() {
     var shen_box = document.getElementById("shen_category_tabs");
     if (!shen_box) return;
@@ -480,7 +398,7 @@
       while (
         shen_target &&
         shen_target !== shen_box &&
-        !shen_target.classList.contains("shen_featured__tab")
+        !shen_target.classList.contains("shen_picks__tab")
       ) {
         shen_target = shen_target.parentNode;
       }
@@ -517,18 +435,33 @@
       window.location.href = shen_target;
     });
 
-    console.log("[家居好物] 搜索框已绑定回车跳转");
+    console.log("[家居好物] 搜索框已绑定回车 / 点击跳转");
+  }
+
+  /* ================= 客服按钮 ================= */
+
+  function shen_initCustomerService() {
+    var shen_btn = document.getElementById("shen_cs_btn");
+    if (!shen_btn) return;
+
+    shen_btn.addEventListener("click", function () {
+      console.log("[家居好物] 点击在线客服");
+      if (typeof window.shen_showToast === "function") {
+        window.shen_showToast("客服小助手正在赶来，请稍候…");
+      }
+    });
   }
 
   /* ================= 初始化 ================= */
 
   function shen_init() {
-    console.log("[家居好物] 首页（宜家式版式）初始化：", shen_projectInfo);
+    console.log("[家居好物] 首页初始化（宜家式版式）");
     shen_initHeaderScroll();
     shen_initHero();
     shen_initCanvas();
     shen_initTabs();
     shen_initSearch();
+    shen_initCustomerService();
     shen_loadCategories();
     shen_loadGoods(0);
   }
