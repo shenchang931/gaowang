@@ -1,7 +1,8 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 关于我们页样式（shen_about.css）
-依赖：shen_common.css（变量、页头页脚、按钮、卡片）
+视觉：宜家风格 —— 全宽写实横幅、扁平信息卡、浅灰底分区、黑色胶囊按钮。
+依赖：shen_common.css
 */
 
 /* ---------------- 顶部横幅 ---------------- */
@@ -9,71 +10,55 @@
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  min-height: 340px;
-  padding: 56px;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: #f2ebdf url("../images/banner/shen_banner_03.svg") center / cover no-repeat;
-  box-shadow: var(--shen_shadow);
+  align-items: flex-end;
+  min-height: 360px;
+  padding: 48px;
+  background: #111 url("../images/photo/shen_room_living.jpg") center / cover no-repeat;
 }
 
 .shen_about__banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(253, 249, 242, 0.92) 0%, rgba(253, 249, 242, 0.68) 46%, rgba(253, 249, 242, 0.12) 100%);
-  pointer-events: none;
-}
-
-.shen_about__banner::after {
-  content: "";
-  position: absolute;
-  right: -90px;
-  bottom: -130px;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  border: 30px solid rgba(138, 113, 88, 0.09);
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.32) 52%, rgba(0, 0, 0, 0) 100%);
   pointer-events: none;
 }
 
 .shen_about__banner-inner {
   position: relative;
   z-index: 1;
-  max-width: 620px;
-  animation: shen_about_fade_up 0.9s ease both;
+  max-width: 640px;
+  color: #ffffff;
 }
 
 .shen_about__banner-kicker {
   font-size: 11px;
-  letter-spacing: 6px;
-  color: var(--shen_accent);
+  letter-spacing: 4px;
+  color: #ffffff;
 }
 
 .shen_about__banner-title {
-  margin-top: 12px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 42px;
-  font-weight: 500;
-  letter-spacing: 10px;
-  line-height: 1.3;
+  margin-top: 10px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: #ffffff;
 }
 
 .shen_about__banner-sub {
-  margin-top: 14px;
+  margin-top: 12px;
   font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* ---------------- 品牌故事 ---------------- */
 .shen_about__story {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;
-  gap: 46px;
+  gap: 48px;
   align-items: center;
-  margin-top: 52px;
+  margin-top: 56px;
 }
 
 .shen_about__section-kicker {
@@ -81,54 +66,42 @@
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  letter-spacing: 4px;
-  color: var(--shen_accent);
+  letter-spacing: 2px;
+  color: var(--shen_muted);
 }
 
 .shen_about__section-title {
   margin-top: 10px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 28px;
-  font-weight: 500;
-  letter-spacing: 3px;
-  line-height: 1.5;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--shen_ink);
 }
 
 .shen_about__story-paragraph {
   margin-top: 16px;
   font-size: 14px;
   line-height: 1.95;
-  color: var(--shen_ink_soft);
+  color: var(--shen_body);
 }
 
 .shen_about__story-figure {
-  position: relative;
   overflow: hidden;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: var(--shen_white);
-  box-shadow: var(--shen_shadow);
-  transition: transform 0.4s ease, box-shadow 0.4s ease;
-}
-
-.shen_about__story-figure:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shen_shadow_hover);
+  background: var(--shen_soft);
 }
 
 .shen_about__story-img {
   width: 100%;
-  aspect-ratio: 1200 / 420;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 .shen_about__story-caption {
-  padding: 12px 18px;
+  padding: 12px 16px;
   font-size: 12px;
-  letter-spacing: 4px;
-  color: var(--shen_accent);
+  color: var(--shen_muted);
   border-top: 1px solid var(--shen_line);
-  background: var(--shen_bg_soft);
+  background: var(--shen_soft);
 }
 
 /* ---------------- 我们的坚持 ---------------- */
@@ -141,57 +114,46 @@
 }
 
 .shen_about__values-desc {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 13px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_about__value-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-  margin-top: 30px;
+  gap: 16px;
+  margin-top: 28px;
 }
 
 .shen_about__value-card {
   padding: 32px 28px;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: var(--shen_card);
-  box-shadow: var(--shen_shadow);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.shen_about__value-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(138, 113, 88, 0.32);
-  box-shadow: var(--shen_shadow_hover);
+  background: var(--shen_soft);
 }
 
 .shen_about__value-icon {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  font-size: 26px;
-  color: var(--shen_accent);
-  border-radius: 16px;
-  background: var(--shen_accent_bg);
+  width: 52px;
+  height: 52px;
+  font-size: 24px;
+  color: var(--shen_ink);
+  border-radius: 50%;
+  background: #ffffff;
 }
 
 .shen_about__value-title {
   margin-top: 18px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--shen_ink);
 }
 
 .shen_about__value-text {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 13px;
   line-height: 1.9;
-  color: var(--shen_ink_soft);
+  color: var(--shen_body);
 }
 
 /* ---------------- 项目说明 ---------------- */
@@ -203,10 +165,7 @@
   padding: 34px 38px;
   border: 1px solid var(--shen_line);
   border-radius: var(--shen_radius_lg);
-  background:
-    radial-gradient(circle at 92% 8%, rgba(201, 179, 154, 0.26) 0%, transparent 48%),
-    var(--shen_card);
-  box-shadow: var(--shen_shadow);
+  background: #ffffff;
 }
 
 .shen_about__project-head {
@@ -218,25 +177,23 @@
 .shen_about__project-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  font-size: 24px;
-  color: #fffaf2;
+  width: 46px;
+  height: 46px;
+  font-size: 22px;
+  color: #ffffff;
   border-radius: 50%;
   background: var(--shen_ink);
 }
 
 .shen_about__project-title {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 4px;
+  font-weight: 700;
+  color: var(--shen_ink);
 }
 
 .shen_about__project-sub {
   font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--shen_accent);
+  color: var(--shen_muted);
 }
 
 .shen_about__project-list {
@@ -244,8 +201,8 @@
   flex-wrap: wrap;
   gap: 12px 44px;
   margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--shen_line_strong);
+  padding-top: 18px;
+  border-top: 1px solid var(--shen_line);
 }
 
 .shen_about__project-item {
@@ -256,21 +213,20 @@
 
 .shen_about__project-item dt {
   font-size: 12px;
-  letter-spacing: 2px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_about__project-item dd {
   font-size: 15px;
-  letter-spacing: 1px;
+  font-weight: 700;
+  color: var(--shen_ink);
 }
 
 .shen_about__project-tech-title {
   margin-top: 22px;
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 3px;
-  color: var(--shen_ink_soft);
+  font-weight: 700;
+  color: var(--shen_ink);
 }
 
 .shen_about__tech-list {
@@ -278,7 +234,6 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 12px;
-  list-style: none;
 }
 
 .shen_about__tech-item {
@@ -287,26 +242,17 @@
   gap: 6px;
   padding: 8px 16px;
   font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-  border: 1px solid rgba(138, 113, 88, 0.28);
-  border-radius: 999px;
-  background: var(--shen_accent_bg);
-  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-}
-
-.shen_about__tech-item:hover {
-  color: #fffaf2;
-  background: var(--shen_accent);
-  border-color: var(--shen_accent);
+  color: var(--shen_ink);
+  border: 1px solid var(--shen_line);
+  border-radius: 64px;
 }
 
 /* ---------------- 联系方式 / 服务时间 ---------------- */
 .shen_about__info {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 26px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .shen_about__info-item {
@@ -314,15 +260,7 @@
   align-items: flex-start;
   gap: 16px;
   padding: 24px 26px;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius);
-  background: var(--shen_card);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.shen_about__info-item:hover {
-  border-color: rgba(138, 113, 88, 0.30);
-  box-shadow: var(--shen_shadow);
+  background: var(--shen_soft);
 }
 
 .shen_about__info-icon {
@@ -332,21 +270,21 @@
   width: 44px;
   height: 44px;
   font-size: 21px;
-  color: var(--shen_accent);
-  border-radius: 12px;
-  background: var(--shen_accent_bg);
+  color: var(--shen_ink);
+  border-radius: 50%;
+  background: #ffffff;
 }
 
 .shen_about__info-title {
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-weight: 700;
+  color: var(--shen_ink);
 }
 
 .shen_about__info-text {
   margin-top: 6px;
   font-size: 13px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_body);
 }
 
 /* ---------------- 返回首页 ---------------- */
@@ -355,28 +293,15 @@
   text-align: center;
 }
 
-/* ---------------- 动画 ---------------- */
-@keyframes shen_about_fade_up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 900px) {
   .shen_about__banner {
-    min-height: 260px;
-    padding: 34px 26px;
+    min-height: 280px;
+    padding: 32px 26px;
   }
 
   .shen_about__banner-title {
-    font-size: 30px;
-    letter-spacing: 6px;
+    font-size: 32px;
   }
 
   .shen_about__story {

@@ -172,7 +172,10 @@
       '<span><i class="ri-leaf-line"></i> ' + shen_escapeHtml(shen_goods.shen_material || "混搭材质") + "</span>" +
       "</p>" +
       '<div class="shen_goods__meta">' +
+      '<span class="shen_goods__price-wrap">' +
       '<span class="shen_goods__price">' + shen_formatPrice(shen_goods.shen_price) + "</span>" +
+      '<span class="shen_goods__member">会员价</span>' +
+      "</span>" +
       '<span class="' + shen_stockClass + '">库存 ' + shen_stock + "</span>" +
       "</div>" +
       "</div>" +

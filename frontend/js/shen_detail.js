@@ -340,8 +340,11 @@
           window.shen_escapeHtml(shen_meta || "值得久处的家居好物") +
           "</div>" +
           '<div class="shen_goods__meta">' +
+          '<span class="shen_goods__price-wrap">' +
           '<span class="shen_goods__price">' +
           window.shen_formatPrice(shen_goods.shen_price) +
+          "</span>" +
+          '<span class="shen_goods__member">会员价</span>' +
           "</span>" +
           '<span class="shen_goods__tag">' +
           window.shen_escapeHtml(shen_goods.shen_category_name || "好物") +

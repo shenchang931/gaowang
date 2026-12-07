@@ -1,88 +1,44 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 全站公共样式（shen_common.css）
-视觉基调：亮色、原木米白（#faf7f2 / #2f2a25 / #8a7158）
-
-==================== 标准页头结构（后续页面复用） ====================
-<header class="shen_header">
-  <div class="shen_header__inner">
-    <a class="shen_brand" href="./index.html">
-      <span class="shen_brand__mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>
-      <span class="shen_brand__text">
-        <span class="shen_brand__name">家居好物</span>
-        <span class="shen_brand__slogan">原木素色生活提案</span>
-      </span>
-    </a>
-
-    <nav class="shen_nav">
-      <a class="shen_nav__link" href="./index.html">首页</a>
-      <a class="shen_nav__link" href="./list.html">全部商品</a>
-      <a class="shen_nav__link" href="./search.html">搜索</a>
-      <a class="shen_nav__link" href="./ai-advisor.html">AI 顾问</a>
-      <a class="shen_nav__link" href="./about.html">关于</a>
-      <a class="shen_nav__link" href="./profile.html">我的</a>
-      <a class="shen_nav__link" href="./admin-dashboard.html">管理端</a>
-    </nav>
-
-    <!-- 用户区由 shen_common.js 的 shen_initHeader() 自动渲染 -->
-    <div class="shen_header__user" id="shen_header_user"></div>
-  </div>
-</header>
-
-==================== 标准页脚结构（后续页面复用） ====================
-<footer class="shen_footer">
-  <div class="shen_footer__inner">
-    <div class="shen_footer__col shen_footer__col--brand">
-      <a class="shen_brand" href="./index.html">…品牌区…</a>
-      <p class="shen_footer__desc">原木、素色与留白，收录值得久处的家居好物。</p>
-    </div>
-    <div class="shen_footer__col">
-      <h4 class="shen_footer__title">快捷导航</h4>
-      <a class="shen_footer__link" href="./list.html">全部商品</a>
-      …
-    </div>
-    <div class="shen_footer__col">
-      <h4 class="shen_footer__title">友情链接</h4>
-      <a class="shen_footer__link" href="./about.html">品牌故事</a>
-      …
-    </div>
-    <div class="shen_footer__col">
-      <h4 class="shen_footer__title">课程信息</h4>
-      <p class="shen_footer__desc">沈畅 · 24001010931</p>
-      <p class="shen_footer__desc">高级网页设计 I · 三级项目</p>
-    </div>
-  </div>
-  <div class="shen_footer__bar">© 2026 家居好物 · 沈畅 24001010931</div>
-</footer>
-======================================================================
+视觉规范：1:1 参照宜家中国官网 —— 黑条公告 / 白色页头 / 蓝黄 logo / 胶囊搜索 /
+主导航 / 白底商品卡 / 黑色胶囊主按钮 / 浅灰底 #f5f5f5 / 分隔线 #dfdfdf。
+所有前台页面共用本文件的页头、页脚、按钮、表单、商品卡与状态组件。
 */
 
-/* ---------------- 变量 ---------------- */
+/* ================= 设计变量 ================= */
 :root {
-  --shen_bg: #faf7f2;
-  --shen_bg_soft: #f4ede3;
-  --shen_ink: #2f2a25;
-  --shen_ink_soft: #6f665c;
-  --shen_ink_mute: #9a9086;
-  --shen_line: rgba(80, 68, 55, 0.12);
-  --shen_line_strong: rgba(80, 68, 55, 0.22);
-  --shen_accent: #8a7158;
-  --shen_accent_soft: #c9b39a;
-  --shen_accent_bg: rgba(138, 113, 88, 0.10);
-  --shen_card: rgba(255, 253, 249, 0.86);
-  --shen_white: #fffdf9;
-  --shen_ok: #3f7d52;
-  --shen_ok_bg: rgba(63, 125, 82, 0.10);
-  --shen_err: #b4473c;
-  --shen_err_bg: rgba(180, 71, 60, 0.10);
-  --shen_shadow: 0 18px 44px rgba(96, 78, 58, 0.10);
-  --shen_shadow_hover: 0 26px 56px rgba(96, 78, 58, 0.16);
-  --shen_radius: 18px;
-  --shen_radius_lg: 24px;
-  --shen_header_h: 72px;
+  --shen_ink: #111111;
+  --shen_body: #484848;
+  --shen_muted: #666666;
+  --shen_line: #dfdfdf;
+  --shen_soft: #f5f5f5;
+  --shen_white: #ffffff;
+  --shen_blue: #0058a3;
+  --shen_yellow: #ffda1a;
+  --shen_red: #e00751;
+  --shen_ok: #0a8f3c;
+  --shen_ok_bg: #e8f5ec;
+  --shen_err: #d0021b;
+  --shen_err_bg: #fbeaec;
+  --shen_radius: 2px;
+  --shen_radius_lg: 4px;
+  --shen_header_h: 96px;
+  /* 兼容旧页面引用的变量名 */
+  --shen_bg: #ffffff;
+  --shen_bg_soft: #f5f5f5;
+  --shen_ink_soft: #484848;
+  --shen_ink_mute: #666666;
+  --shen_line_strong: #bfbfbf;
+  --shen_accent: #111111;
+  --shen_accent_soft: #999999;
+  --shen_accent_bg: #f5f5f5;
+  --shen_card: #ffffff;
+  --shen_shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shen_shadow_hover: 0 6px 20px rgba(0, 0, 0, 0.10);
 }
 
-/* ---------------- reset ---------------- */
+/* ================= reset ================= */
 * {
   margin: 0;
   padding: 0;
@@ -96,14 +52,11 @@ html {
 
 body {
   min-height: 100vh;
-  font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   font-size: 15px;
   line-height: 1.7;
-  color: var(--shen_ink);
-  background:
-    radial-gradient(circle at 10% 6%, #fdf6ec 0%, transparent 48%),
-    radial-gradient(circle at 90% 88%, #eef1e8 0%, transparent 50%),
-    var(--shen_bg);
+  color: var(--shen_body);
+  background: var(--shen_white);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -136,10 +89,11 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid rgba(138, 113, 88, 0.5);
+  outline: 2px solid var(--shen_blue);
   outline-offset: 2px;
 }
 
+/* ================= 布局 ================= */
 .shen_container,
 .shen_page {
   width: min(1200px, 92vw);
@@ -151,251 +105,408 @@ button {
 }
 
 .shen_section {
-  margin-top: 32px;
+  width: min(1200px, 92vw);
+  margin: 64px auto 0;
+}
+
+.shen_h2 {
+  margin: 0 0 24px;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--shen_ink);
+}
+
+.shen_h3 {
+  margin: 0 0 20px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--shen_ink);
 }
 
 .shen_section__title {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 24px;
-  font-weight: 500;
-  letter-spacing: 6px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--shen_ink);
 }
 
 .shen_section__desc {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 13px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
 }
 
-/* ---------------- 页头 ---------------- */
-.shen_header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(250, 247, 242, 0.82);
-  border-bottom: 1px solid var(--shen_line);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+/* ================= 1. 顶部黑条 ================= */
+.shen_notice {
+  background: var(--shen_ink);
+  color: #ffffff;
 }
 
-.shen_header__inner {
+.shen_notice__inner {
   width: min(1200px, 92vw);
   margin: 0 auto;
-  min-height: var(--shen_header_h);
+  height: 40px;
   display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: space-between;
+  gap: 20px;
 }
 
-/* 品牌 */
-.shen_brand {
+.shen_notice__left {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  flex: none;
-  color: inherit;
-}
-
-.shen_brand__mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--shen_ink);
-  color: #fffaf2;
-  font-size: 19px;
-}
-
-.shen_brand__icon {
-  width: 20px;
-  height: 20px;
-  display: block;
-}
-
-.shen_brand__text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.shen_brand__name {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 4px;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 1;
   white-space: nowrap;
 }
 
-.shen_brand__slogan {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--shen_accent);
-  white-space: nowrap;
+.shen_notice__left i {
+  font-size: 14px;
 }
 
-/* 主导航 */
-.shen_nav {
-  display: flex;
+.shen_notice__right {
+  display: inline-flex;
   align-items: center;
   gap: 4px;
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.shen_nav::-webkit-scrollbar {
-  display: none;
-}
-
-.shen_nav__link {
-  position: relative;
   flex: none;
-  padding: 8px 12px;
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.shen_notice__right a {
+  color: #ffffff;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.shen_notice__right a:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* ================= 2. 白色页头 ================= */
+.shen_site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: #ffffff;
+  transition: box-shadow 0.25s ease;
+}
+
+.shen_site-header--scrolled {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.shen_site-header__inner {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  height: var(--shen_header_h);
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* 蓝底 + 黄椭圆 + 蓝色粗体 logo */
+.shen_logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+}
+
+.shen_logo__svg {
+  display: block;
+  width: 118px;
+  height: 46px;
+}
+
+/* 胶囊搜索框 */
+.shen_site-header .shen_search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 720px;
+  height: 48px;
+  padding: 0 18px 0 50px;
+  margin: 0;
+  background: var(--shen_soft);
+  border: none;
   border-radius: 999px;
-  white-space: nowrap;
-  transition: color 0.25s ease, background 0.25s ease;
+  transition: box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.shen_nav__link:hover {
+.shen_site-header .shen_search:focus-within {
+  background: #ffffff;
+  box-shadow: inset 0 0 0 2px var(--shen_blue);
+}
+
+.shen_site-header .shen_search__btn {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
   color: var(--shen_ink);
-  background: rgba(138, 113, 88, 0.08);
+  background: transparent;
+  border: none;
+  border-radius: 50%;
 }
 
-.shen_nav__link--active,
-.shen_nav__link--active:hover {
-  color: var(--shen_accent);
-  background: rgba(138, 113, 88, 0.12);
-  font-weight: 600;
+.shen_site-header .shen_search__btn:hover {
+  background: #e6e6e6;
 }
 
-/* 用户区 */
+.shen_site-header .shen_search__input {
+  width: 100%;
+  padding: 0;
+  font-size: 15px;
+  color: var(--shen_ink);
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.shen_site-header .shen_search__input::placeholder {
+  color: var(--shen_muted);
+}
+
+/* 用户入口 */
+.shen_user-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shen_ink);
+  border: 1px solid var(--shen_line);
+  border-radius: 64px;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.shen_user-entry i {
+  font-size: 18px;
+}
+
+.shen_user-entry:hover {
+  background: var(--shen_soft);
+  border-color: var(--shen_ink);
+}
+
+/* 由 shen_initHeader() 渲染的用户区 */
 .shen_header__user {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 4px;
   flex: none;
+  margin-left: auto;
 }
 
 .shen_header__hello {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  margin-right: 4px;
   font-size: 13px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_body);
   white-space: nowrap;
 }
 
+.shen_header__hello i {
+  font-size: 17px;
+}
+
 .shen_header__hello strong {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--shen_ink);
 }
 
 .shen_header__link {
-  padding: 6px 4px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--shen_ink);
   background: none;
-  border: none;
-  border-radius: 6px;
-  transition: color 0.25s ease;
+  border: 1px solid transparent;
+  border-radius: 64px;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .shen_header__link:hover {
-  color: var(--shen_accent);
+  background: var(--shen_soft);
+  border-color: var(--shen_line);
 }
 
 .shen_header__logout {
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_header__logout:hover {
   color: var(--shen_err);
 }
 
-/* ---------------- 按钮 ---------------- */
+/* ================= 3. 主导航 ================= */
+.shen_meganav {
+  background: #ffffff;
+}
+
+.shen_meganav__inner {
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shen_meganav__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.shen_meganav__link {
+  position: relative;
+  flex: none;
+  padding: 18px 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--shen_ink);
+  letter-spacing: 0;
+  background: none;
+  border-radius: 0;
+  white-space: nowrap;
+}
+
+.shen_meganav__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 2px;
+  background: var(--shen_ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.shen_meganav__link:hover::after,
+.shen_meganav__link.shen_nav__link--active::after {
+  transform: scaleX(1);
+}
+
+.shen_meganav__link:hover {
+  color: var(--shen_ink);
+}
+
+/* 通用导航链接（非首页页头若使用 .shen_nav） */
+.shen_nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.shen_nav__link {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--shen_ink);
+  white-space: nowrap;
+}
+
+/* ================= 4. 按钮 ================= */
 .shen_btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 12px 26px;
+  height: 46px;
+  padding: 0 28px;
   font-size: 14px;
-  letter-spacing: 2px;
-  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  white-space: nowrap;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 64px;
   cursor: pointer;
-  transition: transform 0.25s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .shen_btn--primary {
-  color: #fffaf2;
+  color: #ffffff;
   background: var(--shen_ink);
 }
 
 .shen_btn--primary:hover {
-  background: #453d34;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(47, 42, 37, 0.18);
+  background: #333333;
 }
 
 .shen_btn--ghost {
-  color: var(--shen_accent);
-  background: transparent;
-  border-color: rgba(138, 113, 88, 0.36);
+  color: var(--shen_ink);
+  background: #ffffff;
+  border-color: var(--shen_line);
 }
 
 .shen_btn--ghost:hover {
-  color: #fffaf2;
-  background: var(--shen_accent);
-  border-color: var(--shen_accent);
-  transform: translateY(-2px);
+  background: var(--shen_soft);
+  border-color: var(--shen_ink);
 }
 
 .shen_btn--sm {
-  padding: 8px 18px;
+  height: 38px;
+  padding: 0 18px;
   font-size: 13px;
-  letter-spacing: 1px;
 }
 
 .shen_btn:disabled,
 .shen_btn.is-disabled {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
-/* ---------------- 卡片 ---------------- */
+/* ================= 5. 卡片 ================= */
 .shen_card {
   padding: 28px;
   border: 1px solid var(--shen_line);
   border-radius: var(--shen_radius_lg);
-  background: var(--shen_card);
-  box-shadow: var(--shen_shadow);
-  backdrop-filter: blur(10px);
+  background: var(--shen_white);
 }
 
 .shen_card__title {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 4px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--shen_ink);
 }
 
 .shen_card__desc {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 13px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
 }
 
-/* ---------------- 表单 ---------------- */
+/* ================= 6. 表单 ================= */
 .shen_form__item {
   margin-bottom: 18px;
 }
@@ -404,21 +515,22 @@ button {
   display: block;
   margin-bottom: 8px;
   font-size: 13px;
-  letter-spacing: 2px;
-  color: var(--shen_ink_soft);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--shen_ink);
 }
 
 .shen_form__input {
   width: 100%;
-  padding: 13px 16px;
+  padding: 12px 14px;
   font-size: 15px;
   line-height: 1.5;
   color: var(--shen_ink);
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid var(--shen_line_strong);
-  border-radius: 12px;
+  background: var(--shen_soft);
+  border: 1px solid var(--shen_soft);
+  border-radius: 4px;
   outline: none;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 textarea.shen_form__input {
@@ -428,8 +540,8 @@ textarea.shen_form__input {
 
 select.shen_form__input {
   appearance: none;
-  background-image: linear-gradient(45deg, transparent 50%, var(--shen_accent) 50%),
-    linear-gradient(135deg, var(--shen_accent) 50%, transparent 50%);
+  background-image: linear-gradient(45deg, transparent 50%, #666 50%),
+    linear-gradient(135deg, #666 50%, transparent 50%);
   background-position: calc(100% - 20px) calc(50% + 2px), calc(100% - 14px) calc(50% + 2px);
   background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
@@ -437,13 +549,13 @@ select.shen_form__input {
 }
 
 .shen_form__input::placeholder {
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_form__input:focus {
-  background: #fff;
-  border-color: rgba(138, 113, 88, 0.6);
-  box-shadow: 0 0 0 4px rgba(138, 113, 88, 0.10);
+  background: #ffffff;
+  border-color: var(--shen_blue);
+  box-shadow: 0 0 0 2px rgba(0, 88, 163, 0.16);
 }
 
 .shen_form__error {
@@ -452,10 +564,10 @@ select.shen_form__input {
   color: var(--shen_err);
 }
 
-/* ---------------- 结果提示（Toast） ---------------- */
+/* ================= 7. 提示（Toast） ================= */
 .shen_toast {
   position: fixed;
-  top: calc(var(--shen_header_h) + 16px);
+  top: 120px;
   left: 50%;
   z-index: 2000;
   display: flex;
@@ -465,8 +577,7 @@ select.shen_form__input {
   padding: 12px 20px;
   font-size: 14px;
   line-height: 1.5;
-  border-radius: 999px;
-  box-shadow: 0 16px 36px rgba(47, 42, 37, 0.16);
+  border-radius: 4px;
   opacity: 0;
   transform: translate(-50%, -12px);
   pointer-events: none;
@@ -480,41 +591,41 @@ select.shen_form__input {
 
 .shen_toast--success {
   color: var(--shen_ok);
-  background: #f2f8f3;
-  border: 1px solid rgba(63, 125, 82, 0.28);
+  background: var(--shen_ok_bg);
+  border: 1px solid rgba(10, 143, 60, 0.3);
 }
 
 .shen_toast--error {
   color: var(--shen_err);
-  background: #fbf1f0;
-  border: 1px solid rgba(180, 71, 60, 0.28);
+  background: var(--shen_err_bg);
+  border: 1px solid rgba(208, 2, 27, 0.3);
 }
 
 .shen_toast i {
   font-size: 17px;
 }
 
-/* ---------------- 返回顶部 ---------------- */
+/* ================= 8. 返回顶部 / 客服 ================= */
 .shen_backtop {
   position: fixed;
-  right: 28px;
-  bottom: 32px;
+  right: 32px;
+  bottom: 28px;
   z-index: 900;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
-  font-size: 18px;
-  color: var(--shen_accent);
-  background: rgba(255, 253, 249, 0.9);
-  border: 1px solid var(--shen_line_strong);
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  color: var(--shen_ink);
+  background: #ffffff;
+  border: 1px solid var(--shen_line);
   border-radius: 50%;
-  box-shadow: var(--shen_shadow);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
   transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background 0.3s ease, color 0.3s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s, background 0.2s ease, color 0.2s ease;
 }
 
 .shen_backtop.is-show {
@@ -524,76 +635,71 @@ select.shen_form__input {
 }
 
 .shen_backtop:hover {
-  color: #fffaf2;
+  color: #ffffff;
   background: var(--shen_ink);
   border-color: var(--shen_ink);
 }
 
-/* ---------------- 商品卡片 ---------------- */
+/* ================= 9. 商品卡（宜家式） ================= */
 .shen_goods-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 22px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 40px 16px;
 }
 
 .shen_goods {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius);
-  background: var(--shen_card);
-  box-shadow: 0 10px 28px rgba(96, 78, 58, 0.08);
-  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-}
-
-.shen_goods:hover {
-  transform: translateY(-6px);
-  border-color: rgba(138, 113, 88, 0.36);
-  box-shadow: var(--shen_shadow_hover);
+  background: #ffffff;
 }
 
 .shen_goods__cover {
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--shen_bg_soft);
+  background: var(--shen_soft);
 }
 
 .shen_goods__cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s ease;
+  transition: transform 0.4s ease;
 }
 
 .shen_goods:hover .shen_goods__cover img {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .shen_goods__body {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 18px 20px;
+  gap: 6px;
+  flex: 1;
+  padding: 12px 0 0;
 }
 
 .shen_goods__title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 400;
   line-height: 1.5;
-  letter-spacing: 1px;
+  color: var(--shen_ink);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 42px;
+}
+
+.shen_goods:hover .shen_goods__title {
+  text-decoration: underline;
 }
 
 .shen_goods__desc {
   font-size: 12px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -604,90 +710,106 @@ select.shen_form__input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.shen_goods__price-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .shen_goods__price {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--shen_ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.shen_goods__member {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--shen_red);
+  border: 1px solid var(--shen_red);
+  border-radius: 2px;
+  white-space: nowrap;
 }
 
 .shen_goods__tag {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-  background: var(--shen_accent_bg);
-  border-radius: 999px;
+  font-size: 12px;
+  color: var(--shen_muted);
 }
 
 .shen_goods__tag--hot {
-  color: var(--shen_err);
-  background: var(--shen_err_bg);
+  color: var(--shen_red);
 }
 
 .shen_goods__tag--new {
   color: var(--shen_ok);
-  background: var(--shen_ok_bg);
 }
 
-/* ---------------- 分页 ---------------- */
+/* ================= 10. 分页 ================= */
 .shen_pager {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 32px;
+  margin-top: 40px;
 }
 
 .shen_pager__btn {
-  display: inline-grid;
-  place-items: center;
-  min-width: 36px;
-  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 38px;
+  height: 38px;
   padding: 0 12px;
   font-size: 13px;
-  color: var(--shen_ink_soft);
-  background: rgba(255, 253, 249, 0.8);
+  color: var(--shen_ink);
+  background: #ffffff;
   border: 1px solid var(--shen_line);
-  border-radius: 10px;
+  border-radius: 64px;
   cursor: pointer;
-  transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .shen_pager__btn:hover {
-  color: var(--shen_accent);
-  border-color: rgba(138, 113, 88, 0.4);
+  background: var(--shen_soft);
+  border-color: var(--shen_ink);
 }
 
 .shen_pager__btn--active,
 .shen_pager__btn--active:hover {
-  color: #fffaf2;
+  color: #ffffff;
   background: var(--shen_ink);
   border-color: var(--shen_ink);
 }
 
 .shen_pager__btn:disabled,
 .shen_pager__btn.is-disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
 .shen_pager__info {
   margin-left: 6px;
   font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
-/* ---------------- 空状态 ---------------- */
+/* ================= 11. 空 / 加载状态 ================= */
 .shen_empty {
   display: flex;
   flex-direction: column;
@@ -695,18 +817,17 @@ select.shen_form__input {
   gap: 10px;
   padding: 64px 20px;
   text-align: center;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
 }
 
 .shen_empty i {
   font-size: 46px;
-  color: var(--shen_accent_soft);
+  color: #b5b5b5;
 }
 
 .shen_empty__title {
   font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 2px;
+  font-weight: 700;
   color: var(--shen_ink);
 }
 
@@ -714,7 +835,6 @@ select.shen_form__input {
   font-size: 13px;
 }
 
-/* ---------------- 加载状态 ---------------- */
 .shen_loading {
   display: flex;
   align-items: center;
@@ -722,15 +842,14 @@ select.shen_form__input {
   gap: 10px;
   padding: 48px 20px;
   font-size: 13px;
-  letter-spacing: 2px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
 }
 
 .shen_loading__spinner {
   width: 22px;
   height: 22px;
-  border: 2px solid rgba(138, 113, 88, 0.22);
-  border-top-color: var(--shen_accent);
+  border: 2px solid var(--shen_line);
+  border-top-color: var(--shen_ink);
   border-radius: 50%;
   animation: shen_spin 0.8s linear infinite;
 }
@@ -741,123 +860,204 @@ select.shen_form__input {
   }
 }
 
-/* ---------------- 页脚 ---------------- */
-.shen_footer {
-  margin-top: 56px;
-  background: rgba(255, 253, 249, 0.66);
-  border-top: 1px solid var(--shen_line);
-  backdrop-filter: blur(8px);
+/* ================= 12. 页脚 ================= */
+.shen_foot {
+  margin-top: 64px;
+  padding-top: 56px;
+  background: var(--shen_soft);
 }
 
-.shen_footer__inner {
+.shen_foot__inner {
   width: min(1200px, 92vw);
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 32px;
-  padding: 48px 0 36px;
+  padding: 0 0 28px;
 }
 
-.shen_footer__col {
+.shen_foot__cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.shen_foot__col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
 }
 
-.shen_footer__col--brand .shen_brand {
-  margin-bottom: 6px;
-}
-
-.shen_footer__title {
-  margin-bottom: 4px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 3px;
+.shen_foot__title {
+  margin: 0 0 16px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--shen_ink);
 }
 
-.shen_footer__desc {
+.shen_foot__link {
+  display: block;
+  font-size: 13px;
+  line-height: 2;
+  color: var(--shen_body);
+  transition: color 0.2s ease;
+}
+
+.shen_foot__link:hover {
+  color: var(--shen_ink);
+  text-decoration: underline;
+}
+
+.shen_foot__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.shen_foot__social {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shen_foot__social a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+  color: var(--shen_ink);
+  border: 1px solid var(--shen_line);
+  border-radius: 50%;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.shen_foot__social a:hover {
+  color: #ffffff;
+  background: var(--shen_ink);
+  border-color: var(--shen_ink);
+}
+
+.shen_foot__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--shen_ink);
+  background: transparent;
+  border: 1px solid var(--shen_line);
+  border-radius: 64px;
+}
+
+.shen_foot__lang:hover {
+  border-color: var(--shen_ink);
+}
+
+.shen_foot__copy {
+  margin-top: 20px;
+  padding-top: 20px;
   font-size: 12px;
   line-height: 1.8;
-  color: var(--shen_ink_soft);
-}
-
-.shen_footer__link {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
-  transition: color 0.25s ease;
-}
-
-.shen_footer__link:hover {
-  color: var(--shen_accent);
-}
-
-.shen_footer__bar {
-  padding: 16px 0;
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-align: center;
-  color: var(--shen_ink_mute);
+  color: var(--shen_body);
   border-top: 1px solid var(--shen_line);
 }
 
-/* ---------------- 响应式 ---------------- */
-@media (max-width: 1024px) {
-  .shen_footer__inner {
-    grid-template-columns: 1fr 1fr;
-    gap: 26px;
+.shen_foot__copy a {
+  color: var(--shen_body);
+}
+
+.shen_foot__copy a:hover {
+  color: var(--shen_ink);
+  text-decoration: underline;
+}
+
+.shen_home-project {
+  padding: 16px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--shen_body);
+  background: #ffffff;
+  border-top: 1px solid var(--shen_line);
+}
+
+/* ================= 响应式 ================= */
+@media (max-width: 1180px) {
+  .shen_meganav__inner {
+    gap: 28px;
   }
 }
 
-@media (max-width: 900px) {
-  .shen_header__inner {
-    flex-wrap: wrap;
-    gap: 0;
-    padding: 12px 0 8px;
+@media (max-width: 1024px) {
+  .shen_site-header__inner {
+    gap: 18px;
   }
 
-  .shen_brand {
-    margin-right: auto;
+  .shen_user-entry span {
+    display: none;
   }
 
-  .shen_header__user {
-    margin-left: 12px;
+  .shen_user-entry {
+    padding: 10px 12px;
   }
 
-  .shen_nav {
-    order: 3;
-    width: 100%;
-    margin-top: 8px;
-    padding-bottom: 4px;
+  .shen_foot__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+@media (max-width: 860px) {
+  .shen_site-header__inner {
+    height: 76px;
+  }
+
+  .shen_logo__svg {
+    width: 96px;
+    height: 38px;
+  }
+
+  .shen_site-header .shen_search {
+    height: 44px;
+    padding-left: 44px;
   }
 
   .shen_header__hello {
     display: none;
   }
+
+  .shen_h2 {
+    font-size: 30px;
+  }
 }
 
 @media (max-width: 640px) {
+  .shen_notice__left {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .shen_meganav__inner {
+    gap: 24px;
+  }
+
   .shen_page {
     padding: 24px 0 40px;
   }
 
-  .shen_brand__slogan {
-    display: none;
+  .shen_foot__cols {
+    grid-template-columns: 1fr;
   }
 
-  .shen_goods-grid {
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 16px;
+  .shen_foot__meta {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .shen_backtop {
     right: 16px;
     bottom: 20px;
-  }
-
-  .shen_footer__inner {
-    grid-template-columns: 1fr;
-    padding: 36px 0 26px;
   }
 }

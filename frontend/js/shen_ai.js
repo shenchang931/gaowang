@@ -12,8 +12,8 @@
   var shen_AI_TIMEOUT = 45000; // 接口耗时 10~30 秒，客户端兜底 45 秒
   var shen_HISTORY_KEY = "shen_ai_history";
   var shen_HISTORY_MAX = 5;
-  var shen_FALLBACK_IMG = "./images/banner/shen_banner_01.svg";
-  var shen_PLACEHOLDER_IMG = "./images/banner/shen_banner_02.svg";
+  var shen_FALLBACK_IMG = "./images/photo/shen_goods_sofa.jpg";
+  var shen_PLACEHOLDER_IMG = "./images/photo/shen_hero_02.jpg";
 
   // 失败时的站内热门商品（与数据库 shen_goods 中的真实商品对应）
   var shen_HOT_GOODS = [

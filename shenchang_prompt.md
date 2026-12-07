@@ -246,3 +246,15 @@ Server requested authentication using caching_sha2_password, which needs the ser
 ```
 
 - 修改说明：从 Iconify 下载 75 个 ri-* 图标 SVG 至 `frontend/images/icons/`，新建 `frontend/css/shen_icons.css` 用 `background-color: currentColor` + `mask-image` 渲染图标，并在 15 个 HTML 中引入；全站不再依赖 remixicon 字体文件。
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+我要观感更接近，几乎就是和宜家一模一样，并且其他页面也要改成现在这个风格，包括导航栏等等，要和首页看起来很融洽
+```
+
+- 修改说明：生成 23 张写实家居图（3 张 hero、4 张促销卡、6 张房间、2 张灵感、8 张商品图）保存到 `frontend/images/photo/` 并裁掉水印，数据库商品封面按分类统一替换为写实图；首页 hero/必逛好物/房间/灵感全部改用写实图；前台 10 个页面与后台 5 个页面统一为宜家视觉（黑色公告条、蓝黄 SVG logo、胶囊搜索、统一导航行、#f5f5f5 卡片与页脚、黑色胶囊按钮、宜家色 ECharts）。

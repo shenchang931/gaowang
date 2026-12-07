@@ -1,12 +1,13 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 商品详情页样式（shen_detail.css）
-视觉基调：亮色、原木米白，延续 shen_common.css 的变量与卡片风格
+视觉：宜家风格 —— 白底、浅灰图片区、黑色标题、24px 粗价格、会员红色标签。
+依赖：shen_common.css
 */
 
 /* ---------------- 页面与面包屑 ---------------- */
 .shen_detail-page {
-  padding-top: 26px;
+  padding-top: 22px;
 }
 
 .shen_crumb {
@@ -14,23 +15,23 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
-  font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
+  margin-bottom: 24px;
+  font-size: 12px;
+  color: var(--shen_muted);
 }
 
 .shen_crumb__link {
-  color: var(--shen_ink_soft);
-  transition: color 0.25s ease;
+  color: var(--shen_muted);
+  transition: color 0.2s ease;
 }
 
 .shen_crumb__link:hover {
-  color: var(--shen_accent);
+  color: var(--shen_ink);
+  text-decoration: underline;
 }
 
 .shen_crumb__sep {
-  color: var(--shen_accent_soft);
+  color: var(--shen_line);
 }
 
 .shen_crumb__current {
@@ -38,20 +39,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--shen_ink);
-}
-
-/* ---------------- 入场动画 ---------------- */
-@keyframes shen_detail_in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* ---------------- 加载骨架 ---------------- */
@@ -67,9 +56,8 @@
 }
 
 .shen_detail-skeleton__media {
-  aspect-ratio: 4 / 3;
-  border-radius: var(--shen_radius_lg);
-  background: linear-gradient(100deg, #f1e8dc 30%, #faf5ed 47%, #f1e8dc 64%);
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(100deg, #f2f2f2 30%, #fafafa 47%, #f2f2f2 64%);
   background-size: 220% 100%;
   animation: shen_detail_shimmer 1.4s linear infinite;
 }
@@ -83,8 +71,7 @@
 
 .shen_detail-skeleton__line {
   height: 16px;
-  border-radius: 8px;
-  background: linear-gradient(100deg, #f1e8dc 30%, #faf5ed 47%, #f1e8dc 64%);
+  background: linear-gradient(100deg, #f2f2f2 30%, #fafafa 47%, #f2f2f2 64%);
   background-size: 220% 100%;
   animation: shen_detail_shimmer 1.4s linear infinite;
 }
@@ -121,37 +108,26 @@
 }
 
 .shen_detail__card {
-  padding: 22px;
-  border: 1px solid var(--shen_line);
-  border-radius: var(--shen_radius_lg);
-  background: var(--shen_card);
-  box-shadow: var(--shen_shadow);
-  backdrop-filter: blur(10px);
-  animation: shen_detail_in 0.6s ease both;
-}
-
-.shen_detail__card--info {
-  padding: 30px 32px;
-  animation-delay: 0.08s;
+  background: transparent;
+  border: none;
 }
 
 /* 封面 */
 .shen_detail__thumb {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border-radius: var(--shen_radius);
-  background: var(--shen_bg_soft);
+  background: var(--shen_soft);
 }
 
 .shen_detail__thumb img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.6s ease;
+  transition: transform 0.5s ease;
 }
 
 .shen_detail__thumb:hover img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .shen_detail__thumb-cap {
@@ -160,54 +136,66 @@
   gap: 6px;
   margin-top: 12px;
   font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 /* 信息区 */
+.shen_detail__card--info {
+  padding-top: 6px;
+}
+
 .shen_detail__eyebrow {
   display: inline-block;
   font-size: 11px;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--shen_accent);
+  color: var(--shen_muted);
 }
 
 .shen_detail__title {
   margin: 10px 0 16px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 30px;
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 2px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--shen_ink);
 }
 
 .shen_detail__price-row {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
-  padding-bottom: 18px;
-  border-bottom: 1px dashed var(--shen_line_strong);
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--shen_line);
+  border-bottom: 1px solid var(--shen_line);
 }
 
 .shen_detail__price {
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 700;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
+  line-height: 1.1;
+  color: var(--shen_ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.shen_detail__member {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--shen_red);
+  border: 1px solid var(--shen_red);
+  border-radius: 2px;
 }
 
 .shen_detail__stock {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
+  margin-left: auto;
   font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_ok);
-  background: var(--shen_ok_bg);
-  border-radius: 999px;
+  color: var(--shen_muted);
 }
 
 /* 标签 chip */
@@ -219,34 +207,25 @@
 }
 
 .shen_detail__tag {
-  padding: 3px 12px;
+  padding: 4px 12px;
   font-size: 12px;
-  letter-spacing: 1px;
-  color: var(--shen_accent);
-  background: var(--shen_accent_bg);
-  border: 1px solid rgba(138, 113, 88, 0.18);
-  border-radius: 999px;
-  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-}
-
-.shen_detail__tag:hover {
-  color: #fffaf2;
-  background: var(--shen_accent);
-  transform: translateY(-2px);
+  color: var(--shen_ink);
+  background: var(--shen_soft);
+  border-radius: 64px;
 }
 
 /* 参数列表 */
 .shen_detail__meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px 22px;
+  gap: 0 24px;
   margin: 18px 0;
 }
 
 .shen_detail__meta-item {
   display: flex;
   gap: 10px;
-  padding: 9px 0;
+  padding: 10px 0;
   font-size: 13px;
   border-bottom: 1px solid var(--shen_line);
 }
@@ -254,8 +233,7 @@
 .shen_detail__meta-item dt {
   flex: none;
   min-width: 4.5em;
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_detail__meta-item dd {
@@ -269,29 +247,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 20px;
 }
 
 .shen_detail__fav.is-active {
-  color: #fffaf2;
-  background: var(--shen_accent);
-  border-color: var(--shen_accent);
-}
-
-.shen_detail__fav.is-active i {
-  animation: shen_detail_heart 0.4s ease;
-}
-
-@keyframes shen_detail_heart {
-  0% {
-    transform: scale(0.6);
-  }
-  60% {
-    transform: scale(1.2);
-  }
-  100% {
-    transform: scale(1);
-  }
+  color: #ffffff;
+  background: var(--shen_red);
+  border-color: var(--shen_red);
 }
 
 .shen_detail__note {
@@ -301,32 +263,32 @@
   padding: 12px 14px;
   font-size: 12px;
   line-height: 1.7;
-  color: var(--shen_ink_soft);
-  background: rgba(138, 113, 88, 0.06);
-  border-radius: 12px;
+  color: var(--shen_body);
+  background: var(--shen_soft);
+  border-radius: 4px;
 }
 
 .shen_detail__note i {
   margin-top: 2px;
   font-size: 15px;
-  color: var(--shen_accent);
 }
 
 /* ---------------- 详情描述 ---------------- */
 .shen_detail__desc {
-  margin-top: 28px;
-  padding: 30px 34px;
-  animation-delay: 0.12s;
+  margin-top: 48px;
+  padding-top: 36px;
+  border-top: 1px solid var(--shen_line);
 }
 
 .shen_detail__section-title {
-  font-family: "Songti SC", "SimSun", Georgia, serif;
-  font-size: 22px;
-  font-weight: 500;
-  letter-spacing: 5px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--shen_ink);
 }
 
 .shen_detail__desc-body {
+  max-width: 860px;
   margin-top: 16px;
 }
 
@@ -334,34 +296,33 @@
   margin-bottom: 12px;
   font-size: 14px;
   line-height: 2;
-  letter-spacing: 0.5px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_body);
 }
 
 .shen_detail__specs {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px 24px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--shen_line_strong);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 32px;
+  margin-top: 26px;
+  padding-top: 8px;
+  border-top: 1px solid var(--shen_line);
 }
 
 .shen_detail__spec {
   display: flex;
   justify-content: space-between;
   gap: 10px;
-  padding: 6px 0;
+  padding: 12px 0;
   font-size: 13px;
+  border-bottom: 1px solid var(--shen_line);
 }
 
 .shen_detail__spec-label {
-  letter-spacing: 1px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
 }
 
 .shen_detail__spec-value {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--shen_ink);
   text-align: right;
   overflow-wrap: anywhere;
@@ -369,44 +330,20 @@
 
 /* ---------------- 相关好物 ---------------- */
 .shen_detail__similar {
-  animation: shen_detail_in 0.6s 0.16s ease both;
+  margin-top: 56px;
 }
 
 .shen_detail__similar-head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+}
+
+.shen_detail__similar-title {
+  margin: 0;
 }
 
 .shen_detail__similar-grid {
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-}
-
-.shen_detail__similar-card {
-  animation: shen_detail_in 0.5s ease both;
-}
-
-.shen_detail__similar-card:nth-child(1) {
-  animation-delay: 0.04s;
-}
-
-.shen_detail__similar-card:nth-child(2) {
-  animation-delay: 0.1s;
-}
-
-.shen_detail__similar-card:nth-child(3) {
-  animation-delay: 0.16s;
-}
-
-.shen_detail__similar-card:nth-child(4) {
-  animation-delay: 0.22s;
-}
-
-.shen_detail__similar-card:nth-child(5) {
-  animation-delay: 0.28s;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 32px 16px;
 }
 
 .shen_detail__score {
@@ -417,23 +354,19 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 9px;
+  padding: 2px 8px;
   font-size: 11px;
-  letter-spacing: 0.5px;
-  color: #fffaf2;
-  background: rgba(47, 42, 37, 0.72);
-  border-radius: 999px;
-  backdrop-filter: blur(4px);
+  color: #ffffff;
+  background: rgba(17, 17, 17, 0.78);
+  border-radius: 2px;
 }
 
 /* ---------------- 空 / 错误 ---------------- */
 .shen_detail-empty {
   margin-top: 12px;
   padding: 72px 20px;
-  background: rgba(255, 253, 249, 0.7);
-  border: 1px dashed var(--shen_line_strong);
+  border: 1px solid var(--shen_line);
   border-radius: var(--shen_radius_lg);
-  animation: shen_detail_in 0.5s ease both;
 }
 
 .shen_detail-empty .shen_btn {
@@ -443,7 +376,7 @@
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 1100px) {
   .shen_detail__similar-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -454,15 +387,11 @@
   }
 
   .shen_detail-skeleton__media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
   }
 }
 
 @media (max-width: 640px) {
-  .shen_detail__card--info {
-    padding: 22px;
-  }
-
   .shen_detail__title {
     font-size: 24px;
   }
@@ -471,12 +400,8 @@
     grid-template-columns: 1fr;
   }
 
-  .shen_detail__desc {
-    padding: 22px;
-  }
-
   .shen_detail__similar-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .shen_detail__actions .shen_btn {

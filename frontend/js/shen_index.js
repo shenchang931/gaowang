@@ -422,8 +422,12 @@
   /* ================= 搜索跳转 ================= */
 
   function shen_initSearch() {
-    var shen_form = document.getElementById("shen_search_form");
-    var shen_input = document.getElementById("shen_search_input");
+    var shen_form =
+      document.getElementById("shen_header_search_form") ||
+      document.getElementById("shen_search_form");
+    var shen_input =
+      document.getElementById("shen_header_search_input") ||
+      document.getElementById("shen_search_input");
     if (!shen_form || !shen_input) return;
 
     shen_form.addEventListener("submit", function (shen_event) {

@@ -171,3 +171,28 @@ INSERT INTO shen_ai_chat (shen_user_input, shen_llm_result, shen_create_at) VALU
 | shen_goods | 24 | 8 个分类各 3 件，价格 59.00~3299.00，4 件超 1000 元 |
 | shen_user | 20 | 1 个 admin，其余 19 个 user，密码统一 md5('123456') |
 | shen_ai_chat | 20 | 2026-12-01 ~ 2026-12-07 近 7 天，llm_result 均为合法 JSON |
+
+## 三、2026-12-07 商品封面替换为写实家居图
+
+为提升全站视觉还原度（对标宜家官网），按分类把 24 件商品的封面统一替换为本地写实图片（`frontend/images/photo/`）。
+
+```sql
+-- 收纳用品
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_storage.jpg' WHERE shen_category_id = 1;
+-- 客厅家具
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_sofa.jpg' WHERE shen_category_id = 2;
+-- 卧室家具
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_bed.jpg' WHERE shen_category_id = 3;
+-- 灯具照明
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_lamp.jpg' WHERE shen_category_id = 4;
+-- 软装布艺
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_textile.jpg' WHERE shen_category_id = 5;
+-- 餐厨用品
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_tableware.jpg' WHERE shen_category_id = 6;
+-- 绿植花艺
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_plant.jpg' WHERE shen_category_id = 7;
+-- 智能家居
+UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_smart.jpg' WHERE shen_category_id = 8;
+```
+
+执行结果：每类 3 条，共 24 条封面更新完成。

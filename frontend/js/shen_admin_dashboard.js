@@ -17,7 +17,7 @@
   var shen_errorBox = document.getElementById("shen_admin_error");
   var shen_categoryChart = null;
   var shen_chatChart = null;
-  var shen_pieColors = ["#8a7158", "#c9b39a", "#a98f74", "#d8c6ae", "#8d9882", "#b4a58f", "#9c8a76"];
+  var shen_pieColors = ["#0058A3", "#FFDA1A", "#E00751", "#CA5008", "#8A6B4F", "#0A8A00", "#111111"];
 
   /* ---------------- 错误提示 ---------------- */
   function shen_showError(shen_message) {
@@ -114,15 +114,15 @@
           icon: "circle",
           itemWidth: 9,
           itemHeight: 9,
-          textStyle: { color: "#6f665c", fontSize: 12 }
+          textStyle: { color: "#484848", fontSize: 12 }
         },
         title: {
           text: String(shen_total),
           subtext: "商品总数",
           left: "center",
           top: "38%",
-          textStyle: { color: "#2f2a25", fontSize: 24, fontWeight: 600 },
-          subtextStyle: { color: "#9a9086", fontSize: 12 }
+          textStyle: { color: "#111111", fontSize: 26, fontWeight: 700 },
+          subtextStyle: { color: "#767676", fontSize: 12 }
         },
         series: [
           {
@@ -131,8 +131,8 @@
             radius: ["46%", "68%"],
             center: ["50%", "45%"],
             avoidLabelOverlap: true,
-            itemStyle: { borderColor: "#fffdf9", borderWidth: 2 },
-            label: { show: true, formatter: "{b}\n{c}", color: "#6f665c", fontSize: 12, lineHeight: 17 },
+            itemStyle: { borderColor: "#ffffff", borderWidth: 2 },
+            label: { show: true, formatter: "{b}\n{c}", color: "#484848", fontSize: 12, lineHeight: 17 },
             labelLine: { length: 10, length2: 8 },
             data: shen_pieData
           }
@@ -184,15 +184,15 @@
           type: "category",
           boundaryGap: false,
           data: shen_dates,
-          axisLine: { lineStyle: { color: "rgba(80, 68, 55, 0.22)" } },
+          axisLine: { lineStyle: { color: "#dfdfdf" } },
           axisTick: { show: false },
-          axisLabel: { color: "#9a9086", fontSize: 12 }
+          axisLabel: { color: "#484848", fontSize: 12 }
         },
         yAxis: {
           type: "value",
           minInterval: 1,
-          splitLine: { lineStyle: { color: "rgba(80, 68, 55, 0.10)" } },
-          axisLabel: { color: "#9a9086", fontSize: 12 }
+          splitLine: { lineStyle: { color: "#f0f0f0" } },
+          axisLabel: { color: "#484848", fontSize: 12 }
         },
         series: [
           {
@@ -202,12 +202,12 @@
             symbol: "circle",
             symbolSize: 7,
             data: shen_counts,
-            lineStyle: { width: 3, color: "#8a7158" },
-            itemStyle: { color: "#8a7158", borderColor: "#fffdf9", borderWidth: 2 },
+            lineStyle: { width: 3, color: "#0058A3" },
+            itemStyle: { color: "#0058A3", borderColor: "#ffffff", borderWidth: 2 },
             areaStyle: {
               color: new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                { offset: 0, color: "rgba(138, 113, 88, 0.28)" },
-                { offset: 1, color: "rgba(138, 113, 88, 0.02)" }
+                { offset: 0, color: "rgba(0, 88, 163, 0.24)" },
+                { offset: 1, color: "rgba(0, 88, 163, 0.02)" }
               ])
             }
           }

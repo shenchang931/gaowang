@@ -43,13 +43,13 @@
         </svg>
       </a>
 
-      <form class="shen_search" id="shen_search_form" role="search" action="./search.html" method="get">
+      <form class="shen_search" id="shen_header_search_form" role="search" action="./search.html" method="get">
         <button class="shen_search__btn" type="submit" aria-label="搜索">
           <i class="ri-search-line" aria-hidden="true"></i>
         </button>
         <input
           class="shen_search__input"
-          id="shen_search_input"
+          id="shen_header_search_input"
           name="kw"
           type="search"
           placeholder="你在找什么?"
@@ -57,10 +57,7 @@
           autocomplete="off">
       </form>
 
-      <a class="shen_user-entry" href="./login.html">
-        <i class="ri-user-line" aria-hidden="true"></i>
-        <span>登录家居好物账号</span>
-      </a>
+      <div class="shen_header__user" id="shen_header_user"></div>
     </div>
   </header>
 
@@ -74,9 +71,13 @@
       <a class="shen_nav__link shen_meganav__link" href="./list.html">家居灵感</a>
       <a class="shen_nav__link shen_meganav__link" href="./list.html">新品</a>
       <a class="shen_nav__link shen_meganav__link" href="./ai-advisor.html">AI 家居顾问</a>
-      <a class="shen_nav__link shen_meganav__link" href="./admin-dashboard.html">管理端</a>
+      <a class="shen_nav__link shen_meganav__link" href="./search.html">搜索</a>
+      <a class="shen_nav__link shen_meganav__link" href="./about.html">关于</a>
       <a class="shen_nav__link shen_meganav__link" href="./profile.html">我的</a>
+      <a class="shen_nav__link shen_meganav__link" href="./admin-dashboard.html">管理端</a>
       <a class="shen_nav__link shen_meganav__link" href="./register.html">注册</a>
+      <a class="shen_nav__link shen_meganav__link" href="./login.html">登录</a>
+      <a class="shen_nav__link shen_meganav__link" href="./database.html">数据库</a>
     </div>
   </nav>
 
@@ -87,7 +88,7 @@
       <div class="swiper shen_hero__swiper">
         <div class="swiper-wrapper">
           <article class="swiper-slide shen_hero__slide">
-            <img class="shen_hero__img" src="./images/banner/shen_banner_01.svg" alt="原木客厅与绿植家居场景">
+            <img class="shen_hero__img" src="./images/photo/shen_hero_01.jpg" alt="原木客厅与绿植家居场景">
             <span class="shen_hero__shade" aria-hidden="true"></span>
             <div class="shen_hero__content">
               <p class="shen_hero__eyebrow">家 给生活更多</p>
@@ -97,7 +98,7 @@
           </article>
 
           <article class="swiper-slide shen_hero__slide">
-            <img class="shen_hero__img" src="./images/banner/shen_banner_02.svg" alt="藤编收纳与布艺家居场景">
+            <img class="shen_hero__img" src="./images/photo/shen_hero_02.jpg" alt="藤编收纳与布艺家居场景">
             <span class="shen_hero__shade" aria-hidden="true"></span>
             <div class="shen_hero__content">
               <p class="shen_hero__eyebrow">家 给生活更多</p>
@@ -107,7 +108,7 @@
           </article>
 
           <article class="swiper-slide shen_hero__slide">
-            <img class="shen_hero__img" src="./images/banner/shen_banner_03.svg" alt="绿植与暖光家居场景">
+            <img class="shen_hero__img" src="./images/photo/shen_hero_03.jpg" alt="绿植与暖光家居场景">
             <span class="shen_hero__shade" aria-hidden="true"></span>
             <div class="shen_hero__content">
               <p class="shen_hero__eyebrow">家 给生活更多</p>
@@ -134,25 +135,25 @@
       <div class="shen_stroll__grid">
         <a class="shen_stroll__card" href="./list.html">
           <span class="shen_stroll__media">
-            <img src="./images/goods/shen_goods_04.svg" alt="探索当季新品" loading="lazy">
+            <img src="./images/photo/shen_promo_01.jpg" alt="探索当季新品" loading="lazy">
           </span>
           <span class="shen_stroll__bar shen_stroll__bar--magenta">探索当季新品</span>
         </a>
         <a class="shen_stroll__card" href="./list.html">
           <span class="shen_stroll__media">
-            <img src="./images/goods/shen_goods_09.svg" alt="限时特惠" loading="lazy">
+            <img src="./images/photo/shen_promo_02.jpg" alt="限时特惠" loading="lazy">
           </span>
           <span class="shen_stroll__bar shen_stroll__bar--blue">限时特惠</span>
         </a>
         <a class="shen_stroll__card" href="./ai-advisor.html">
           <span class="shen_stroll__media">
-            <img src="./images/goods/shen_goods_13.svg" alt="空间焕新计划" loading="lazy">
+            <img src="./images/photo/shen_promo_03.jpg" alt="空间焕新计划" loading="lazy">
           </span>
           <span class="shen_stroll__bar shen_stroll__bar--orange">空间焕新计划</span>
         </a>
         <a class="shen_stroll__card" href="./list.html">
           <span class="shen_stroll__media">
-            <img src="./images/goods/shen_goods_19.svg" alt="更低价格好物" loading="lazy">
+            <img src="./images/photo/shen_promo_04.jpg" alt="更低价格好物" loading="lazy">
           </span>
           <span class="shen_stroll__bar shen_stroll__bar--brown">更低价格好物</span>
         </a>
@@ -164,27 +165,27 @@
       <h2 class="shen_h2" id="shen_rooms_title">从房间开始探索</h2>
       <div class="shen_rooms__grid">
         <a class="shen_room" href="./list.html?categoryId=2">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_04.svg" alt="客厅" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_living.jpg" alt="客厅" loading="lazy"></span>
           <span class="shen_room__label">客厅</span>
         </a>
         <a class="shen_room" href="./list.html?categoryId=3">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_07.svg" alt="卧室" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_bedroom.jpg" alt="卧室" loading="lazy"></span>
           <span class="shen_room__label">卧室</span>
         </a>
         <a class="shen_room" href="./list.html?categoryId=6">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_17.svg" alt="厨房" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_kitchen.jpg" alt="厨房" loading="lazy"></span>
           <span class="shen_room__label">厨房</span>
         </a>
         <a class="shen_room" href="./list.html?categoryId=6">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_16.svg" alt="餐厅" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_dining.jpg" alt="餐厅" loading="lazy"></span>
           <span class="shen_room__label">餐厅</span>
         </a>
         <a class="shen_room" href="./list.html?categoryId=1">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_19.svg" alt="儿童房" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_kids.jpg" alt="儿童房" loading="lazy"></span>
           <span class="shen_room__label">儿童房</span>
         </a>
         <a class="shen_room" href="./list.html?categoryId=2">
-          <span class="shen_room__media"><img src="./images/goods/shen_goods_22.svg" alt="书房" loading="lazy"></span>
+          <span class="shen_room__media"><img src="./images/photo/shen_room_study.jpg" alt="书房" loading="lazy"></span>
           <span class="shen_room__label">书房</span>
         </a>
       </div>
@@ -212,17 +213,17 @@
       <h2 class="shen_h2" id="shen_inspire_title">为生活设计的灵感</h2>
       <div class="shen_inspire__grid">
         <a class="shen_inspire__card" href="./ai-advisor.html">
-          <span class="shen_inspire__media"><img src="./images/goods/shen_goods_09.svg" alt="为有序生活设计" loading="lazy"></span>
+          <span class="shen_inspire__media"><img src="./images/photo/shen_inspire_wardrobe.jpg" alt="为有序生活设计" loading="lazy"></span>
           <h3 class="shen_inspire__title">为有序生活设计</h3>
           <p class="shen_inspire__desc">用藤编与开放格，把杂物藏进看得见的秩序里。</p>
         </a>
         <a class="shen_inspire__card" href="./list.html">
-          <span class="shen_inspire__media"><img src="./images/goods/shen_goods_19.svg" alt="为孩子设计" loading="lazy"></span>
+          <span class="shen_inspire__media"><img src="./images/photo/shen_room_kids.jpg" alt="为孩子设计" loading="lazy"></span>
           <h3 class="shen_inspire__title">为孩子设计</h3>
           <p class="shen_inspire__desc">圆角、低矮与柔软材质，给孩子一处自在成长的小天地。</p>
         </a>
         <a class="shen_inspire__card" href="./list.html">
-          <span class="shen_inspire__media"><img src="./images/goods/shen_goods_22.svg" alt="为小空间设计" loading="lazy"></span>
+          <span class="shen_inspire__media"><img src="./images/photo/shen_inspire_small.jpg" alt="为小空间设计" loading="lazy"></span>
           <h3 class="shen_inspire__title">为小空间设计</h3>
           <p class="shen_inspire__desc">可叠放、可折叠，让有限面积里也装得下生活的从容。</p>
         </a>

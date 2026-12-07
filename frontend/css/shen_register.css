@@ -1,91 +1,50 @@
 /*
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 注册页样式（shen_register.css）
-依赖：shen_common.css（变量、页头页脚、按钮、表单、页脚）
+视觉：白底居中表单卡、浅灰边框、浅灰输入框 4px 圆角、黑色胶囊主按钮。
+依赖：shen_common.css
 */
 
 /* ---------------- 页面布局 ---------------- */
 .shen_register {
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding-top: 44px;
-  padding-bottom: 72px;
-  overflow: hidden;
-}
-
-.shen_register__glow {
-  position: absolute;
-  top: -150px;
-  left: 50%;
-  width: 660px;
-  height: 660px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(201, 179, 154, 0.32) 0%, transparent 62%);
-  pointer-events: none;
+  padding-top: 40px;
+  padding-bottom: 64px;
 }
 
 /* ---------------- 注册卡片 ---------------- */
 .shen_register__card {
-  position: relative;
-  z-index: 1;
-  width: min(470px, 100%);
-  padding: 38px 40px 28px;
+  width: min(480px, 100%);
+  padding: 38px 40px 30px;
   border: 1px solid var(--shen_line);
   border-radius: var(--shen_radius_lg);
-  background: rgba(255, 253, 249, 0.9);
-  box-shadow: var(--shen_shadow);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  animation: shen_register_rise 0.6s cubic-bezier(0.22, 0.85, 0.3, 1) both;
-}
-
-@keyframes shen_register_rise {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  background: #ffffff;
 }
 
 .shen_register__brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: inherit;
 }
 
-.shen_register__brand .shen_brand__mark {
-  width: 42px;
-  height: 42px;
-  font-size: 21px;
-}
-
-.shen_register__brand .shen_brand__mark svg {
-  width: 20px;
-  height: 20px;
-  display: block;
+.shen_register__brand .shen_logo__svg {
+  width: 128px;
+  height: 50px;
 }
 
 .shen_register__title {
   margin-top: 24px;
-  font-family: "Songti SC", "SimSun", Georgia, serif;
   font-size: 26px;
-  font-weight: 500;
-  letter-spacing: 6px;
-  line-height: 1.4;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--shen_ink);
 }
 
 .shen_register__desc {
   margin-top: 8px;
   font-size: 13px;
-  letter-spacing: 1px;
-  color: var(--shen_ink_soft);
+  color: var(--shen_muted);
 }
 
 /* ---------------- 表单 ---------------- */
@@ -103,9 +62,8 @@
   position: absolute;
   left: 15px;
   font-size: 18px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
   pointer-events: none;
-  transition: color 0.3s ease;
 }
 
 .shen_register__input {
@@ -114,12 +72,12 @@
 }
 
 .shen_register__field:focus-within .shen_register__field-icon {
-  color: var(--shen_accent);
+  color: var(--shen_ink);
 }
 
 .shen_register__field.is-error .shen_form__input {
-  border-color: rgba(180, 71, 60, 0.55);
-  box-shadow: 0 0 0 4px rgba(180, 71, 60, 0.08);
+  border-color: var(--shen_err);
+  box-shadow: 0 0 0 2px rgba(208, 2, 27, 0.12);
 }
 
 .shen_register__field.is-error .shen_register__field-icon {
@@ -134,16 +92,16 @@
   width: 34px;
   height: 34px;
   font-size: 17px;
-  color: var(--shen_ink_mute);
+  color: var(--shen_muted);
   background: none;
   border: none;
-  border-radius: 8px;
-  transition: color 0.25s ease, background 0.25s ease;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .shen_register__toggle:hover {
-  color: var(--shen_accent);
-  background: rgba(138, 113, 88, 0.08);
+  color: var(--shen_ink);
+  background: #e9e9e9;
 }
 
 /* 表单级错误 */
@@ -157,8 +115,8 @@
   line-height: 1.5;
   color: var(--shen_err);
   background: var(--shen_err_bg);
-  border: 1px solid rgba(180, 71, 60, 0.22);
-  border-radius: 10px;
+  border: 1px solid rgba(208, 2, 27, 0.22);
+  border-radius: 4px;
 }
 
 .shen_register__error[hidden] {
@@ -174,17 +132,16 @@
 .shen_register__submit {
   width: 100%;
   margin-top: 4px;
-  padding: 14px 26px;
+  height: 48px;
   font-size: 15px;
-  letter-spacing: 4px;
 }
 
 .shen_register__spinner {
   flex: none;
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(255, 250, 242, 0.35);
-  border-top-color: #fffaf2;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top-color: #ffffff;
   border-radius: 50%;
   animation: shen_register_spin 0.7s linear infinite;
 }
@@ -204,24 +161,21 @@
   margin-top: 22px;
   padding-top: 18px;
   font-size: 13px;
-  letter-spacing: 1px;
   text-align: center;
-  color: var(--shen_ink_soft);
-  border-top: 1px dashed var(--shen_line);
+  color: var(--shen_body);
+  border-top: 1px solid var(--shen_line);
 }
 
 .shen_register__switch a {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  color: var(--shen_accent);
-  font-weight: 600;
-  transition: gap 0.25s ease, color 0.25s ease;
+  font-weight: 700;
+  color: var(--shen_blue);
 }
 
 .shen_register__switch a:hover {
-  gap: 8px;
-  color: #6f5a44;
+  text-decoration: underline;
 }
 
 /* ---------------- 响应式 ---------------- */
@@ -237,6 +191,5 @@
 
   .shen_register__title {
     font-size: 23px;
-    letter-spacing: 4px;
   }
 }

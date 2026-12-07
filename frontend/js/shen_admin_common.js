@@ -65,16 +65,25 @@
 
   /* ================= 布局 ================= */
 
+  // 宜家风格蓝黄 SVG logo
+  function shen_adminLogoSvg(shen_className) {
+    return (
+      '<svg class="' + shen_className + '" viewBox="0 0 132 52" role="img" aria-label="家居好物">' +
+      '<rect x="1" y="1" width="130" height="50" rx="7" fill="#0058A3"></rect>' +
+      '<ellipse cx="66" cy="26" rx="55" ry="21" fill="#FFDA1A"></ellipse>' +
+      '<text x="66" y="33" text-anchor="middle" font-size="17" font-weight="700" letter-spacing="1" fill="#0058A3">家居好物</text>' +
+      "</svg>"
+    );
+  }
+
   /**
    * 渲染侧边栏与顶栏
    * @param {{active:string,title:string,user:object}} shen_options
    */
   function shen_adminInitLayout(shen_options) {
     var shen_opts = shen_options || {};
-    var shen_user = shen_opts.user || window.shen_getUser() || {};
     var shen_sidebar = document.getElementById("shen_admin_sidebar");
     var shen_topbar = document.getElementById("shen_admin_topbar");
-    var shen_username = shen_user.shen_username || shen_user.username || "管理员";
 
     if (shen_sidebar) {
       var shen_navHtml = "";
@@ -94,33 +103,23 @@
       }
 
       shen_sidebar.innerHTML =
-        '<div class="shen_admin__brand">' +
-        '<span class="shen_admin__brand-mark"><svg class="shen_brand__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.6 12 3l9 7.6"/><path d="M5.5 9.4V20h13V9.4"/><path d="M9.6 20v-5.4h4.8V20"/></svg></span>' +
-        '<span><span class="shen_admin__brand-name">家居好物</span>' +
-        '<span class="shen_admin__brand-sub">管理端</span></span>' +
-        "</div>" +
+        '<div class="shen_admin__brand"><span class="shen_admin__brand-caption">管理菜单</span></div>' +
         '<nav class="shen_admin__nav">' +
         shen_navHtml +
-        '<span class="shen_admin__nav-divider"></span>' +
-        '<a class="shen_admin__nav-item" href="./index.html"><i class="ri-arrow-go-back-line"></i>返回前台</a>' +
-        '<button class="shen_admin__nav-item shen_admin__nav-item--logout" type="button" data-shen-admin-logout>' +
-        '<i class="ri-logout-box-r-line"></i>退出登录</button>' +
         "</nav>" +
         '<div class="shen_admin__sidebar-foot">沈畅 · 24001010931<br>高级网页设计 I · 三级项目</div>';
     }
 
     if (shen_topbar) {
       shen_topbar.innerHTML =
-        '<div class="shen_admin__topbar-title">' +
-        "<h1>" +
-        (window.shen_escapeHtml ? window.shen_escapeHtml(shen_opts.title || "管理端") : shen_opts.title || "管理端") +
-        "</h1><span>家居好物 · 管理端</span></div>" +
-        '<div class="shen_admin__topbar-user">' +
-        '<span class="shen_admin__avatar"><i class="ri-user-line"></i></span>' +
-        '<span class="shen_admin__user-name">' +
-        (window.shen_escapeHtml ? window.shen_escapeHtml(shen_username) : shen_username) +
-        "</span>" +
-        '<span class="shen_admin__role">管理员</span>' +
+        '<div class="shen_admin__topbar-brand">' +
+        '<a class="shen_admin__topbar-logo" href="./admin-dashboard.html" aria-label="家居好物 · 管理后台">' +
+        shen_adminLogoSvg("shen_admin__topbar-logo-svg") +
+        "</a>" +
+        '<span class="shen_admin__topbar-name">家居好物 <em>· 管理后台</em></span>' +
+        "</div>" +
+        '<div class="shen_admin__topbar-actions">' +
+        '<a class="shen_admin__topbar-link" href="./index.html"><i class="ri-arrow-go-back-line"></i>返回前台</a>' +
         '<button class="shen_admin__topbar-logout" type="button" data-shen-admin-logout>' +
         '<i class="ri-logout-box-r-line"></i>退出</button>' +
         "</div>";

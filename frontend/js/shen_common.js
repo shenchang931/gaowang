@@ -304,14 +304,16 @@
           shen_name +
           "</strong></span>" +
           '<a class="shen_header__link" href="./profile.html">我的</a>' +
+          '<a class="shen_header__link" href="./admin-dashboard.html">管理端</a>' +
           '<button class="shen_header__link shen_header__logout" type="button">退出</button>';
 
         var shen_logoutBtn = shen_userBox.querySelector(".shen_header__logout");
         if (shen_logoutBtn) shen_logoutBtn.addEventListener("click", shen_logout);
       } else {
         shen_userBox.innerHTML =
-          '<a class="shen_header__link" href="./login.html">登录</a>' +
-          '<a class="shen_btn shen_btn--primary shen_btn--sm" href="./register.html">注册</a>';
+          '<a class="shen_user-entry" href="./login.html">' +
+          '<i class="ri-user-line" aria-hidden="true"></i>' +
+          "<span>登录家居好物账号</span></a>";
       }
     }
 
