@@ -1,5 +1,5 @@
 /*
-姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：Kimi-K3.1-Pro
 家居好物 - 管理端用户管理脚本（shen_admin_user.js）
 功能：用户分页列表、关键字搜索、新增 / 编辑弹窗校验（必填 / 邮箱 / 密码）、删除二次确认。
 接口：GET /api/admin/user/list、POST /api/admin/user/add、PUT /api/admin/user/:id、DELETE /api/admin/user/:id
@@ -86,11 +86,12 @@
       var shen_row = shen_state.shen_list[shen_i];
       var shen_role = shen_row.shen_role === "admin" ? "admin" : "user";
       var shen_roleText = shen_role === "admin" ? "管理员" : "普通用户";
+      var shen_serial = (shen_state.shen_page - 1) * shen_state.shen_size + shen_i + 1;
 
       shen_html +=
         "<tr>" +
         '<td class="shen_admin__col-id">' +
-        shen_esc(shen_row.shen_id) +
+        shen_serial +
         "</td>" +
         "<td>" +
         shen_esc(shen_row.shen_username) +

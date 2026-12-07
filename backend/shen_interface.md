@@ -627,3 +627,33 @@
 - 说明：`shen_chatTrend` 固定返回近 7 天（含今天），无数据的日期补 0。
 
 - 修改时间：2026-12-07
+
+---
+
+## 接口 12 更新（2026-12-07）
+
+- 接口路径：`/api/admin/goods/list`
+- HTTP 方法：`GET`
+- 请求参数（query）：`page`（示例：1）、`size`（示例：8）、`kw`（可选，示例：收纳）
+
+  示例：`GET http://localhost:9931/api/admin/goods/list?page=1&size=8&kw=`
+
+- 响应格式：
+
+```json
+{
+  "code": 0,
+  "msg": "获取商品列表成功",
+  "data": {
+    "shen_total": 24,
+    "shen_page": 1,
+    "shen_size": 8,
+    "shen_list": [
+      { "shen_id": 1, "shen_title": "示例商品", "shen_category_name": "收纳用品" }
+    ]
+  }
+}
+```
+
+- 修改说明：商品列表由按 `shen_id` 倒序调整为正序；管理端首列使用 `(page - 1) * size + 行索引 + 1` 生成连续序号，新增、删除及翻页后重新计算。
+- 修改时间：2026-12-07

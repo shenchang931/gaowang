@@ -1,5 +1,5 @@
 /**
- * 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+ * 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：Kimi-K3.1-Pro
  * 后台管理控制器：商品 / 分类 / 用户 管理与仪表盘统计
  * 所有接口均由 shen_adminAuth 中间件保护
  */
@@ -38,7 +38,7 @@ async function shen_adminGoodsList(shen_req, shen_res) {
       shen_params
     );
     const [shen_rows] = await shen_pool.query(
-      SHEN_GOODS_SELECT + shen_whereSql + " ORDER BY g.shen_id DESC LIMIT ? OFFSET ?",
+      SHEN_GOODS_SELECT + shen_whereSql + " ORDER BY g.shen_id ASC LIMIT ? OFFSET ?",
       shen_params.concat([shen_pageInfo.size, shen_pageInfo.offset])
     );
 

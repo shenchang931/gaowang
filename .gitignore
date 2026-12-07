@@ -13,3 +13,6 @@ backend/node_modules/
 .trae-html-share-packages/
 .DS_Store
 Thumbs.db
+
+# 本地私密信息（含 API Key，禁止上传）
+其他信息.txt

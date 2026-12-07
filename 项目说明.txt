@@ -1,0 +1,273 @@
+# 《家居好物》PC端网站‑LLM功能+配套算法完整设计
+> 项目背景：高级网页设计I三级项目，PC端、题目：家居好物；严格遵循实验指导书全部约束：**禁止Vue/React/jQuery/Bootstrap，只允许HTML5+CSS3+原生ES6 JS；允许ECharts、Swiper、animate.css、本地iconfont；全部资源本地，不使用CDN；需要真实可落地LLM功能+配套业务算法，满足评分项14 LLM调用拿满分标准**。
+> 后端路径建议选**路径A Node‑Express + SQLite**（真实数据库，不选C避免扣分）；实体：`goods(家居商品)`、`category(商品分类)`、`user(用户)`，刚好3个实体，满足后台CRUD要求。
+
+## 一、LLM大模型应用功能设计（评分项14满分方案）
+### 1. LLM功能定位：家居好物AI智能顾问（页面：`ai‑advisor.html` 新增前台页面）
+**功能描述**：用户输入自己的家居场景、户型、预算、风格，大模型给出家居好物选购建议，输出推荐商品标签+选购理由，同时关联网站内真实商品ID，点击建议可直接跳转网站对应商品详情页。
+> 满足要求：实际业务功能，不是仅弹窗形式调用；密钥放在后端，**前端不透出API Key**；后台统计接口记录用户提问，仪表盘ECharts可统计AI提问频次。
+
+#### 业务流程
+1. 用户进入 `ai‑advisor.html` 页面；页面包含表单：户型、装修风格、预算区间、居住人群、用户自定义问题输入框、提交按钮。
+2. 前端收集表单数据，fetch请求本项目后端接口 `/api/ai/generate‑suggest`；**密钥保存在后端环境变量，前端看不到key**。
+3. 后端组装Prompt，调用大模型API（火山方舟/阿里云百炼免费额度），强制要求大模型返回**JSON结构化输出**，禁止纯自由文本。
+4. 后端拿到大模型返回JSON，直接返回给前端；前端原生JS解析JSON，渲染AI建议、推荐商品列表、选购小贴士。
+5. 每条AI返回结果携带本项目goods表商品id，点击卡片跳转 `detail.html?id=xxx`。
+6. 后端同时把用户提问、返回结果存入数据库ai_chat记录表，给仪表盘统计图表提供真实数据源。
+
+#### 后端接口设计（新增接口写入接口文档）
+|接口|请求方式|路径|请求参数|返回data示例|鉴权|
+|---|---|---|---|---|---|
+|AI家居顾问生成建议|POST|`/api/ai/generate‑suggest`|`{houseType:"两室一厅",style:"原木风",budget:3000,people:"三口之家",question:"想要收纳好物"}`|```json
+{
+  "summary":"适合三口之家原木风收纳好物方案",
+  "tips":["优先封闭式收纳，减少落灰","木质材质匹配原木风格"],
+  "recommendGoods":[
+    {"goodsId":12,"reason":"大容量储物柜适配客厅收纳"},
+    {"goodsId":18,"reason":"布艺收纳盒适合儿童杂物整理"}
+  ]
+}
+```|不需要登录，游客可用|
+
+> 统一响应外层 `{"code":0,"message":"ok","data":{...}}`，符合项目接口规范。
+
+#### 后端传给大模型的系统提示词（System Prompt）
+```
+你是专业家居好物选购顾问，根据用户提供户型、装修风格、预算、居住人群、用户问题，输出家居好物选购建议。
+严格只返回JSON，不要任何多余文字。输出结构：
+{
+  "summary":"方案简短总结",
+  "tips":["小贴士1","小贴士2"],
+  "recommendGoods":[ {"goodsId":数字, "reason":"推荐理由"} ]
+}
+goodsId必须来自网站现有商品id范围，不要编造不存在id；理由简短控制25字以内。
+```
+
+#### 页面交互JS效果（计入JS效果6个总清单）
+- 表单输入校验；
+- 请求中loading加载动画；
+- 错误降级处理（大模型调用失败展示预设静态建议，页面不崩溃）。
+
+#### 报告中LLM记录要点（实验报告必须写，拿满5分）
+1. **调用目的**：实现家居选购智能顾问，帮助用户结合自身家庭条件筛选本站家居好物，提升网站实用价值。
+2. **实现方式**：前端提交表单数据到自建后端接口；后端保存大模型密钥，组装system+user prompt调用LLM；强制大模型输出JSON；后端回传给前端；前端解析JSON渲染页面，关联站内商品ID跳转详情；对话记录入库，为仪表盘提供统计数据。密钥存后端环境变量，前端不暴露。
+3. **效果**：用户输入家庭条件即可获得定制家居好物方案，可以直接点击建议跳转到网站商品详情；后台可以统计AI咨询访问量。
+4. 附截图：ai‑advisor页面运行截图、network网络请求截图（可以看到请求本项目后端接口，看不到大模型原始key）。
+
+> ✅ 满足实验要求：真实功能；密钥不在前端泄露；产生可统计业务数据；有独立页面；报告说明完整。
+
+## 二、配套业务算法设计（原生JS + 后端双端实现，家居好物业务算法：**商品智能相似度匹配算法**）
+> 算法用途：两个落地场景
+> ① 商品详情页「相关好物推荐」：打开detail.html，根据当前商品，算法输出5个相似度最高家居好物；
+> ② AI顾问返回的goodsId如果大模型输出ID缺失，用这个算法做兜底补全推荐。
+> 全部手写原生算法，禁止第三方推荐SDK，属于扩展技术，可以拿满评分项18扩展技术分数。
+
+### 算法思路：多特征加权相似度算法（家居商品特征）
+每个商品goods实体预先存储下面业务特征字段（数据库goods表增加字段）
+|字段|说明|
+|---|---|
+|categoryId|分类id，例如收纳、软装、灯具|
+|price|商品价格|
+|tags|标签字符串，逗号分割：原木风,收纳,小户型,ins风|
+|material|材质：实木/布艺/塑料|
+
+#### 相似度计算公式（后端JavaScript实现）
+> 总相似度 score = w1*分类权重 + w2*标签重合权重 + w3*价格区间权重 + w4材质匹配权重
+权重：w1=0.4，w2=0.35，w3=0.15，w4=0.1
+
+1. 分类权重（0‑1）：分类id相同=1；不同=0
+2. 标签重合权重：`交集标签数量 / 并集标签数量`（Jaccard杰卡德相似度）
+3. 价格权重：计算两个商品价格差值百分比；价格差距越小分数越高；差距超过100%则此项得0
+4. 材质匹配权重：材质一致=1，不一致=0
+
+对全部商品计算和当前商品的score，**排除自身，按score降序，取top5，返回给前端作为相关推荐列表**。
+
+### 算法伪代码（Node‑Express后端实现）
+```javascript
+// 输入：当前商品currentGoods，全部商品allGoods
+function calcSimilarGoods(currentGoods, allGoods){
+  const w1 = 0.4, w2 = 0.35, w3 =0.15, w4=0.1;
+  const curTags = currentGoods.tags.split(",");
+  const curPrice = Number(currentGoods.price);
+  const curCid = currentGoods.categoryId;
+  const curMat = currentGoods.material;
+
+  const result = allGoods
+    .filter(item=> item.id !== currentGoods.id) //排除自己
+    .map(item=>{
+      //分类得分
+      let s1 = item.categoryId === curCid ? 1 : 0;
+      //标签杰卡德
+      let itemTags = item.tags.split(",");
+      let intersect = curTags.filter(t=>itemTags.includes(t)).length;
+      let union = [...new Set([...curTags,...itemTags])].length;
+      let s2 = union ===0 ? 0 : intersect / union;
+      //价格得分
+      let ip = Number(item.price);
+      let priceDiff = Math.abs(ip - curPrice) / Math.max(ip,curPrice);
+      let s3 = priceDiff>1 ? 0 : (1-priceDiff);
+      //材质得分
+      let s4 = item.material === curMat ?1:0;
+
+      let totalScore = s1*w1 + s2*w2 + s3*w3 + s4*w4;
+      return {...item,score:totalScore};
+    })
+    .sort((a,b)=> b.score - a.score)
+    .slice(0,5); //top5
+  return result;
+}
+```
+
+#### 新增接口：获取相似商品
+|接口|方法|路径|参数|说明|
+|---|---|---|---|---|
+|相似商品推荐|GET|`/api/goods/similar?id=xx`|id：商品id|返回top5相似度商品，用于详情页相关好物|
+
+**使用场景1：详情页detail.html**
+页面读取urlSearchParams拿到商品id，fetch调用`/api/goods/similar?id=xx`；Flex布局渲染「相关家居好物」板块。
+
+**使用场景2：AI LLM功能兜底**
+当大模型返回recommendGoods为空或者goodsId不存在数据库；后端调用这个相似度算法，自动输出top5商品做兜底推荐，保证页面永远有推荐内容，不会空白。
+
+> 这部分是**自主实现业务算法，不属于框架API**，在项目报告作为技术扩展亮点写进创新性、扩展技术评分项，大幅提升分数。
+
+## 三、完整前台页面清单（≥8个，满足实验硬性要求）
+|序号|页面文件|页面名称|层级|必选/新增|功能说明|
+|---|---|---|---|---|---|
+|1|index.html|首页|一级|必选|导航、轮播Swiper、热门家居好物卡片、分类导航、页脚|
+|2|list.html|商品列表页|二级|必选|分类筛选、搜索、Flex卡片布局、分页|
+|3|detail.html|商品详情页|三级|必选|URL获取id加载商品；商品信息；**算法实现【相关好物推荐】板块**|
+|4|login.html|登录页|-|必选|表单校验，登录保存token|
+|5|register.html|注册页|-|必选|注册表单，密码md5加密存储（高阶功能，满足登录注册评分项高阶至少一项）|
+|6|profile.html|个人中心|-|必选|用户信息、我的收藏、浏览历史localStorage存储|
+|7|search.html|搜索结果|-|自选|关键词搜索过滤结果|
+|8|ai‑advisor.html|AI家居智能顾问|-|自选|**LLM大模型功能页面，本项目特色页面**|
+|9|about.html|关于我们|-|自选|静态介绍页面|
+
+> 前台合计9个页面，超过≥8的硬性标准。后台管理页面单独不计入前台数量：admin‑list(商品管理)、admin‑category(分类管理)、admin‑user(用户管理)、admin‑dashboard仪表盘（ECharts图表：商品分类统计 + AI顾问提问量统计，数据来自接口真实数据，禁止写死）。
+
+## 四、3个核心实体数据库设计（SQLite，路径A）
+### 1. user 用户实体
+```sql
+CREATE TABLE user(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  username TEXT UNIQUE NOT NULL,
+  password TEXT NOT NULL, --密码md5加密存储，满足登录高阶功能
+  email TEXT,
+  create_at DATETIME
+);
+```
+
+### 2. category商品分类实体
+```sql
+CREATE TABLE category(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  sort INTEGER
+);
+```
+
+###3. goods家居好物商品实体（用于相似度算法特征字段）
+```sql
+CREATE TABLE goods(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL,
+  cover TEXT, --图片本地路径 images/goods/xxx.jpg
+  price REAL,
+  description TEXT,
+  categoryId INTEGER,
+  tags TEXT, --逗号分隔标签：原木风,小户型,收纳
+  material TEXT, --材质
+  stock INTEGER,
+  create_at DATETIME
+);
+```
+
+### 新增辅助表 ai_chat（供LLM功能统计，仪表盘图表数据源）
+```sql
+CREATE TABLE ai_chat(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_input TEXT,
+  llm_result TEXT,
+  create_at DATETIME
+);
+```
+
+> 后台管理需要管理：user、category、goods **3个实体**；每个实体实现列表、搜索、分页、新增、编辑、删除；token鉴权拦截未登录访问后台接口，满足评分项12后台管理满分条件。
+
+## 五、JS效果清单（≥6个，满足实验标准）
+1. 首页轮播图（Swiper本地版）自动轮播+指示器点击
+2. tab选项卡：首页商品分类tab切换
+3. 滚动监听：页面滚动导航栏吸顶 + 返回顶部按钮
+4. 表单校验：登录、注册、AI顾问页面表单正则校验（用户名密码、输入非空）
+5. localStorage本地存储：个人中心浏览历史记录、搜索历史
+6. 搜索过滤：list页面关键词前端过滤 +后端接口搜索
+7. loading状态控制：AI顾问请求加载状态、请求失败降级处理
+> 共7个JS效果，满足≥6；覆盖轮播、tab、滚动监听、本地存储、表单校验、搜索过滤多种类型。
+
+## 六、CSS动画规划（≥3处，至少两种技术 transition / animation / canvas）
+1. transition：商品卡片hover上浮、阴影变化（transition，0.3s ease）
+2. animation：AI顾问提交按钮loading旋转动画（animation keyframes）
+3. canvas：首页简易家居粒子背景动画（canvas，requestAnimationFrame）
+> 使用transition + animation + canvas，覆盖2种以上技术，满足动画评分项9满分。
+
+## 七、agents.md 示例（项目根目录，实验硬性文件，类名变量以jiaju（家居拼音）开头）
+```markdown
+# agents.md 项目编码规范，项目名称：家居好物 jiaju
+## 命名约定
+1. css类全部以 jiaju_ 开头，例 jiaju_header、jiaju_card
+2. js变量、函数前缀 jiaju_；例 jiaju_fetchGoodsList()
+3. 数据库表名全部 jiaju_前缀 jiaju_user、jiaju_goods
+4. 文件全部英文，禁止中文文件名；图片资源放images/goods/
+## 目录约定
+project/
+├──css/jiaju.css #主样式文件
+├──js/
+├──images/
+├──fonts/ #本地iconfont字体，禁止CDN
+├──backend/ #express后端代码
+└──data/
+## 代码风格
+1.每个html文件头部注释写明姓名，学号，日期；
+2.接口统一外层返回 {code,message,data}；
+3.禁止CDN，所有资源本地；禁止vue/react/jQuery/bootstrap。
+```
+
+## 八、关键接口清单汇总（>=5个，REST风格）
+1. GET `/api/goods/list?page=1&size=8` 商品列表分页
+2. GET `/api/goods/detail?id=xx` 商品详情
+3. GET `/api/goods/search?kw=xx` 商品搜索
+4. GET `/api/goods/similar?id=xx` 算法：获取相似商品
+5. POST `/api/user/login` 用户登录
+6. POST `/api/user/register` 用户注册
+7. POST `/api/ai/generate‑suggest` AI大模型顾问接口
+8. GET `/api/admin/stat/dashboard` 仪表盘统计（商品数量、AI咨询次数）
+> 接口数量远超5个；统一返回格式。
+
+## 九、报告和提交文档要点（优秀项目）
+1. **prompt记录文件（学号‑姓名‑prompt.md）至少10条**，包含：
+    - 大模型system提示词；
+    - AI顾问不同场景测试提问prompt；
+    - 写页面css、js、算法时向AI提问提示词，每一条记录时间、模型、prompt原文、修改说明。
+2. 数据库文档：把全部建表SQL写入学号‑姓名‑database.md，附带测试样例数据。
+3. 接口文档：每个接口参数+成功失败响应示例。
+4. 演示视频（1‑3分钟MP4）讲解点：
+    - 项目整体演示；
+    - 详情页**相似度算法的相关好物展示**；
+    - **AI‑advisor LLM功能完整演示（输入条件、获取建议、点击跳转商品）**；
+    - 后台管理CRUD、仪表盘图表（图表数据来自AI咨询记录表统计）。
+
+## 十、规避历届高频扣分点
+1. 全部图片、iconfont字体下载本地，**禁止CDN**；ECharts、Swiper js文件下载到本地js文件夹，不要在线引入。
+2. 详情页detail.html严格用 `URLSearchParams` 解析url的?id参数，再调用详情接口加载数据。
+3. 仪表盘图表数据调用 `/api/admin/stat/dashboard`，**不写死模拟数据**。
+4. 后台清除token手动测试：未登录访问后台页面、调用后台接口返回401，跳转登录。
+5. 密码md5加密存入数据库，实现登录注册的高阶功能。
+6. LLM的API Key写后端.env，**绝对不要出现在前端js/html中**。
+7. git多次提交，不要一次性全部push；commit使用feat:完成ai顾问页面，fix：修复相似度算法bug这类规范message。
+
+如果你需要，我可以继续输出：
+1）ai‑advisor.html完整示例代码；
+2）detail.html相似度推荐部分代码；
+3）agents.md完整文本；
+4）项目报告的对应章节模板。
