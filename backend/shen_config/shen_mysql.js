@@ -18,7 +18,9 @@ const shen_dbConfig = {
   connectionLimit: 10,
   queueLimit: 0,
   charset: "utf8mb4",
-  decimalNumbers: true
+  decimalNumbers: true,
+  // MySQL 8 默认 caching_sha2_password，本地开发允许获取公钥以完成认证
+  allowPublicKeyRetrieval: true
 };
 
 const shen_pool = mysql.createPool(shen_dbConfig);

@@ -182,3 +182,17 @@ admin-goods.html、admin-category.html、admin-user.html；统一侧边栏布局
 整理项目文档与发布：补齐 shenchang_prompt.md 提示词记录（不少于 10 条）、检查 backend/shen_interface.md 与 Shen_database.md 与代码一致，
 更新 readme.md 运行步骤，确认 .gitignore 排除 node_modules 与 .env，分阶段 git 提交（feat/fix/docs 前缀，至少 3 次）。
 ```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+（上传两张截图）后端控制台报错：分类查询失败 / 商品列表查询失败，MySQL 提示
+Server requested authentication using caching_sha2_password, which needs the server's RSA public key...
+需要修复该问题，使首页分类与商品列表接口恢复正常。
+```
+
+- 修改说明：在 `backend/shen_config/shen_mysql.js` 的连接池配置中增加 `allowPublicKeyRetrieval: true`，解决 MySQL 8 `caching_sha2_password` 认证导致的 500 错误。
