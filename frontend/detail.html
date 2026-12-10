@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 商品详情页（detail.html）
@@ -10,6 +10,7 @@
   <title>商品详情 | 家居好物</title>
   <link rel="icon" type="image/svg+xml" href="./images/banner/shen_banner_01.svg">
   <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_iconfont.css">
   <link rel="stylesheet" href="./css/shen_icons.css">
   <link rel="stylesheet" href="./css/shen_common.css">
   <link rel="stylesheet" href="./css/shen_detail.css">
@@ -19,7 +20,7 @@
   <div class="shen_notice">
     <div class="shen_notice__inner">
       <p class="shen_notice__left">
-        <i class="ri-information-line" aria-hidden="true"></i>
+        <i class="iconfont icon-tongzhi " aria-hidden="true"></i>
         家居好物 · 原木素色生活提案，全场满 999 元免运费
       </p>
       <p class="shen_notice__right">
@@ -45,7 +46,7 @@
 
       <form class="shen_search" id="shen_header_search_form" role="search" action="./search.html" method="get">
         <button class="shen_search__btn" type="submit" aria-label="搜索">
-          <i class="ri-search-line" aria-hidden="true"></i>
+          <i class="iconfont icon-sousuo " aria-hidden="true"></i>
         </button>
         <input class="shen_search__input" id="shen_header_search_input" name="kw"
                type="search" placeholder="你在找什么?" aria-label="搜索商品" autocomplete="off">
@@ -113,7 +114,7 @@
           <div class="shen_detail__price-row">
             <span class="shen_detail__price" id="shen_detail_price">¥0.00</span>
             <span class="shen_detail__member">会员价</span>
-            <span class="shen_detail__stock" id="shen_detail_stock"><i class="ri-archive-line"></i>库存 0 件</span>
+            <span class="shen_detail__stock" id="shen_detail_stock"><i class="iconfont icon-liebiao "></i>库存 0 件</span>
           </div>
 
           <ul class="shen_detail__tags" id="shen_detail_tags"></ul>
@@ -139,10 +140,10 @@
 
           <div class="shen_detail__actions">
             <button class="shen_btn shen_btn--primary shen_detail__fav" type="button" id="shen_detail_fav">
-              <i class="ri-heart-line"></i><span>收藏</span>
+              <i class="iconfont icon-shoucang "></i><span>收藏</span>
             </button>
             <button class="shen_btn shen_btn--ghost" type="button" id="shen_detail_fav_go">
-              <i class="ri-heart-add-line"></i>收藏并前往我的
+              <i class="iconfont icon-shoucang "></i>收藏并前往我的
             </button>
             <a class="shen_btn shen_btn--ghost" href="./profile.html" id="shen_detail_history_link">
               <i class="ri-time-line"></i>浏览历史
@@ -150,7 +151,7 @@
           </div>
 
           <p class="shen_detail__note">
-            <i class="ri-information-line"></i>
+            <i class="iconfont icon-tongzhi "></i>
             <span id="shen_detail_note">本次浏览已记录到浏览历史（最多 20 条）。</span>
           </p>
         </div>
@@ -180,7 +181,7 @@
       <i class="ri-emotion-sad-line"></i>
       <h2 class="shen_empty__title" id="shen_detail_empty_title">商品不存在</h2>
       <p class="shen_empty__desc" id="shen_detail_empty_desc">该商品可能已下架，去看看其他好物吧。</p>
-      <a class="shen_btn shen_btn--primary" href="./list.html"><i class="ri-arrow-left-line"></i>返回商品列表</a>
+      <a class="shen_btn shen_btn--primary" href="./list.html"><i class="iconfont icon-fanhui "></i>返回商品列表</a>
     </section>
   </main>
 
@@ -222,9 +223,9 @@
       </div>
       <div class="shen_foot__meta">
         <div class="shen_foot__social">
-          <a href="./about.html" aria-label="微信公众号"><i class="ri-heart-3-line" aria-hidden="true"></i></a>
-          <a href="./about.html" aria-label="微博"><i class="ri-fire-line" aria-hidden="true"></i></a>
-          <a href="./about.html" aria-label="小红书"><i class="ri-bookmark-3-line" aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="微信公众号"><i class="iconfont icon-shoucang " aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="微博"><i class="iconfont icon-good " aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="小红书"><i class="iconfont icon-shoucang " aria-hidden="true"></i></a>
         </div>
         <button class="shen_foot__lang" type="button">中文 <span aria-hidden="true">▼</span></button>
       </div>

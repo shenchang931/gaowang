@@ -148,7 +148,7 @@
       shen_html +=
         '<button class="shen_search__chip" type="button" data-kw="' +
         shen_escapeHtml(shen_kw) +
-        '"><i class="ri-history-line"></i> ' +
+        '"><i class="iconfont icon-dingdan "></i> ' +
         shen_escapeHtml(shen_kw) +
         "</button>";
     });
@@ -161,7 +161,7 @@
       shen_html +=
         '<button class="shen_search__chip shen_search__chip--hot" type="button" data-kw="' +
         shen_escapeHtml(shen_kw) +
-        '"><i class="ri-fire-line"></i> ' +
+        '"><i class="iconfont icon-good "></i> ' +
         shen_escapeHtml(shen_kw) +
         "</button>";
     });
@@ -189,7 +189,7 @@
       '<h3 class="shen_goods__title">' + shen_highlight(shen_goods.shen_title, shen_state.kw) + "</h3>" +
       (shen_tags ? '<div class="shen_search__tags">' + shen_tags + "</div>" : "") +
       '<p class="shen_search__meta">' +
-      '<span><i class="ri-bookmark-3-line"></i> ' + shen_escapeHtml(shen_goods.shen_category_name || "未分类") + "</span>" +
+      '<span><i class="iconfont icon-shoucang "></i> ' + shen_escapeHtml(shen_goods.shen_category_name || "未分类") + "</span>" +
       '<span><i class="ri-leaf-line"></i> ' + shen_escapeHtml(shen_goods.shen_material || "混搭材质") + "</span>" +
       "</p>" +
       '<div class="shen_goods__meta">' +
@@ -238,7 +238,7 @@
     shen_html +=
       '<button type="button" class="shen_pager__btn" data-page="' + (shen_state.page - 1) + '"' +
       (shen_state.page <= 1 ? " disabled" : "") +
-      '><i class="ri-arrow-left-s-line"></i> 上一页</button>';
+      '><i class="iconfont icon-fanhui "></i> 上一页</button>';
 
     shen_pageNumbers(shen_state.page, shen_pages).forEach(function (shen_num) {
       shen_html +=
@@ -250,7 +250,7 @@
     shen_html +=
       '<button type="button" class="shen_pager__btn" data-page="' + (shen_state.page + 1) + '"' +
       (shen_state.page >= shen_pages ? " disabled" : "") +
-      '>下一页 <i class="ri-arrow-right-s-line"></i></button>';
+      '>下一页 <i class="iconfont icon-gengduo "></i></button>';
     shen_html += '<span class="shen_pager__info">第 ' + shen_state.page + " / " + shen_pages + " 页</span>";
     shen_html += "</nav>";
 
@@ -277,11 +277,11 @@
   function shen_showEmpty(shen_isError, shen_msg) {
     var shen_html = '<div class="shen_empty">';
     if (shen_isError) {
-      shen_html += '<i class="ri-error-warning-line"></i>';
+      shen_html += '<i class="iconfont icon-tongzhi "></i>';
       shen_html += '<p class="shen_empty__title">搜索失败</p>';
       shen_html += '<p class="shen_empty__desc">' + shen_escapeHtml(shen_msg || "请稍后再试") + "</p>";
     } else {
-      shen_html += '<i class="ri-search-line"></i>';
+      shen_html += '<i class="iconfont icon-sousuo "></i>';
       shen_html +=
         '<p class="shen_empty__title">没有找到与「' + shen_escapeHtml(shen_state.kw) + "」相关的商品</p>";
       shen_html += '<p class="shen_empty__desc">换个关键词试试，或看看这些热门搜索：</p>';

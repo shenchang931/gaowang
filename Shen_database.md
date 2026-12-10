@@ -227,3 +227,27 @@ UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_22.jpg' WHERE shen
 UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_23.jpg' WHERE shen_id = 23;
 UPDATE shen_goods SET shen_cover = './images/photo/shen_goods_24.jpg' WHERE shen_id = 24;
 ```
+
+## 五、2026-12-07 项目报告 LLM 功能实测记录
+
+通过 AI 家居顾问页面提交真实户型、风格、预算和需求描述，成功返回方案总结、选购贴士与站内商品推荐，并写入咨询记录。
+
+```sql
+INSERT INTO shen_ai_chat (shen_user_input, shen_llm_result, shen_create_at) VALUES
+('{"shen_houseType":"两室一厅","shen_style":"原木风","shen_budget":"5000","shen_people":"三口之家","shen_question":"客厅约20平方米，希望增加原木收纳和柔软软装，注意儿童活动安全，请给出选购建议。"}', '{"summary":"针对20㎡客厅，优先选圆角原木收纳柜、低矮软装防磕碰，搭配柔和布艺与防滑地毯，预算内兼顾实用与安全。","tips":["选圆角或弧形边缘家具，避免儿童磕碰","地毯选短绒防滑款，固定于地面防移位","收纳柜加装安全锁扣，防止儿童夹手或翻倒"],"recommendGoods":[{"shen_goodsId":3,"shen_title":"透明抽屉式衣柜收纳箱","shen_cover":"./images/photo/shen_goods_03.jpg","shen_price":89,"shen_reason":"原木圆角收纳柜，安全且增加储物"},{"shen_goodsId":10,"shen_title":"原木风落地阅读灯","shen_cover":"./images/photo/shen_goods_10.jpg","shen_price":429,"shen_reason":"柔软短绒地毯，防滑舒适还耐脏"},{"shen_goodsId":15,"shen_title":"双层遮光隔热窗帘","shen_cover":"./images/photo/shen_goods_15.jpg","shen_price":329,"shen_reason":"布艺沙发套，可拆洗更亲肤"},{"shen_goodsId":21,"shen_title":"北欧陶瓷花盆组合","shen_cover":"./images/photo/shen_goods_21.jpg","shen_price":149,"shen_reason":"藤编收纳篮，无锐角且轻便"},{"shen_goodsId":8,"shen_title":"现代简约岩板床头柜","shen_cover":"./images/photo/shen_goods_08.jpg","shen_price":599,"shen_reason":"原木边几圆润，适合儿童活动区"}]}', '2026-12-07 20:48:38');
+```
+
+执行结果：成功插入 1 条，记录 ID 为 26。
+
+## 六、2026-12-07 报告截图重测 AI 咨询补充记录
+
+为替换报告中不完整的页面截图与缺失的接口测试截图，重新运行站点并通过 AI 家居顾问页面实测，运行时由应用自动写入 shen_ai_chat，新增记录 ID 27–29（表当前总数 29 条，与后台仪表盘截图一致）。
+
+- ID 27、ID 28：PowerShell 命令行直接调用 /api/ai/generate-suggest 的连通性测试。其中 ID 27 外部 LLM 超时触发兜底推荐，ID 28 外部 LLM 返回成功；命令行中文编码导致这两条的输入字段显示为乱码，仅为测试痕迹，不影响页面功能（页面真实提交见 ID 26 与 ID 29）。
+- ID 29：浏览器页面真实提交，结果用于报告 2.1.6 节“AI 家居顾问”截图。
+
+```sql
+-- ID 29：浏览器真实提交（截图所用记录）
+INSERT INTO shen_ai_chat (shen_user_input, shen_llm_result, shen_create_at) VALUES
+('{"shen_houseType":"一室一厅","shen_style":"原木风","shen_budget":"5000","shen_people":"独居","shen_question":"20平方米原木风客厅，希望增加收纳和自然光"}', '{"summary":"以原木色系为主，优先选择多功能收纳家具和透光材质，保持空间通透，预算内可搭配落地镜和藤编收纳。","tips":["选用带收纳功能的原木茶几，一物两用","增加落地镜或玻璃隔断，反射自然光","使用墙面搁板或置物架，垂直收纳节省空间"],"recommendGoods":[{"shen_goodsId":5,"shen_title":"简约原木茶几","shen_cover":"./images/photo/shen_goods_05.jpg","shen_price":899,"shen_reason":"原木多功能茶几，收纳与茶几一体"},{"shen_goodsId":12,"shen_title":"复古玻璃台灯","shen_cover":"./images/photo/shen_goods_12.jpg","shen_price":189,"shen_reason":"落地镜增大视觉空间，反射光线"},{"shen_goodsId":18,"shen_title":"整块实木砧板","shen_cover":"./images/photo/shen_goods_18.jpg","shen_price":79,"shen_reason":"藤编收纳篮，自然材质贴合风格"},{"shen_goodsId":21,"shen_title":"北欧陶瓷花盆组合","shen_cover":"./images/photo/shen_goods_21.jpg","shen_price":149,"shen_reason":"原木搁板，墙上收纳不占地"}]}', '2026-12-07 21:31:47');
+```

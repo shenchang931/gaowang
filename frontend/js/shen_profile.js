@@ -146,7 +146,7 @@
     return (
       '<div class="shen_empty">' +
       '<i class="' +
-      (shen_isFav ? "ri-heart-3-line" : "ri-history-line") +
+      (shen_isFav ? "iconfont icon-shoucang" : "iconfont icon-dingdan") +
       '" aria-hidden="true"></i>' +
       '<p class="shen_empty__title">' +
       (shen_isFav ? "收藏夹还是空的" : "暂无浏览记录") +
@@ -157,7 +157,7 @@
         : "浏览过的商品会自动记录在这里，最多保留 20 条。") +
       "</p>" +
       '<a class="shen_btn shen_btn--primary shen_btn--sm" href="./list.html">' +
-      '<i class="ri-store-3-line" aria-hidden="true"></i>去列表逛逛</a>' +
+      '<i class="iconfont icon-shangcheng " aria-hidden="true"></i>去列表逛逛</a>' +
       "</div>"
     );
   }
@@ -238,7 +238,7 @@
       shen_el.role.className = "shen_profile__role" + (shen_isAdmin ? " shen_profile__role--admin" : "");
       shen_el.role.innerHTML =
         '<i class="' +
-        (shen_isAdmin ? "ri-shield-star-line" : "ri-user-3-line") +
+        (shen_isAdmin ? "ri-shield-star-line" : "iconfont icon-gerenzhongxin") +
         '" aria-hidden="true"></i>' +
         (shen_isAdmin ? "管理员" : "普通用户");
     }

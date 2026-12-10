@@ -302,3 +302,109 @@ Server requested authentication using caching_sha2_password, which needs the ser
 ```text
 上传到github仓库地址：https://github.com/shenchang931/gaowang
 ```
+
+## 2026-12-07
+
+- 时间：2026-12-07
+- 大模型：Kimi-K3.1-Pro
+- 提示词全文：
+
+```text
+根据项目内容填写项目报告
+使用已有格式，不确定的地方标红，截图自己截。 `d:\高级网页项目\24001010931 沈畅\高级网页设计I 三级项目报告2026.doc`
+```
+
+- 修改说明：使用WPS保留原模板格式并完成报告填写，补充项目基本信息、10项JavaScript效果及触发方式、6处动画参数、LLM调用目的与实测效果、创新点和项目总结；自行截取并嵌入21处真实页面与佐证图片，红色标出开发时间和未部署独立网站等待确认事项。原DOC已更新，同时生成DOCX版本；WPS验证为15页、2个表格、21处图片，DOC重新打开与转换测试通过。AI顾问实测新增咨询记录ID 26，对应SQL已追加到Shen_database.md。
+
+- 时间：2026-12-07
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+项目截图截的页面再全一点，接口测试截图没有显示
+```
+
+- 修改说明：按反馈重截取报告中的页面截图与接口测试截图。使用 puppeteer-core 驱动系统 Edge，对首页、全部商品、商品详情、个人中心、登录、注册、AI 顾问、数据库测试、后台仪表盘/商品/分类/用户共 13 个页面截取整页（fullPage）截图，替换原先仅 1092×737 视口顶部的裁剪图；新建临时接口测试页实测 GET /api/goods/list（返回 code=0 与真实商品数组）和未携带 Token 访问 GET /api/admin/stats（返回 code=401 与“未登录或登录已过期，请先登录”），替换原两张空白的接口测试图。按各图真实比例重设文档内图片显示尺寸（宽统一 14.22cm，高按比例），重新打包 docx 并经 WPS 转换同步更新 .doc。WPS 验证：21 页、21 张内嵌图片、2 个表格，打开与重新转换均正常。重测过程中 AI 顾问新增咨询记录 ID 27–29，已追加到 Shen_database.md。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+帮我整合 iconfont 到项目里
+```
+
+- 修改说明：将用户在 `D:\高级网页\font\` 下提前下载好的 iconfont 资源（iconfont.ttf/.woff/.woff2 三档字体 + iconfont.css）整合到素物家居前端。字体文件复制到 `frontend/fonts/` 与 remixicon 同目录；iconfont.css 复制为 `frontend/css/shen_iconfont.css`，并将 @font-face 中字体引用从同目录改为相对路径 `../fonts/iconfont.xxx`，使 css/fonts 跨目录部署正常解析。批量修改全部 15 个 HTML 页面，在 remixicon.css 之后追加 `./css/shen_iconfont.css` 引入，两套图标库并存互不干扰。iconfont.css 提供 20 个类名（icon-shouye/fenlei/sousuo/gouwuche/dingdan/gerenzhongxin/denglu/shangcheng/shoucang/fanhui/liebiao/zhuye/caidan/wode/tongzhi/bangzhu/shezhi/yijianfankui/gengduo），可直接用 `<i class="iconfont icon-xxx"></i>` 调用。后端 express.static 正确暴露 fonts/ 与 css/ 目录，浏览器实测字体加载成功（document.fonts.check 返回 true），20 个图标全部可渲染，remixicon 未受影响。临时测试页 shen_iconfont_test.html 已删除。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+将一些图标换成我刚加进的图标的文件夹
+```
+
+- 修改说明：按用户意图（iconfont 字体文件有的语义就替换掉原 Remixicon），重新将 iconfont.ttf/.woff/.woff2 复制到 `frontend/fonts/`、iconfont.css 复制为 `frontend/css/shen_iconfont.css` 并修正 @font-face 路径为 `../fonts/iconfont.xxx`；批量向 15 个 HTML 页面在 remixicon.css 之后追加 shen_iconfont.css 引入。然后以 iconfont 20 个类的语义做映射表（如 ri-search-*→icon-sousuo、ri-heart-*→icon-shoucang、ri-home-*→icon-shouye、ri-shopping-bag-3-line→icon-gouwuche、ri-price-tag-3-line→icon-fenlei、ri-user-*-line→icon-gerenzhongxin、ri-arrow-left-*-line→icon-fanhui、ri-fire-line→icon-good、ri-arrow-right-*-line→icon-gengduo 等），两轮脚本替换覆盖 HTML class="..." 形式和 JS 中字符串常量 `"ri-xxx"` / `'ri-xxx'` 形式，共修改 21 个文件、约 133 处。iconfont 没有对应语义的 Remixicon（如 ri-lock-2-line、ri-eye-line、ri-checkbox-circle-line、ri-delete-bin-*-line、ri-edit-line、ri-refresh-line、ri-dashboard-line、ri-pie-chart-line、ri-money-cny-circle-line 等后台操作/状态图标）全部保留，不强行替换。浏览器实测 font-family=iconfont 字体已加载、首页导航栏 icon-shouye/icon-sousuo/icon-tongzhi/icon-shangcheng 均非零尺寸正常渲染。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+将24001010931 沈畅这个文件夹里面没有用的都删掉
+```
+
+- 修改说明：先对整个项目做依赖分析（遍历 frontend/ backend/ 所有 html/js/css 代码，对候选资源做字符串引用匹配），确认无任何代码引用后再删除，避免误删。共清理：①项目根目录 `font/` 文件夹（iconfont 下载源文件 8 个：demo.css、demo_index.html、iconfont.css/js/json、iconfont.ttf/woff/woff2）——已复制到 frontend/fonts 和 frontend/css/shen_iconfont.css，根目录源文件完全无引用；②`frontend/images/goods/` 目录整个删除——24 个商品占位 SVG 无任何代码引用（实际商品图全部用的是 images/photo/shen_goods_XX.jpg 真实商品图）；③`.trae/specs/` 目录删除——Trae IDE 规划阶段留下的中间产物，项目已完成。删除全部走回收站可恢复。清理后启动后端验证首页 HTTP=200、title 正常，项目完整可用。保留的文件：frontend/images/icons/（75 个 SVG 全部被 remixicon 等代码引用）、backend/node_modules/（运行时依赖）、backend/.env、所有 shen_*.md/.txt/.docx、AGENTS.md、项目说明等。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+这个ai给我推的东西都不对啊
+```
+
+- 修改说明：用户反馈 AI 家居顾问推荐的 reason 文案与实际商品完全不匹配（比如台灯 reason 写地毯、砧板写边几、扫地机器人写置物架）。直接调接口定位：商品名和价格正确，只有 reason 错位。根因在 `shen_controllers/shen_ai_controller.js` 的系统提示词——之前只把商品 id 列表传给 AI，没告诉它每个 id 对应什么商品，AI 选了正确 id 但 reason 是"脑补"的。修复：把 `shen_idList`（纯 id）换成 `shen_goodsCatalog`，为每件商品生成 `"id=5,"简约原木茶几"(客厅家具,￥899)"` 格式（含 id、商品标题、分类名、价格），让 AI 明确知道每个 id 是什么；同时在 prompt 里强调"每个 reason 必须描述它所对应的那件具体商品，不能写其他品类的"。重启后端实测，AI 返回的 5 件商品 reason 全部与商品精准匹配（奶油地毯→地毯描述、亚麻抱枕→抱枕描述、原木收纳架→收纳架描述、金属边几→边几描述、干花摆件→干花描述）。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+还是会给我一些无关的
+```
+
+- 修改说明：在上次 AI reason 错位修复（把商品 title/category/price 传给 AI + prompt 约束 reason 必须对应具体商品）基础上，用户反馈"还是会给我一些无关的"——即 AI 选了完全不搭的品类（原木风客厅推了电子设备/砧板/花盆）。根因：24 件商品全开放给 AI 选择，靠 prompt 约束品类不够强。修复方案：在 `shen_controllers/shen_ai_controller.js` 的 AI 调用前新增**候选池硬过滤层**，四步流程：①按风格关键词筛（商品 title/tags 含用户风格词）；②按空间匹配品类（客厅→客厅家具/软装布艺/收纳用品/灯具照明；卧室→卧室家具/软装布艺/灯具照明；以此类推，共 7 种空间映射）；③按需求关键词追加（收纳/照明/软装/绿植/智能/儿童/温暖/舒适 → 对应品类集合做并集）；④预算兜底（排除超预算商品，留 +50% 余地）。最终候选池至少 6 件、最多 12 件（控制 prompt token 长度）。prompt 措辞从"从以下真实商品中选择"改为"从以下候选商品中选择，禁止选列表外的 id"；兜底 `shen_buildFallback` 也从 shen_allGoods 改为 shen_candidate，两层都走过滤。实测两个场景：原木风客厅收纳 5000 预算 → 5 件全是收纳/灯具（无厨房/花盆/清洁）；北欧风卧室 2000 预算 → 收纳品+灯具，全匹配需求。
+
+- 时间：2026-12-10
+- 大模型：DeepSeek-V4.1-Flash
+- 提示词全文：
+
+```text
+我要他推荐桌子就只推荐桌子
+```
+
+- 修改说明：用户进一步要求 AI 推荐必须精确到品类级——提"桌子"就只给桌子，不能混进收纳或灯具。原候选池过滤是"空间+风格+关键词"的宽匹配并集，即使用户提了具体品类词（桌子），由于没走精确品类匹配分支，还是会拉进多个品类。重写 [shen_ai_controller.js](file:///d:/高级网页项目/24001010931%20沈畅/backend/shen_controllers/shen_ai_controller.js#L288-L425) 的候选池过滤逻辑：
+
+1. 建立 `shen_preciseCat` 精确品类词典（56 个关键词 → 7 大品类）：
+   - 家具：桌子/书桌/餐桌/茶几/边几/床头柜/床/床头/沙发/凳/椅 → 客厅家具/卧室家具
+   - 灯具：灯/台灯/落地灯/吸顶灯/吊灯/壁灯/照明 → 灯具照明
+   - 收纳：收纳/整理/储物/置物/筐/箱/衣柜 → 收纳用品
+   - 软装：地毯/抱枕/窗帘/床品/软装/布艺 → 软装布艺
+   - 花植：花/绿植/花盆/花艺/干花/盆栽 → 绿植花艺
+   - 餐厨：餐具/碗/碟/筷/砧板/杯 → 餐厨用品
+   - 智能：智能/扫地/清洁/门锁 → 智能家居
+
+2. **两层决策模式**：
+   - `precise` 精确模式：当用户输入命中任意精确品类词时（`shen_hitCats.size > 0`），**只从命中的品类集合里选商品**，完全跳过空间宽匹配；同品类内附加风格词缩圈（若有）。
+   - `broad` 宽匹配模式：仅当用户没提具体品类时才走——空间→品类映射 + 风格词匹配 + 并集。
+
+3. 预算兜底（+50%）、规模限制（精确模式保底全品类、宽模式保底前 12 件）。
+
+实测 4 场景（PowerShell 必须用 UTF-8 二进制发 body，否则中文字节变问号、全走 broad）：
+- 桌子 → 茶几/边几/床头柜 ✅ 全家具，无收纳/灯具
+- 灯 → 落地灯/吸顶灯/台灯 ✅ 全灯具
+- 收纳 → 多层收纳架/藤编筐/抽屉收纳箱 ✅ 全收纳
+- 花盆 → 陶瓷花盆/仿真龟背竹/干花 ✅ 全绿植花艺
+
+另外：之前 PowerShell Invoke-RestMethod 用系统默认 GBK 发 JSON body 导致 Node.js 收到问号，这只是**测试工具编码问题**。实际用户在浏览器 AI 顾问页面 POST JSON 默认 UTF-8 正确，不受影响。

@@ -164,8 +164,8 @@
   function shen_updateFavButton() {
     var shen_fav = shen_isFavorite();
     shen_el.favBtn.innerHTML = shen_fav
-      ? '<i class="ri-heart-fill"></i><span>已收藏</span>'
-      : '<i class="ri-heart-line"></i><span>收藏</span>';
+      ? '<i class="iconfont icon-shoucang "></i><span>已收藏</span>'
+      : '<i class="iconfont icon-shoucang "></i><span>收藏</span>';
     shen_el.favBtn.classList.toggle("is-active", shen_fav);
     shen_el.favBtn.setAttribute("aria-pressed", shen_fav ? "true" : "false");
   }
@@ -247,7 +247,7 @@
 
     shen_el.price.textContent = window.shen_formatPrice(shen_goods.shen_price);
     shen_el.stock.innerHTML =
-      '<i class="ri-archive-line"></i>库存 ' + window.shen_escapeHtml(shen_goods.shen_stock) + " 件";
+      '<i class="iconfont icon-liebiao "></i>库存 ' + window.shen_escapeHtml(shen_goods.shen_stock) + " 件";
 
     // 标签 chip
     var shen_tags = shen_splitTags(shen_goods.shen_tags);

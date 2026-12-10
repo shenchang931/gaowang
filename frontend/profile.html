@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <!--
 姓名：沈畅 | 学号：24001010931 | 时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
 家居好物 - 个人中心 / 我的（profile.html）
@@ -11,6 +11,7 @@
   <meta name="description" content="家居好物个人中心：账号信息、我的收藏、浏览历史与管理端入口。">
   <link rel="icon" type="image/svg+xml" href="./images/banner/shen_banner_01.svg">
   <link rel="stylesheet" href="./css/remixicon.css">
+  <link rel="stylesheet" href="./css/shen_iconfont.css">
   <link rel="stylesheet" href="./css/shen_icons.css">
   <link rel="stylesheet" href="./css/shen_common.css">
   <link rel="stylesheet" href="./css/shen_profile.css">
@@ -20,7 +21,7 @@
   <div class="shen_notice">
     <div class="shen_notice__inner">
       <p class="shen_notice__left">
-        <i class="ri-information-line" aria-hidden="true"></i>
+        <i class="iconfont icon-tongzhi " aria-hidden="true"></i>
         家居好物 · 原木素色生活提案，全场满 999 元免运费
       </p>
       <p class="shen_notice__right">
@@ -46,7 +47,7 @@
 
       <form class="shen_search" id="shen_header_search_form" role="search" action="./search.html" method="get">
         <button class="shen_search__btn" type="submit" aria-label="搜索">
-          <i class="ri-search-line" aria-hidden="true"></i>
+          <i class="iconfont icon-sousuo " aria-hidden="true"></i>
         </button>
         <input class="shen_search__input" id="shen_header_search_input" name="kw"
                type="search" placeholder="你在找什么?" aria-label="搜索商品" autocomplete="off">
@@ -77,7 +78,7 @@
         <h1 class="shen_profile__guest-title">登录后查看个人中心</h1>
         <p class="shen_profile__guest-desc">登录后可以查看账号信息、我的收藏与浏览历史，并进入管理端。</p>
         <div class="shen_profile__guest-actions">
-          <a class="shen_btn shen_btn--primary" href="./login.html"><i class="ri-login-box-line"></i>去登录</a>
+          <a class="shen_btn shen_btn--primary" href="./login.html"><i class="iconfont icon-denglu "></i>去登录</a>
           <a class="shen_btn shen_btn--ghost" href="./register.html"><i class="ri-user-add-line"></i>去注册</a>
         </div>
       </div>
@@ -96,7 +97,7 @@
           <h1 class="shen_profile__name" id="shen_profile_name">家居好物用户</h1>
           <p class="shen_profile__email" id="shen_profile_email">—</p>
           <span class="shen_profile__role" id="shen_profile_role">
-            <i class="ri-user-3-line" aria-hidden="true"></i>普通用户
+            <i class="iconfont icon-gerenzhongxin " aria-hidden="true"></i>普通用户
           </span>
 
           <div class="shen_profile__meta">
@@ -121,20 +122,20 @@
           <h2 class="shen_profile__admin-title" id="shen_profile_admin_title">管理端</h2>
 
           <a class="shen_profile__admin-main" href="./admin-dashboard.html" data-shen-admin-link="1">
-            <i class="ri-settings-3-line" aria-hidden="true"></i>
+            <i class="iconfont icon-shezhi " aria-hidden="true"></i>
             <span>
               <strong>管理端首页</strong>
               <small>数据概览与后台入口</small>
             </span>
-            <i class="ri-arrow-right-line" aria-hidden="true"></i>
+            <i class="iconfont icon-gengduo " aria-hidden="true"></i>
           </a>
 
           <div class="shen_profile__admin-links">
             <a href="./admin-goods.html" data-shen-admin-link="1">
-              <i class="ri-store-3-line" aria-hidden="true"></i>商品管理
+              <i class="iconfont icon-shangcheng " aria-hidden="true"></i>商品管理
             </a>
             <a href="./admin-category.html" data-shen-admin-link="1">
-              <i class="ri-list-unordered" aria-hidden="true"></i>分类管理
+              <i class="iconfont icon-liebiao " aria-hidden="true"></i>分类管理
             </a>
             <a href="./admin-user.html" data-shen-admin-link="1">
               <i class="ri-user-settings-line" aria-hidden="true"></i>用户管理
@@ -156,7 +157,7 @@
             aria-selected="true"
             data-shen-tab="fav"
           >
-            <i class="ri-heart-3-line" aria-hidden="true"></i>我的收藏
+            <i class="iconfont icon-shoucang " aria-hidden="true"></i>我的收藏
             <span class="shen_profile__count" id="shen_profile_fav_count">0</span>
           </button>
           <button
@@ -166,7 +167,7 @@
             aria-selected="false"
             data-shen-tab="history"
           >
-            <i class="ri-history-line" aria-hidden="true"></i>浏览历史
+            <i class="iconfont icon-dingdan " aria-hidden="true"></i>浏览历史
             <span class="shen_profile__count" id="shen_profile_history_count">0</span>
           </button>
           <div class="shen_profile__tab-actions">
@@ -219,9 +220,9 @@
       </div>
       <div class="shen_foot__meta">
         <div class="shen_foot__social">
-          <a href="./about.html" aria-label="微信公众号"><i class="ri-heart-3-line" aria-hidden="true"></i></a>
-          <a href="./about.html" aria-label="微博"><i class="ri-fire-line" aria-hidden="true"></i></a>
-          <a href="./about.html" aria-label="小红书"><i class="ri-bookmark-3-line" aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="微信公众号"><i class="iconfont icon-shoucang " aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="微博"><i class="iconfont icon-good " aria-hidden="true"></i></a>
+          <a href="./about.html" aria-label="小红书"><i class="iconfont icon-shoucang " aria-hidden="true"></i></a>
         </div>
         <button class="shen_foot__lang" type="button">中文 <span aria-hidden="true">▼</span></button>
       </div>

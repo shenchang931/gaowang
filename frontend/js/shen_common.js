@@ -218,7 +218,7 @@
 
     shen_toast.className = "shen_toast " + (shen_isError ? "shen_toast--error" : "shen_toast--success");
     if (shen_text) shen_text.textContent = shen_msg || "";
-    if (shen_icon) shen_icon.className = shen_isError ? "ri-error-warning-line" : "ri-checkbox-circle-line";
+    if (shen_icon) shen_icon.className = shen_isError ? "iconfont icon-tongzhi" : "ri-checkbox-circle-line";
 
     // 强制重排，保证重复调用时动画可以重新播放
     void shen_toast.offsetWidth;
@@ -300,7 +300,7 @@
           shen_user.username || shen_user.name || shen_user.nickname || "用户"
         );
         shen_userBox.innerHTML =
-          '<span class="shen_header__hello"><i class="ri-user-smile-line"></i>你好，<strong>' +
+          '<span class="shen_header__hello"><i class="iconfont icon-gerenzhongxin "></i>你好，<strong>' +
           shen_name +
           "</strong></span>" +
           '<a class="shen_header__link" href="./profile.html">我的</a>' +
@@ -312,7 +312,7 @@
       } else {
         shen_userBox.innerHTML =
           '<a class="shen_user-entry" href="./login.html">' +
-          '<i class="ri-user-line" aria-hidden="true"></i>' +
+          '<i class="iconfont icon-gerenzhongxin " aria-hidden="true"></i>' +
           "<span>登录家居好物账号</span></a>";
       }
     }

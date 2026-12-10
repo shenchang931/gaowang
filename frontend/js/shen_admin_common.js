@@ -12,8 +12,8 @@
 
   var shen_adminMenu = [
     { shen_key: "dashboard", shen_href: "./admin-dashboard.html", shen_icon: "ri-dashboard-line", shen_text: "仪表盘" },
-    { shen_key: "goods", shen_href: "./admin-goods.html", shen_icon: "ri-shopping-bag-3-line", shen_text: "商品管理" },
-    { shen_key: "category", shen_href: "./admin-category.html", shen_icon: "ri-price-tag-3-line", shen_text: "分类管理" },
+    { shen_key: "goods", shen_href: "./admin-goods.html", shen_icon: "iconfont icon-gouwuche", shen_text: "商品管理" },
+    { shen_key: "category", shen_href: "./admin-category.html", shen_icon: "iconfont icon-fenlei", shen_text: "分类管理" },
     { shen_key: "user", shen_href: "./admin-user.html", shen_icon: "ri-user-settings-line", shen_text: "用户管理" }
   ];
 
@@ -121,7 +121,7 @@
         '<span class="shen_admin__topbar-name">家居好物 <em>· 管理后台</em></span>' +
         "</div>" +
         '<div class="shen_admin__topbar-actions">' +
-        '<a class="shen_admin__topbar-link" href="./index.html"><i class="ri-arrow-go-back-line"></i>返回前台</a>' +
+        '<a class="shen_admin__topbar-link" href="./index.html"><i class="iconfont icon-fanhui "></i>返回前台</a>' +
         '<button class="shen_admin__topbar-logout" type="button" data-shen-admin-logout>' +
         '<i class="ri-logout-box-r-line"></i>退出</button>' +
         "</div>";

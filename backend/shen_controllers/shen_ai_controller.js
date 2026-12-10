@@ -284,19 +284,174 @@ async function shen_generateSuggest(shen_req, shen_res) {
   shen_allGoods.forEach(function (shen_goods) {
     shen_goodsMap.set(Number(shen_goods.shen_id), shen_goods);
   });
-  const shen_idList = shen_allGoods
+
+  // ====== 硬过滤：根据用户需求精准筛候选池 ======
+  const shen_houseType = shen_input.houseType.toLowerCase();
+  const shen_style = shen_input.style.toLowerCase();
+  const shen_question = shen_input.question.toLowerCase();
+  const shen_combined = shen_houseType + " " + shen_style + " " + shen_question;
+
+  // 精确品类词典：用户可能提的词 → 商品品类名
+  const shen_preciseCat = {
+    // 家具
+    桌子: ["客厅家具", "卧室家具"], 书桌: ["客厅家具"], 餐桌: ["客厅家具"],
+    茶几: ["客厅家具"], 边几: ["客厅家具"], 床头柜: ["卧室家具"],
+    床: ["卧室家具"], 床垫: ["卧室家具"], 床头: ["卧室家具"], 床尾: ["卧室家具"],
+    沙发: ["客厅家具"], 沙发床: ["客厅家具"], 凳: ["客厅家具", "卧室家具"],
+    椅: ["客厅家具", "卧室家具"],
+    // 灯具
+    灯: ["灯具照明"], 台灯: ["灯具照明"], 落地灯: ["灯具照明"], 吸顶灯: ["灯具照明"],
+    吊灯: ["灯具照明"], 壁灯: ["灯具照明"], 夜灯: ["灯具照明"], 照明: ["灯具照明"],
+    // 收纳
+    收纳: ["收纳用品"], 整理: ["收纳用品"], 储物: ["收纳用品"], 置物: ["收纳用品"],
+    筐: ["收纳用品"], 箱: ["收纳用品"], 衣柜: ["收纳用品"],
+    // 软装
+    地毯: ["软装布艺"], 抱枕: ["软装布艺"], 窗帘: ["软装布艺"], 床品: ["软装布艺"],
+    被: ["软装布艺"], 软装: ["软装布艺"], 布艺: ["软装布艺"],
+    // 花植
+    花: ["绿植花艺"], 绿植: ["绿植花艺"], 植物: ["绿植花艺"], 花盆: ["绿植花艺"],
+    花艺: ["绿植花艺"], 干花: ["绿植花艺"], 盆栽: ["绿植花艺"],
+    // 餐厨
+    餐具: ["餐厨用品"], 碗: ["餐厨用品"], 碟: ["餐厨用品"], 筷: ["餐厨用品"],
+    砧板: ["餐厨用品"], 杯: ["餐厨用品"], 壶: ["餐厨用品"],
+    // 智能
+    智能: ["智能家居"], 扫地: ["智能家居"], 清洁: ["智能家居"], 吸尘器: ["智能家居"],
+    门锁: ["智能家居"], 指纹: ["智能家居"], 夜灯: ["智能家居"]
+  };
+  // 空间 → 品类映射（仅在没提具体品类时走这条宽匹配）
+  const shen_spaceCategory = {
+    客厅: ["客厅家具", "软装布艺", "收纳用品", "灯具照明"],
+    卧室: ["卧室家具", "软装布艺", "灯具照明", "收纳用品"],
+    厨房: ["餐厨用品", "收纳用品"],
+    餐厅: ["餐厨用品", "客厅家具"],
+    书房: ["客厅家具", "收纳用品", "灯具照明"],
+    卫生间: ["收纳用品", "软装布艺"],
+    阳台: ["绿植花艺", "客厅家具", "收纳用品"]
+  };
+
+  let shen_candidate = [];
+  let shen_mode = "broad"; // broad / precise
+
+  // ===== 第一层：精确品类匹配 =====
+  // 把用户提的每个品类词收集起来，去重
+  const shen_hitCats = new Set();
+  const shen_hitWords = [];
+  Object.keys(shen_preciseCat).forEach(function (kw) {
+    if (shen_combined.indexOf(kw) >= 0) {
+      shen_hitWords.push(kw);
+      (shen_preciseCat[kw] || []).forEach(function (c) { shen_hitCats.add(c); });
+    }
+  });
+
+  if (shen_hitCats.size > 0) {
+    shen_mode = "precise";
+    const shen_styleSet = new Set();
+    // 附加：风格词缩小范围（同品类内按风格筛）
+    if (shen_style) {
+      shen_allGoods.forEach(function (g) {
+        const t = String(g.shen_title || "").toLowerCase();
+        const tags = String(g.shen_tags || "").toLowerCase();
+        if (t.indexOf(shen_style) >= 0 || tags.indexOf(shen_style) >= 0) shen_styleSet.add(g.shen_id);
+      });
+    }
+    // 主筛选：必须在命中的品类内
+    shen_candidate = shen_allGoods.filter(function (g) {
+      if (!shen_hitCats.has(g.shen_category_name)) return false;
+      // 同品类内：风格命中的优先，没命中的也要（风格词可能不存在）
+      if (shen_styleSet.size > 0) return shen_styleSet.has(g.shen_id);
+      return true;
+    });
+    // 风格没筛到时，退回到品类全集
+    if (shen_candidate.length === 0) {
+      shen_candidate = shen_allGoods.filter(function (g) {
+        return shen_hitCats.has(g.shen_category_name);
+      });
+    }
+  } else {
+    // ===== 第二层：空间+风格宽匹配（没提具体品类时才走）=====
+    shen_mode = "broad";
+    // 风格筛选
+    let shen_styleMatched = [];
+    if (shen_style) {
+      shen_styleMatched = shen_allGoods.filter(function (g) {
+        const t = String(g.shen_title || "").toLowerCase();
+        const tags = String(g.shen_tags || "").toLowerCase();
+        return t.indexOf(shen_style) >= 0 || tags.indexOf(shen_style) >= 0;
+      });
+    }
+    // 空间筛选
+    const shen_spaces = Object.keys(shen_spaceCategory).filter(function (k) {
+      return shen_combined.indexOf(k) >= 0;
+    });
+    let shen_spaceMatched = [];
+    if (shen_spaces.length) {
+      const allowedCats = [];
+      shen_spaces.forEach(function (sp) {
+        allowedCats.push.apply(allowedCats, shen_spaceCategory[sp]);
+      });
+      const set = new Set(allowedCats);
+      shen_spaceMatched = shen_allGoods.filter(function (g) {
+        return set.has(g.shen_category_name);
+      });
+    }
+    // 合并：风格命中 ∪ 空间命中
+    const styleIds = new Set(shen_styleMatched.map(function (g) { return g.shen_id; }));
+    const spaceIds = new Set(shen_spaceMatched.map(function (g) { return g.shen_id; }));
+    shen_candidate = shen_allGoods.filter(function (g) {
+      return styleIds.has(g.shen_id) || spaceIds.has(g.shen_id);
+    });
+  }
+
+  // ===== 预算兜底（留 +50%）=====
+  if (shen_input.budget > 0) {
+    const shen_max = Math.round(shen_input.budget * 1.5);
+    shen_candidate = shen_candidate.filter(function (g) {
+      return Number(g.shen_price) <= shen_max;
+    });
+  }
+
+  // ===== 规模限制 =====
+  // 精确模式：候选太少就放宽（同品类内全保留）
+  // 宽匹配模式：候选太少则回退到前 12 件
+  if (shen_candidate.length < 4) {
+    if (shen_mode === "precise" && shen_hitCats.size > 0) {
+      shen_candidate = shen_allGoods.filter(function (g) {
+        return shen_hitCats.has(g.shen_category_name);
+      });
+    } else {
+      shen_candidate = shen_allGoods.slice(0, 12);
+    }
+  }
+  if (shen_candidate.length > 12) shen_candidate = shen_candidate.slice(0, 12);
+
+  console.log("[素物家居][AI] 候选池 " + shen_candidate.length + "/" + shen_allGoods.length +
+    "  mode=" + shen_mode +
+    "  命中词=[" + shen_hitWords.join(",") + "]" +
+    "  品类=[" + shen_candidate.map(function (g) { return g.shen_category_name; }).join(",") + "]");
+
+  const shen_goodsCatalog = shen_candidate
     .map(function (shen_goods) {
-      return shen_goods.shen_id;
+      return (
+        "id=" +
+        shen_goods.shen_id +
+        ',"' +
+        shen_goods.shen_title +
+        '"(' +
+        (shen_goods.shen_category_name || "未分类") +
+        ",￥" +
+        shen_goods.shen_price +
+        ")"
+      );
     })
-    .join(",");
+    .join("；");
 
   const shen_systemPrompt =
     "你是「素物家居」的专业家居搭配顾问。请只返回 JSON，不要输出任何多余文字或 Markdown 代码块。" +
     'JSON 结构必须为：{"summary":"整体建议（80字以内）","tips":["建议1","建议2","建议3"],' +
     '"recommendGoods":[{"goodsId":数字,"reason":"25字内推荐理由"}]}。' +
-    "recommendGoods 必须从以下真实商品 id 中选择 3-5 个，禁止编造 id：" +
-    shen_idList +
-    "。reason 要与用户户型、风格、预算相关。";
+    "recommendGoods 必须从以下候选商品中选择 3-5 个（禁止编造 id、禁止选列表外的 id）：" +
+    shen_goodsCatalog +
+    "。每个 reason 必须描述它所对应的那件具体商品（比如选了茶几就写茶几相关的，不能写台灯或地毯），reason 要与用户户型、风格、预算相关。";
 
   const shen_userPrompt =
     "用户需求：\n" +
@@ -331,7 +486,7 @@ async function shen_generateSuggest(shen_req, shen_res) {
   if (shen_fallback || !shen_aiResult) {
     shen_fallback = true;
     if (!shen_errorMessage) shen_errorMessage = "AI 推荐结果为空";
-    shen_aiResult = shen_buildFallback(shen_allGoods, shen_input);
+    shen_aiResult = shen_buildFallback(shen_candidate, shen_input);
   }
 
   // 记录 AI 对话（失败时 llm_result 记录错误信息）

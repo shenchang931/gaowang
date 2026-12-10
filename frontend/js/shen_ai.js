@@ -91,7 +91,7 @@
       if (shen_elSubmitText) shen_elSubmitText.textContent = "AI 正在思考…";
     } else {
       shen_elSubmit.classList.remove("is-loading");
-      if (shen_elSubmitIcon) shen_elSubmitIcon.className = "ri-magic-line";
+      if (shen_elSubmitIcon) shen_elSubmitIcon.className = "iconfont icon-yijianfankui";
       if (shen_elSubmitText) shen_elSubmitText.textContent = "生成选购建议";
     }
   }
@@ -200,7 +200,7 @@
       shen_escapeHtml(shen_reason) + "</span>" +
       '<span class="shen_ai__good-price">' + shen_formatPrice(shen_good.shen_price) + "</span>" +
       "</span>" +
-      '<i class="ri-arrow-right-s-line shen_ai__good-arrow"></i>' +
+      '<i class="iconfont icon-gengduo shen_ai__good-arrow"></i>' +
       "</a>"
     );
   }
@@ -222,13 +222,13 @@
 
     if (shen_fallback) {
       shen_html +=
-        '<div class="shen_ai__notice"><i class="ri-information-line"></i>' +
+        '<div class="shen_ai__notice"><i class="iconfont icon-tongzhi "></i>' +
         "<span>AI 服务繁忙，已为你推荐相似好物。</span></div>";
     }
 
     shen_html +=
       '<div class="shen_ai__summary">' +
-      '<h3 class="shen_ai__block-title"><i class="ri-quill-pen-line"></i>方案总结</h3>' +
+      '<h3 class="shen_ai__block-title"><i class="iconfont icon-yijianfankui "></i>方案总结</h3>' +
       '<p class="shen_ai__summary-text">' + shen_escapeHtml(shen_summary) + "</p>" +
       "</div>";
 
@@ -242,7 +242,7 @@
 
     shen_html +=
       '<div class="shen_ai__tips">' +
-      '<h3 class="shen_ai__block-title"><i class="ri-shopping-bag-3-line"></i>为你推荐的好物</h3>' +
+      '<h3 class="shen_ai__block-title"><i class="iconfont icon-gouwuche "></i>为你推荐的好物</h3>' +
       '<div class="shen_ai__goods" id="shen_ai_goods">';
 
     var shen_cardCount = 0;
@@ -277,7 +277,7 @@
       shen_linksHtml +=
         '<a class="shen_ai__static-link" href="./detail.html?id=' +
         encodeURIComponent(shen_good.shen_goodsId) + '">' +
-        '<i class="ri-fire-line"></i>站内热门：' + shen_escapeHtml(shen_good.shen_title) + "</a>";
+        '<i class="iconfont icon-good "></i>站内热门：' + shen_escapeHtml(shen_good.shen_title) + "</a>";
     });
 
     shen_elResult.innerHTML =

@@ -41,12 +41,12 @@
       {
         shen_label: "商品总数",
         shen_value: shen_toNumber(shen_data.shen_goodsCount),
-        shen_icon: "ri-shopping-bag-3-line"
+        shen_icon: "iconfont icon-gouwuche"
       },
       {
         shen_label: "分类数",
         shen_value: shen_toNumber(shen_data.shen_categoryCount),
-        shen_icon: "ri-price-tag-3-line"
+        shen_icon: "iconfont icon-fenlei"
       },
       {
         shen_label: "用户数",
