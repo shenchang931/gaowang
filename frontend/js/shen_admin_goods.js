@@ -63,7 +63,7 @@
 
   // 24 个本地封面路径
   function shen_coverPathOf(shen_index) {
-    return "./images/goods/shen_goods_" + shen_pad2(shen_index) + ".svg";
+    return "./images/photo/shen_goods_" + shen_pad2(shen_index) + ".jpg";
   }
 
   function shen_buildCoverOptions() {

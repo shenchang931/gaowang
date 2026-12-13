@@ -57,13 +57,13 @@
     window.localStorage.setItem(shen_key, JSON.stringify(shen_list));
   }
 
-  // 封面路径兜底：空值或仅文件名时补全为 ./images/goods/
+  // 封面路径兜底：空值或仅文件名时补全为 ./images/photo/
   function shen_normalizeCover(shen_cover) {
     var shen_value = String(shen_cover || "").trim();
     if (!shen_value) return shen_bannerFallback;
     if (/^(https?:)?\/\//i.test(shen_value)) return shen_value;
     if (shen_value.charAt(0) === "/" || shen_value.indexOf("./") === 0) return shen_value;
-    return "./images/goods/" + shen_value;
+    return "./images/photo/" + shen_value;
   }
 
   // 标签字符串 → 数组

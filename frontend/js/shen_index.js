@@ -313,14 +313,14 @@
     var shen_source = shen_item || {};
     var shen_id = Number(shen_source.shen_id) || 0;
     var shen_title = shen_source.shen_title || "未命名好物";
-    var shen_cover = shen_source.shen_cover || "./images/goods/shen_goods_01.svg";
+    var shen_cover = shen_source.shen_cover || "./images/photo/shen_goods_01.jpg";
     var shen_category = shen_source.shen_category_name || "家居好物";
 
     return (
       '<a class="shen_pcard" href="./detail.html?id=' + encodeURIComponent(shen_id) + '">' +
       '<span class="shen_pcard__media">' +
       '<img src="' + shen_toText(shen_cover) + '" alt="' + shen_toText(shen_title) +
-      '" loading="lazy" onerror="this.onerror=null;this.src=\'./images/goods/shen_goods_01.svg\';">' +
+      '" loading="lazy" onerror="this.onerror=null;this.src=\'./images/photo/shen_goods_01.jpg\';">' +
       "</span>" +
       '<span class="shen_pcard__body">' +
       '<span class="shen_pcard__cat">' + shen_toText(shen_category) + "</span>" +

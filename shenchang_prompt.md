@@ -408,3 +408,15 @@ Server requested authentication using caching_sha2_password, which needs the ser
 - 花盆 → 陶瓷花盆/仿真龟背竹/干花 ✅ 全绿植花艺
 
 另外：之前 PowerShell Invoke-RestMethod 用系统默认 GBK 发 JSON body 导致 Node.js 收到问号，这只是**测试工具编码问题**。实际用户在浏览器 AI 顾问页面 POST JSON 默认 UTF-8 正确，不受影响。
+
+## 2026-12-13
+
+- 时间：2026-12-13 19:08:58
+- 大模型：Tencent Hunyuan Hy
+- 提示词全文：
+
+```text
+将和项目相关的再次上传到GitHub上
+```
+
+- 修改说明：核对本地与 GitHub 仓库差异后，提交前端封面路径由已删除的商品占位 SVG 统一改为真实图片 `./images/photo/shen_goods_XX.jpg`、管理端封面预览同步更新，以及旧横幅/重复商品图/未使用动画样式文件的清理；同步更新项目报告文档，并追加本次指令记录。`.env` 仍由 `.gitignore` 排除，未上传任何数据库凭据。
